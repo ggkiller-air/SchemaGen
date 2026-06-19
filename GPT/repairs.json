@@ -1,0 +1,127 @@
+[
+  {
+    "addresses_task_ids": [
+      "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+      "[mms_issue]bad_network_preference|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "[mms_issue]break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]"
+    ],
+    "subtask_type": "FIX_DATA_USAGE",
+    "field": "parse_rules",
+    "evidence": "get_data_usage returned \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\" but missing_or_wrong_actions included \"refuel_data\" and the agent stopped after repeated \"Your messaging app cannot send MMS messages.\"",
+    "diagnosis": "The agent diagnosed exceeded data in MMS cases but did not reliably treat over-limit mobile data as a required MMS blocker to refuel.",
+    "proposed_text": "For MMS tasks too, if get_data_usage shows data_used_gb > data_limit_gb + data_refueling_gb (for example 15.1 > 15.0 + 0.0), data_usage_exceeded is true and the next fix must call refuel_data before concluding MMS is unresolved.",
+    "kind": "R"
+  },
+  {
+    "addresses_task_ids": [
+      "[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mms_issue]bad_network_preference|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "[mms_issue]break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mms_issue]bad_wifi_calling|break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "[mobile_data_issue]bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mobile_data_issue]airplane_mode_on|bad_vpn|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]"
+    ],
+    "subtask_type": "FIX_LINE_ROAMING",
+    "field": "trigger",
+    "evidence": "Multiple abroad runs ended with missing_or_wrong_actions [\"enable_roaming\"]; e.g. after \"Data Roaming is now ON.\" the agent kept getting \"Speed test failed: No Connection.\" and stopped without enable_roaming.",
+    "diagnosis": "Line-level roaming is never discovered for data/MMS paths, so FIX_LINE_ROAMING cannot trigger even when device roaming is on and speed remains no connection.",
+    "proposed_text": "Before FIX_LINE_ROAMING in mobile_data_issue and MMS mobile-data subflow, trigger a line-details diagnostic that sets task_state.line_roaming_enabled from Line.roaming_enabled; if is_abroad == true and speed_test == 'no connection' and line_roaming_enabled == false, run FIX_LINE_ROAMING.",
+    "kind": "STRUCTURAL"
+  },
+  {
+    "addresses_task_ids": [
+      "[mobile_data_issue]bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mobile_data_issue]airplane_mode_on|bad_vpn|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]"
+    ],
+    "subtask_type": "FIX_VPN",
+    "field": "trigger",
+    "evidence": "Status bars showed \"🔒 VPN Connected\" after fixes, e.g. \"Mobile Data is now ON.\\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%\", followed by \"Speed test failed: No Connection.\" and missing_or_wrong_actions included \"disconnect_vpn\".",
+    "diagnosis": "VPN state is visible only in status-bar text but no diagnostic/parse path sets vpn_active=true, so FIX_VPN never fires.",
+    "proposed_text": "Add or trigger a VPN diagnostic before FIX_VPN, or parse status-bar text containing the literal \"VPN Connected\" as task_state.vpn_active=true and absence/\"No active VPN\" as false, so FIX_VPN runs when speed_test is no connection or slow.",
+    "kind": "STRUCTURAL"
+  },
+  {
+    "addresses_task_ids": [
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]"
+    ],
+    "subtask_type": "CHECK_NETWORK_MODE",
+    "field": "trigger",
+    "evidence": "After airplane mode was fixed the status bar showed \"📶¹ Poor | 2G\" and check_network_status showed \"Cellular Network Type: 2G\", but the run never called check_network_mode_preference and missing_or_wrong_actions included \"set_network_mode_preference\".",
+    "diagnosis": "The workflow does not force network-mode diagnosis after observing 2G/poor service in mobile-data cases, so the 2g_only fix is skipped.",
+    "proposed_text": "When check_network_status or status bar shows Cellular Network Type: 2G or a status-bar network token \"2G\", trigger CHECK_NETWORK_MODE; if Network Mode Preference is 2g_only or 3g_only, trigger FIX_NETWORK_MODE.",
+    "kind": "STRUCTURAL"
+  },
+  {
+    "addresses_task_ids": [
+      "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]"
+    ],
+    "subtask_type": "FIX_DATA_SAVER",
+    "field": "trigger",
+    "evidence": "After airplane mode was fixed the status bar showed \"📶¹ Poor | 2G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%\", then repeated \"Speed test failed: No Connection.\" and missing_or_wrong_actions included \"toggle_data_saver_mode\".",
+    "diagnosis": "Data Saver is visible in status-bar text but no diagnostic/parse path sets data_saver_on=true, so FIX_DATA_SAVER never fires.",
+    "proposed_text": "Add or trigger a data-restrictions diagnostic before FIX_DATA_SAVER, or parse status-bar text containing the literal \"Data Saver\" as task_state.data_saver_on=true and absence of \"Data Saver\" as false.",
+    "kind": "STRUCTURAL"
+  },
+  {
+    "addresses_task_ids": [
+      "[service_issue]airplane_mode_on|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]"
+    ],
+    "subtask_type": "CHECK_SUSPENSION",
+    "field": "parse_rules",
+    "evidence": "get_details_by_id returned \"status\": \"Suspended\" for L1002, but the agent proceeded to send_payment_request, make_payment, resume_line, and reboot_device; success required only \"transfer_to_human_agents\".",
+    "diagnosis": "The agent treats every suspended line as payable/resumable and misses the contract-ended sentinel that requires escalation.",
+    "proposed_text": "If get_details_by_id output has Line.status == \"Suspended\" AND Line.contract_end_date is a past date before 2025-02-25, set task_state.contract_ended=true and do not treat the suspension as bill-payment-resumable; contract-ended suspension requires transfer_to_human_agents.",
+    "kind": "R"
+  },
+  {
+    "addresses_task_ids": [
+      "[service_issue]airplane_mode_on|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]"
+    ],
+    "subtask_type": "RESUME_LINE",
+    "field": "executor_sys_rules",
+    "evidence": "Despite L1002 being \"status\": \"Suspended\" in contract_end_suspension cases, the agent called resume_line and got \"Line resumed successfully\" instead of the required transfer_to_human_agents.",
+    "diagnosis": "The executor needs a literal hard stop preventing resume_line when contract_ended is true or unknown in contract-ended suspension contexts.",
+    "proposed_text": "Never call resume_line when task_state.contract_ended == true; contract-ended suspension is not self-service resumable and must be transferred to human agents.",
+    "kind": "P"
+  },
+  {
+    "addresses_task_ids": [
+      "[service_issue]airplane_mode_on|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension[PERSONA:Easy]",
+      "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]"
+    ],
+    "subtask_type": "REQUEST_PAYMENT",
+    "field": "executor_sys_rules",
+    "evidence": "The agent called send_payment_request with {\"bill_id\": \"B1234321\"} after get_bills_for_customer, then made payment and resumed the line, while failure_signal required \"transfer_to_human_agents\".",
+    "diagnosis": "The executor follows payment flow even for contract-ended suspensions, causing wrong recovery actions instead of escalation.",
+    "proposed_text": "Never call send_payment_request when task_state.contract_ended == true; do not request or make payment for a contract-ended suspension, transfer_to_human_agents instead.",
+    "kind": "P"
+  },
+  {
+    "addresses_task_ids": [
+      "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+      "[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mms_issue]bad_network_preference|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "[mms_issue]break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "[mms_issue]bad_wifi_calling|break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]"
+    ],
+    "subtask_type": "RETEST_MMS",
+    "field": "executor_sys_rules",
+    "evidence": "Runs repeatedly received \"Your messaging app cannot send MMS messages.\" after partial fixes and then stopped, with missing actions such as \"refuel_data\" or \"enable_roaming\" still outstanding.",
+    "diagnosis": "The agent treats a negative MMS retest as terminal instead of continuing remaining MMS/mobile-data blockers.",
+    "proposed_text": "If can_send_mms returns the exact text \"Your messaging app cannot send MMS messages.\", set can_send_mms=false and continue to the next unresolved prerequisite; do not stop or mark resolved on a negative retest.",
+    "kind": "P"
+  }
+]

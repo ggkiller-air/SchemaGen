@@ -1,0 +1,574 @@
+{
+  "phases": {
+    "prefix": [
+      "identifyCustomer",
+      "resolveLine"
+    ],
+    "path1": [
+      "checkService",
+      "fixAirplane",
+      "fixSim",
+      "checkApn",
+      "fixApn",
+      "checkSuspension",
+      "findBill",
+      "requestPayment",
+      "makePayment",
+      "resumeLine",
+      "rebootService",
+      "verifyService"
+    ],
+    "path2_1": [
+      "diagnoseData",
+      "checkNetworkStatus",
+      "fixRoamingDevice",
+      "fixLineRoaming",
+      "fixMobileData",
+      "checkDataUsage",
+      "fixDataUsage"
+    ],
+    "path2_2": [
+      "checkDataSaver",
+      "fixDataSaver",
+      "checkNetworkMode",
+      "fixNetworkMode",
+      "checkVpn",
+      "fixVpn",
+      "verifySpeed"
+    ],
+    "path3own": [
+      "checkNetworkModeMms",
+      "fixNetworkModeMms",
+      "checkWifiCalling",
+      "fixWifiCalling",
+      "checkMmsPerms",
+      "fixStoragePerm",
+      "fixSmsPerm",
+      "checkApnMms",
+      "resetApnMms",
+      "rebootMms",
+      "retestMms",
+      "verifyMms"
+    ]
+  },
+  "phase_precond": {
+    "prefix": null,
+    "path1": null,
+    "path2_1": "task_state.service_status == 'connected'",
+    "path2_2": "task_state.service_status == 'connected' and task_state.speed_test != null",
+    "path3own": "task_state.service_status == 'connected' and task_state.speed_test != null"
+  },
+  "families": {
+    "no_service": {
+      "goal_field": "service_status",
+      "goal_value": "connected",
+      "phases": [
+        "prefix",
+        "path1"
+      ],
+      "terminal": "verifyService",
+      "escalate_tail": true
+    },
+    "mobile_data": {
+      "goal_field": "speed_test",
+      "goal_value": "excellent",
+      "phases": [
+        "prefix",
+        "path1",
+        "path2_1",
+        "path2_2"
+      ],
+      "terminal": "verifySpeed",
+      "escalate_tail": true
+    },
+    "mms": {
+      "goal_field": "can_send_mms",
+      "goal_value": true,
+      "phases": [
+        "prefix",
+        "path1",
+        "path2_1",
+        "path3own"
+      ],
+      "terminal": "verifyMms",
+      "escalate_tail": true
+    }
+  },
+  "nodes": {
+    "identifyCustomer": {
+      "type": "IDENTIFY_CUSTOMER",
+      "tools": [
+        "get_customer_by_phone"
+      ],
+      "writes": [
+        "customer_id"
+      ],
+      "trigger": "task_state.customer_id == null",
+      "no_resolved_prefix": true
+    },
+    "resolveLine": {
+      "type": "RESOLVE_LINE",
+      "tools": [
+        "get_details_by_id"
+      ],
+      "writes": [
+        "line_id",
+        "candidate_line_ids"
+      ],
+      "trigger": "task_state.line_id == null or task_state.candidate_line_ids != null",
+      "no_resolved_prefix": true
+    },
+    "checkService": {
+      "type": "CHECK_SERVICE",
+      "tools": [
+        "check_network_status"
+      ],
+      "writes": [
+        "service_status",
+        "airplane_mode",
+        "sim_status"
+      ],
+      "trigger": "task_state.service_status == null or task_state.service_status != 'connected'"
+    },
+    "fixAirplane": {
+      "type": "FIX_AIRPLANE",
+      "tools": [
+        "toggle_airplane_mode",
+        "check_network_status"
+      ],
+      "writes": [
+        "airplane_mode",
+        "service_status"
+      ],
+      "trigger": "task_state.airplane_mode == true",
+      "fix": true
+    },
+    "fixSim": {
+      "type": "FIX_SIM",
+      "tools": [
+        "reseat_sim_card",
+        "check_network_status"
+      ],
+      "writes": [
+        "sim_status",
+        "service_status"
+      ],
+      "trigger": "task_state.sim_status == 'missing'",
+      "fix": true
+    },
+    "checkApn": {
+      "type": "CHECK_APN",
+      "tools": [
+        "check_apn_settings"
+      ],
+      "writes": [
+        "apn_broken"
+      ],
+      "trigger": "task_state.service_status != 'connected' and task_state.apn_broken == null"
+    },
+    "fixApn": {
+      "type": "FIX_APN",
+      "tools": [
+        "reset_apn_settings",
+        "reboot_device"
+      ],
+      "writes": [
+        "apn_broken",
+        "service_status"
+      ],
+      "trigger": "task_state.apn_broken == true",
+      "fix": true
+    },
+    "checkSuspension": {
+      "type": "CHECK_SUSPENSION",
+      "tools": [
+        "get_details_by_id"
+      ],
+      "writes": [
+        "line_suspended",
+        "contract_ended",
+        "line_roaming_enabled"
+      ],
+      "trigger": "task_state.service_status != 'connected' and task_state.line_id != null"
+    },
+    "findBill": {
+      "type": "FIND_BILL",
+      "tools": [
+        "get_bills_for_customer"
+      ],
+      "writes": [
+        "overdue_bill_id"
+      ],
+      "trigger": "task_state.line_suspended == true and task_state.contract_ended == false and task_state.overdue_bill_id == null"
+    },
+    "requestPayment": {
+      "type": "REQUEST_PAYMENT",
+      "tools": [
+        "send_payment_request"
+      ],
+      "writes": [
+        "payment_requested"
+      ],
+      "trigger": "task_state.overdue_bill_id != null and task_state.payment_requested != true"
+    },
+    "makePayment": {
+      "type": "MAKE_PAYMENT",
+      "tools": [
+        "check_payment_request",
+        "make_payment"
+      ],
+      "writes": [
+        "bill_paid"
+      ],
+      "trigger": "task_state.payment_requested == true and task_state.pay_allowed == true and task_state.bill_paid != true",
+      "fix": true
+    },
+    "resumeLine": {
+      "type": "RESUME_LINE",
+      "tools": [
+        "resume_line"
+      ],
+      "writes": [
+        "line_suspended"
+      ],
+      "trigger": "task_state.bill_paid == true and task_state.contract_ended == false",
+      "fix": true
+    },
+    "rebootService": {
+      "type": "REBOOT_SERVICE",
+      "tools": [
+        "reboot_device"
+      ],
+      "writes": [
+        "service_status"
+      ],
+      "trigger": "task_state.line_suspended == false and task_state.service_status != 'connected'",
+      "fix": true
+    },
+    "verifyService": {
+      "type": "VERIFY_SERVICE",
+      "tools": [
+        "check_network_status"
+      ],
+      "writes": [
+        "service_status"
+      ],
+      "trigger": "",
+      "terminal": true
+    },
+    "diagnoseData": {
+      "type": "DIAGNOSE_DATA",
+      "tools": [
+        "run_speed_test"
+      ],
+      "writes": [
+        "speed_test",
+        "data_available"
+      ],
+      "trigger": "task_state.speed_test == null or task_state.speed_test == 'no connection'"
+    },
+    "checkNetworkStatus": {
+      "type": "CHECK_NETWORK_STATUS",
+      "tools": [
+        "check_network_status"
+      ],
+      "writes": [
+        "mobile_data_enabled",
+        "roaming_enabled_device"
+      ],
+      "trigger": "task_state.speed_test == 'no connection'"
+    },
+    "fixRoamingDevice": {
+      "type": "FIX_ROAMING_DEVICE",
+      "tools": [
+        "toggle_roaming",
+        "run_speed_test"
+      ],
+      "writes": [
+        "roaming_enabled_device",
+        "speed_test"
+      ],
+      "trigger": "task_state.is_abroad == true and task_state.roaming_enabled_device == false",
+      "fix": true
+    },
+    "fixLineRoaming": {
+      "type": "FIX_LINE_ROAMING",
+      "tools": [
+        "enable_roaming",
+        "run_speed_test"
+      ],
+      "writes": [
+        "line_roaming_enabled",
+        "speed_test"
+      ],
+      "trigger": "task_state.is_abroad == true and task_state.roaming_enabled_device == true and task_state.line_roaming_enabled == false",
+      "fix": true
+    },
+    "fixMobileData": {
+      "type": "FIX_MOBILE_DATA",
+      "tools": [
+        "toggle_data",
+        "run_speed_test"
+      ],
+      "writes": [
+        "mobile_data_enabled",
+        "speed_test"
+      ],
+      "trigger": "task_state.mobile_data_enabled == false",
+      "fix": true
+    },
+    "checkDataUsage": {
+      "type": "CHECK_DATA_USAGE",
+      "tools": [
+        "get_data_usage"
+      ],
+      "writes": [
+        "data_usage_exceeded"
+      ],
+      "trigger": "task_state.speed_test == 'no connection' or task_state.data_available == false"
+    },
+    "fixDataUsage": {
+      "type": "FIX_DATA_USAGE",
+      "tools": [
+        "refuel_data",
+        "run_speed_test"
+      ],
+      "writes": [
+        "data_usage_exceeded",
+        "speed_test"
+      ],
+      "trigger": "task_state.data_usage_exceeded == true and task_state.refuel_allowed == true",
+      "fix": true
+    },
+    "checkDataSaver": {
+      "type": "CHECK_DATA_SAVER",
+      "tools": [
+        "check_data_restriction_status"
+      ],
+      "writes": [
+        "data_saver_on"
+      ],
+      "trigger": "task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'"
+    },
+    "fixDataSaver": {
+      "type": "FIX_DATA_SAVER",
+      "tools": [
+        "toggle_data_saver_mode",
+        "run_speed_test"
+      ],
+      "writes": [
+        "data_saver_on",
+        "speed_test"
+      ],
+      "trigger": "task_state.data_saver_on == true",
+      "fix": true
+    },
+    "checkNetworkMode": {
+      "type": "CHECK_NETWORK_MODE",
+      "tools": [
+        "check_network_mode_preference"
+      ],
+      "writes": [
+        "network_mode"
+      ],
+      "trigger": "task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'"
+    },
+    "fixNetworkMode": {
+      "type": "FIX_NETWORK_MODE",
+      "tools": [
+        "set_network_mode_preference",
+        "run_speed_test"
+      ],
+      "writes": [
+        "network_mode",
+        "speed_test"
+      ],
+      "trigger": "task_state.network_mode == '2g_only' or task_state.network_mode == '3g_only'",
+      "fix": true
+    },
+    "checkVpn": {
+      "type": "CHECK_VPN",
+      "tools": [
+        "check_vpn_status"
+      ],
+      "writes": [
+        "vpn_active"
+      ],
+      "trigger": "task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'"
+    },
+    "fixVpn": {
+      "type": "FIX_VPN",
+      "tools": [
+        "disconnect_vpn",
+        "run_speed_test"
+      ],
+      "writes": [
+        "vpn_active",
+        "speed_test"
+      ],
+      "trigger": "task_state.vpn_active == true",
+      "fix": true
+    },
+    "verifySpeed": {
+      "type": "VERIFY_SPEED",
+      "tools": [
+        "run_speed_test"
+      ],
+      "writes": [
+        "speed_test",
+        "data_available"
+      ],
+      "trigger": "",
+      "terminal": true
+    },
+    "checkNetworkModeMms": {
+      "type": "CHECK_NETWORK_MODE",
+      "tools": [
+        "check_network_mode_preference"
+      ],
+      "writes": [
+        "network_mode"
+      ],
+      "trigger": "task_state.network_mode == null"
+    },
+    "fixNetworkModeMms": {
+      "type": "FIX_NETWORK_MODE_MMS",
+      "tools": [
+        "set_network_mode_preference",
+        "can_send_mms"
+      ],
+      "writes": [
+        "network_mode",
+        "can_send_mms"
+      ],
+      "trigger": "task_state.network_mode == '2g_only'",
+      "fix": true
+    },
+    "checkWifiCalling": {
+      "type": "CHECK_WIFI_CALLING",
+      "tools": [
+        "check_wifi_calling_status"
+      ],
+      "writes": [
+        "wifi_calling_on"
+      ],
+      "trigger": "task_state.can_send_mms != true"
+    },
+    "fixWifiCalling": {
+      "type": "FIX_WIFI_CALLING",
+      "tools": [
+        "toggle_wifi_calling",
+        "can_send_mms"
+      ],
+      "writes": [
+        "wifi_calling_on",
+        "can_send_mms"
+      ],
+      "trigger": "task_state.wifi_calling_on == true",
+      "fix": true
+    },
+    "checkMmsPerms": {
+      "type": "CHECK_MMS_PERMS",
+      "tools": [
+        "check_app_permissions"
+      ],
+      "writes": [
+        "mms_storage_perm",
+        "mms_sms_perm"
+      ],
+      "trigger": "task_state.can_send_mms != true"
+    },
+    "fixStoragePerm": {
+      "type": "FIX_STORAGE_PERM",
+      "tools": [
+        "grant_app_permission",
+        "can_send_mms"
+      ],
+      "writes": [
+        "mms_storage_perm",
+        "can_send_mms"
+      ],
+      "trigger": "task_state.mms_storage_perm == false",
+      "fix": true
+    },
+    "fixSmsPerm": {
+      "type": "FIX_SMS_PERM",
+      "tools": [
+        "grant_app_permission",
+        "can_send_mms"
+      ],
+      "writes": [
+        "mms_sms_perm",
+        "can_send_mms"
+      ],
+      "trigger": "task_state.mms_sms_perm == false",
+      "fix": true
+    },
+    "checkApnMms": {
+      "type": "CHECK_APN_MMS",
+      "tools": [
+        "check_apn_settings"
+      ],
+      "writes": [
+        "mmsc_url_present"
+      ],
+      "trigger": "task_state.can_send_mms != true"
+    },
+    "resetApnMms": {
+      "type": "RESET_APN_MMS",
+      "tools": [
+        "reset_apn_settings",
+        "can_send_mms"
+      ],
+      "writes": [
+        "mmsc_url_present",
+        "can_send_mms"
+      ],
+      "trigger": "task_state.mmsc_url_present == false",
+      "fix": true
+    },
+    "rebootMms": {
+      "type": "REBOOT_MMS",
+      "tools": [
+        "reboot_device"
+      ],
+      "writes": [
+        "apn_rebooted"
+      ],
+      "trigger": "task_state.mmsc_url_present == false and task_state.apn_rebooted != true",
+      "fix": true
+    },
+    "retestMms": {
+      "type": "RETEST_MMS",
+      "tools": [
+        "can_send_mms"
+      ],
+      "writes": [
+        "can_send_mms"
+      ],
+      "trigger": "task_state.can_send_mms != true"
+    },
+    "verifyMms": {
+      "type": "VERIFY_MMS",
+      "tools": [
+        "can_send_mms"
+      ],
+      "writes": [
+        "can_send_mms"
+      ],
+      "trigger": "",
+      "terminal": true
+    },
+    "escalate": {
+      "type": "ESCALATE",
+      "tools": [
+        "transfer_to_human_agents"
+      ],
+      "writes": [
+        "escalated"
+      ],
+      "trigger": "task_state.sim_status == 'locked_pin' or task_state.sim_status == 'locked_puk' or task_state.contract_ended == true",
+      "fix": true
+    }
+  }
+}

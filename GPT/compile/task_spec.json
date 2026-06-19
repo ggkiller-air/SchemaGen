@@ -1,0 +1,800 @@
+{
+  "no_service": {
+    "goal_template": "reach service_status == connected",
+    "success_when_all": [
+      "task_state.service_status == \"connected\""
+    ],
+    "task_state_schema": {
+      "fields": {
+        "goal": "string",
+        "customer_name": "string",
+        "phone_number": "string",
+        "is_abroad": "bool|null",
+        "pay_allowed": "bool|null",
+        "refuel_allowed": "bool|null",
+        "refuel_gb": "number|null",
+        "airplane_mode": "string|bool|null",
+        "apn_broken": "string|bool|null",
+        "apn_rebooted": "string|bool|null",
+        "bill_paid": "string|bool|null",
+        "can_send_mms": "string|bool|null",
+        "candidate_line_ids": "string|bool|null",
+        "contract_ended": "string|bool|null",
+        "customer_id": "string|bool|null",
+        "data_available": "string|bool|null",
+        "data_saver_on": "string|bool|null",
+        "data_usage_exceeded": "string|bool|null",
+        "escalated": "string|bool|null",
+        "line_id": "string|bool|null",
+        "line_roaming_enabled": "string|bool|null",
+        "line_suspended": "string|bool|null",
+        "mms_sms_perm": "string|bool|null",
+        "mms_storage_perm": "string|bool|null",
+        "mmsc_url_present": "string|bool|null",
+        "mobile_data_enabled": "string|bool|null",
+        "network_mode": "string|bool|null",
+        "overdue_bill_id": "string|bool|null",
+        "payment_requested": "string|bool|null",
+        "roaming_enabled_device": "string|bool|null",
+        "service_status": "string|bool|null",
+        "sim_status": "string|bool|null",
+        "speed_test": "string|bool|null",
+        "vpn_active": "string|bool|null",
+        "wifi_calling_on": "string|bool|null",
+        "resolved": "bool"
+      },
+      "enums": {
+        "sim_status": [
+          "active",
+          "missing",
+          "locked_pin",
+          "locked_puk"
+        ],
+        "service_status": [
+          "connected",
+          "no_service",
+          "searching"
+        ],
+        "speed_test": [
+          "no connection",
+          "excellent",
+          "good",
+          "fair",
+          "poor",
+          "very poor"
+        ]
+      }
+    },
+    "init_rules": [
+      "customer_name, phone_number: copy verbatim from the ticket.",
+      "is_abroad: true ONLY if the ticket explicitly says the user is abroad/traveling; false if it says at home / in their own country; else null.",
+      "pay_allowed: true ONLY if the ticket says the user authorized paying their overdue bill(s); else null.",
+      "refuel_allowed / refuel_gb: if the ticket authorizes a data refuel of N GB (e.g. 'will refuel N GB if necessary'), set refuel_allowed=true and refuel_gb=N; else both null.",
+      "ALL diagnostic/phase fields start null and are filled ONLY by their subtask from real tool output \u2014 never infer them from the ticket text.",
+      "resolved := false; escalated := false."
+    ],
+    "base_subtask_sequence": [
+      {
+        "name": "identifyCustomer",
+        "subtask_type": "IDENTIFY_CUSTOMER",
+        "when": "task_state.customer_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resolveLine",
+        "subtask_type": "RESOLVE_LINE",
+        "when": "task_state.line_id == null or task_state.candidate_line_ids != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkService",
+        "subtask_type": "CHECK_SERVICE",
+        "when": "task_state.resolved == false and task_state.service_status == null or task_state.resolved == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixAirplane",
+        "subtask_type": "FIX_AIRPLANE",
+        "when": "task_state.resolved == false and task_state.airplane_mode == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixSim",
+        "subtask_type": "FIX_SIM",
+        "when": "task_state.resolved == false and task_state.sim_status == 'missing'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkApn",
+        "subtask_type": "CHECK_APN",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.apn_broken == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixApn",
+        "subtask_type": "FIX_APN",
+        "when": "task_state.resolved == false and task_state.apn_broken == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkSuspension",
+        "subtask_type": "CHECK_SUSPENSION",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.line_id != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "findBill",
+        "subtask_type": "FIND_BILL",
+        "when": "task_state.resolved == false and task_state.line_suspended == true and task_state.contract_ended == false and task_state.overdue_bill_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "requestPayment",
+        "subtask_type": "REQUEST_PAYMENT",
+        "when": "task_state.resolved == false and task_state.overdue_bill_id != null and task_state.payment_requested != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "makePayment",
+        "subtask_type": "MAKE_PAYMENT",
+        "when": "task_state.resolved == false and task_state.payment_requested == true and task_state.pay_allowed == true and task_state.bill_paid != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resumeLine",
+        "subtask_type": "RESUME_LINE",
+        "when": "task_state.resolved == false and task_state.bill_paid == true and task_state.contract_ended == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "rebootService",
+        "subtask_type": "REBOOT_SERVICE",
+        "when": "task_state.resolved == false and task_state.line_suspended == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyService",
+        "subtask_type": "VERIFY_SERVICE",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyService",
+        "subtask_type": "VERIFY_SERVICE",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "escalate",
+        "subtask_type": "ESCALATE",
+        "when": "task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_pin' or task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_puk' or task_state.resolved == false and task_state.escalated != true and task_state.contract_ended == true",
+        "expects": [],
+        "produces": []
+      }
+    ]
+  },
+  "mobile_data": {
+    "goal_template": "reach speed_test == excellent",
+    "success_when_all": [
+      "task_state.speed_test == \"excellent\""
+    ],
+    "task_state_schema": {
+      "fields": {
+        "goal": "string",
+        "customer_name": "string",
+        "phone_number": "string",
+        "is_abroad": "bool|null",
+        "pay_allowed": "bool|null",
+        "refuel_allowed": "bool|null",
+        "refuel_gb": "number|null",
+        "airplane_mode": "string|bool|null",
+        "apn_broken": "string|bool|null",
+        "apn_rebooted": "string|bool|null",
+        "bill_paid": "string|bool|null",
+        "can_send_mms": "string|bool|null",
+        "candidate_line_ids": "string|bool|null",
+        "contract_ended": "string|bool|null",
+        "customer_id": "string|bool|null",
+        "data_available": "string|bool|null",
+        "data_saver_on": "string|bool|null",
+        "data_usage_exceeded": "string|bool|null",
+        "escalated": "string|bool|null",
+        "line_id": "string|bool|null",
+        "line_roaming_enabled": "string|bool|null",
+        "line_suspended": "string|bool|null",
+        "mms_sms_perm": "string|bool|null",
+        "mms_storage_perm": "string|bool|null",
+        "mmsc_url_present": "string|bool|null",
+        "mobile_data_enabled": "string|bool|null",
+        "network_mode": "string|bool|null",
+        "overdue_bill_id": "string|bool|null",
+        "payment_requested": "string|bool|null",
+        "roaming_enabled_device": "string|bool|null",
+        "service_status": "string|bool|null",
+        "sim_status": "string|bool|null",
+        "speed_test": "string|bool|null",
+        "vpn_active": "string|bool|null",
+        "wifi_calling_on": "string|bool|null",
+        "resolved": "bool"
+      },
+      "enums": {
+        "sim_status": [
+          "active",
+          "missing",
+          "locked_pin",
+          "locked_puk"
+        ],
+        "service_status": [
+          "connected",
+          "no_service",
+          "searching"
+        ],
+        "speed_test": [
+          "no connection",
+          "excellent",
+          "good",
+          "fair",
+          "poor",
+          "very poor"
+        ]
+      }
+    },
+    "init_rules": [
+      "customer_name, phone_number: copy verbatim from the ticket.",
+      "is_abroad: true ONLY if the ticket explicitly says the user is abroad/traveling; false if it says at home / in their own country; else null.",
+      "pay_allowed: true ONLY if the ticket says the user authorized paying their overdue bill(s); else null.",
+      "refuel_allowed / refuel_gb: if the ticket authorizes a data refuel of N GB (e.g. 'will refuel N GB if necessary'), set refuel_allowed=true and refuel_gb=N; else both null.",
+      "ALL diagnostic/phase fields start null and are filled ONLY by their subtask from real tool output \u2014 never infer them from the ticket text.",
+      "resolved := false; escalated := false."
+    ],
+    "base_subtask_sequence": [
+      {
+        "name": "identifyCustomer",
+        "subtask_type": "IDENTIFY_CUSTOMER",
+        "when": "task_state.customer_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resolveLine",
+        "subtask_type": "RESOLVE_LINE",
+        "when": "task_state.line_id == null or task_state.candidate_line_ids != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkService",
+        "subtask_type": "CHECK_SERVICE",
+        "when": "task_state.resolved == false and task_state.service_status == null or task_state.resolved == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixAirplane",
+        "subtask_type": "FIX_AIRPLANE",
+        "when": "task_state.resolved == false and task_state.airplane_mode == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixSim",
+        "subtask_type": "FIX_SIM",
+        "when": "task_state.resolved == false and task_state.sim_status == 'missing'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkApn",
+        "subtask_type": "CHECK_APN",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.apn_broken == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixApn",
+        "subtask_type": "FIX_APN",
+        "when": "task_state.resolved == false and task_state.apn_broken == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkSuspension",
+        "subtask_type": "CHECK_SUSPENSION",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.line_id != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "findBill",
+        "subtask_type": "FIND_BILL",
+        "when": "task_state.resolved == false and task_state.line_suspended == true and task_state.contract_ended == false and task_state.overdue_bill_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "requestPayment",
+        "subtask_type": "REQUEST_PAYMENT",
+        "when": "task_state.resolved == false and task_state.overdue_bill_id != null and task_state.payment_requested != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "makePayment",
+        "subtask_type": "MAKE_PAYMENT",
+        "when": "task_state.resolved == false and task_state.payment_requested == true and task_state.pay_allowed == true and task_state.bill_paid != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resumeLine",
+        "subtask_type": "RESUME_LINE",
+        "when": "task_state.resolved == false and task_state.bill_paid == true and task_state.contract_ended == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "rebootService",
+        "subtask_type": "REBOOT_SERVICE",
+        "when": "task_state.resolved == false and task_state.line_suspended == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyService",
+        "subtask_type": "VERIFY_SERVICE",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "diagnoseData",
+        "subtask_type": "DIAGNOSE_DATA",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == null or task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkNetworkStatus",
+        "subtask_type": "CHECK_NETWORK_STATUS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixRoamingDevice",
+        "subtask_type": "FIX_ROAMING_DEVICE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.is_abroad == true and task_state.roaming_enabled_device == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixLineRoaming",
+        "subtask_type": "FIX_LINE_ROAMING",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.is_abroad == true and task_state.roaming_enabled_device == true and task_state.line_roaming_enabled != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixMobileData",
+        "subtask_type": "FIX_MOBILE_DATA",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.mobile_data_enabled == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkDataUsage",
+        "subtask_type": "CHECK_DATA_USAGE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection' or task_state.resolved == false and task_state.service_status == 'connected' and task_state.data_available == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixDataUsage",
+        "subtask_type": "FIX_DATA_USAGE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.data_usage_exceeded == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkDataSaver",
+        "subtask_type": "CHECK_DATA_SAVER",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixDataSaver",
+        "subtask_type": "FIX_DATA_SAVER",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.data_saver_on == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkNetworkMode",
+        "subtask_type": "CHECK_NETWORK_MODE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixNetworkMode",
+        "subtask_type": "FIX_NETWORK_MODE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.network_mode == '2g_only' or task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.network_mode == '3g_only'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkVpn",
+        "subtask_type": "CHECK_VPN",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.speed_test != null and task_state.speed_test != 'excellent' and task_state.speed_test != 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixVpn",
+        "subtask_type": "FIX_VPN",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.vpn_active == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifySpeed",
+        "subtask_type": "VERIFY_SPEED",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifySpeed",
+        "subtask_type": "VERIFY_SPEED",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "escalate",
+        "subtask_type": "ESCALATE",
+        "when": "task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_pin' or task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_puk' or task_state.resolved == false and task_state.escalated != true and task_state.contract_ended == true",
+        "expects": [],
+        "produces": []
+      }
+    ]
+  },
+  "mms": {
+    "goal_template": "reach can_send_mms == True",
+    "success_when_all": [
+      "task_state.can_send_mms == true"
+    ],
+    "task_state_schema": {
+      "fields": {
+        "goal": "string",
+        "customer_name": "string",
+        "phone_number": "string",
+        "is_abroad": "bool|null",
+        "pay_allowed": "bool|null",
+        "refuel_allowed": "bool|null",
+        "refuel_gb": "number|null",
+        "airplane_mode": "string|bool|null",
+        "apn_broken": "string|bool|null",
+        "apn_rebooted": "string|bool|null",
+        "bill_paid": "string|bool|null",
+        "can_send_mms": "string|bool|null",
+        "candidate_line_ids": "string|bool|null",
+        "contract_ended": "string|bool|null",
+        "customer_id": "string|bool|null",
+        "data_available": "string|bool|null",
+        "data_saver_on": "string|bool|null",
+        "data_usage_exceeded": "string|bool|null",
+        "escalated": "string|bool|null",
+        "line_id": "string|bool|null",
+        "line_roaming_enabled": "string|bool|null",
+        "line_suspended": "string|bool|null",
+        "mms_sms_perm": "string|bool|null",
+        "mms_storage_perm": "string|bool|null",
+        "mmsc_url_present": "string|bool|null",
+        "mobile_data_enabled": "string|bool|null",
+        "network_mode": "string|bool|null",
+        "overdue_bill_id": "string|bool|null",
+        "payment_requested": "string|bool|null",
+        "roaming_enabled_device": "string|bool|null",
+        "service_status": "string|bool|null",
+        "sim_status": "string|bool|null",
+        "speed_test": "string|bool|null",
+        "vpn_active": "string|bool|null",
+        "wifi_calling_on": "string|bool|null",
+        "resolved": "bool"
+      },
+      "enums": {
+        "sim_status": [
+          "active",
+          "missing",
+          "locked_pin",
+          "locked_puk"
+        ],
+        "service_status": [
+          "connected",
+          "no_service",
+          "searching"
+        ],
+        "speed_test": [
+          "no connection",
+          "excellent",
+          "good",
+          "fair",
+          "poor",
+          "very poor"
+        ]
+      }
+    },
+    "init_rules": [
+      "customer_name, phone_number: copy verbatim from the ticket.",
+      "is_abroad: true ONLY if the ticket explicitly says the user is abroad/traveling; false if it says at home / in their own country; else null.",
+      "pay_allowed: true ONLY if the ticket says the user authorized paying their overdue bill(s); else null.",
+      "refuel_allowed / refuel_gb: if the ticket authorizes a data refuel of N GB (e.g. 'will refuel N GB if necessary'), set refuel_allowed=true and refuel_gb=N; else both null.",
+      "ALL diagnostic/phase fields start null and are filled ONLY by their subtask from real tool output \u2014 never infer them from the ticket text.",
+      "resolved := false; escalated := false."
+    ],
+    "base_subtask_sequence": [
+      {
+        "name": "identifyCustomer",
+        "subtask_type": "IDENTIFY_CUSTOMER",
+        "when": "task_state.customer_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resolveLine",
+        "subtask_type": "RESOLVE_LINE",
+        "when": "task_state.line_id == null or task_state.candidate_line_ids != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkService",
+        "subtask_type": "CHECK_SERVICE",
+        "when": "task_state.resolved == false and task_state.service_status == null or task_state.resolved == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixAirplane",
+        "subtask_type": "FIX_AIRPLANE",
+        "when": "task_state.resolved == false and task_state.airplane_mode == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixSim",
+        "subtask_type": "FIX_SIM",
+        "when": "task_state.resolved == false and task_state.sim_status == 'missing'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkApn",
+        "subtask_type": "CHECK_APN",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.apn_broken == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixApn",
+        "subtask_type": "FIX_APN",
+        "when": "task_state.resolved == false and task_state.apn_broken == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkSuspension",
+        "subtask_type": "CHECK_SUSPENSION",
+        "when": "task_state.resolved == false and task_state.service_status != 'connected' and task_state.line_id != null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "findBill",
+        "subtask_type": "FIND_BILL",
+        "when": "task_state.resolved == false and task_state.line_suspended == true and task_state.contract_ended == false and task_state.overdue_bill_id == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "requestPayment",
+        "subtask_type": "REQUEST_PAYMENT",
+        "when": "task_state.resolved == false and task_state.overdue_bill_id != null and task_state.payment_requested != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "makePayment",
+        "subtask_type": "MAKE_PAYMENT",
+        "when": "task_state.resolved == false and task_state.payment_requested == true and task_state.pay_allowed == true and task_state.bill_paid != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resumeLine",
+        "subtask_type": "RESUME_LINE",
+        "when": "task_state.resolved == false and task_state.bill_paid == true and task_state.contract_ended == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "rebootService",
+        "subtask_type": "REBOOT_SERVICE",
+        "when": "task_state.resolved == false and task_state.line_suspended == false and task_state.service_status != 'connected'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyService",
+        "subtask_type": "VERIFY_SERVICE",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "diagnoseData",
+        "subtask_type": "DIAGNOSE_DATA",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == null or task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkNetworkStatus",
+        "subtask_type": "CHECK_NETWORK_STATUS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixRoamingDevice",
+        "subtask_type": "FIX_ROAMING_DEVICE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.is_abroad == true and task_state.roaming_enabled_device == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixLineRoaming",
+        "subtask_type": "FIX_LINE_ROAMING",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.is_abroad == true and task_state.roaming_enabled_device == true and task_state.line_roaming_enabled != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixMobileData",
+        "subtask_type": "FIX_MOBILE_DATA",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.mobile_data_enabled == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkDataUsage",
+        "subtask_type": "CHECK_DATA_USAGE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test == 'no connection' or task_state.resolved == false and task_state.service_status == 'connected' and task_state.data_available == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixDataUsage",
+        "subtask_type": "FIX_DATA_USAGE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.data_usage_exceeded == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkNetworkModeMms",
+        "subtask_type": "CHECK_NETWORK_MODE",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.network_mode == null",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixNetworkModeMms",
+        "subtask_type": "FIX_NETWORK_MODE_MMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.network_mode == '2g_only'",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkWifiCalling",
+        "subtask_type": "CHECK_WIFI_CALLING",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.can_send_mms != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixWifiCalling",
+        "subtask_type": "FIX_WIFI_CALLING",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.wifi_calling_on == true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkMmsPerms",
+        "subtask_type": "CHECK_MMS_PERMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.can_send_mms != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixStoragePerm",
+        "subtask_type": "FIX_STORAGE_PERM",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.mms_storage_perm != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "fixSmsPerm",
+        "subtask_type": "FIX_SMS_PERM",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.mms_sms_perm != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "checkApnMms",
+        "subtask_type": "CHECK_APN_MMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.can_send_mms != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "resetApnMms",
+        "subtask_type": "RESET_APN_MMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.mmsc_url_present == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "rebootMms",
+        "subtask_type": "REBOOT_MMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.mmsc_url_present == false and task_state.apn_rebooted != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "retestMms",
+        "subtask_type": "RETEST_MMS",
+        "when": "task_state.resolved == false and task_state.service_status == 'connected' and task_state.speed_test != null and task_state.can_send_mms != true",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyMms",
+        "subtask_type": "VERIFY_MMS",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "verifyMms",
+        "subtask_type": "VERIFY_MMS",
+        "when": "task_state.resolved == false",
+        "expects": [],
+        "produces": []
+      },
+      {
+        "name": "escalate",
+        "subtask_type": "ESCALATE",
+        "when": "task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_pin' or task_state.resolved == false and task_state.escalated != true and task_state.sim_status == 'locked_puk' or task_state.resolved == false and task_state.escalated != true and task_state.contract_ended == true",
+        "expects": [],
+        "produces": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "get_customer_by_phone": {
+    "kind": "backend",
+    "args": [
+      "phone_number"
+    ],
+    "returns": "Customer object if found, None otherwise; raises ValueError if not found",
+    "sets": {
+      "customer_id": "Customer.customer_id",
+      "candidate_line_ids": "Customer.line_ids list"
+    }
+  },
+  "get_details_by_id": {
+    "kind": "backend",
+    "args": [
+      "id"
+    ],
+    "returns": "The object corresponding to the ID",
+    "sets": {
+      "line_id": "for Line object: Line.line_id if Line.phone_number matches task_state.phone_number",
+      "candidate_line_ids": "remove tested line id from candidate_line_ids until matching phone_number line is found",
+      "line_suspended": "from Line.status: Suspended->true, Active|Pending Activation|Closed->false",
+      "contract_ended": "from Line.contract_end_date compared to current date 2025-02-25: past date->true, null or today/future->false",
+      "line_roaming_enabled": "from Line.roaming_enabled: true->true, false->false"
+    }
+  },
+  "check_network_status": {
+    "kind": "device",
+    "args": [],
+    "returns": "Airplane Mode: ON/OFF\nSIM Card Status: <sim_status>\nCellular Connection: <service_status>\nCellular Signal: <signal_strength>\nCellular Network Type: <network_technology>\nMobile Data Enabled: Yes/No\nData Roaming Enabled: Yes/No\nWi-Fi Radio: ON/OFF\nWi-Fi Connected: Yes/No\nConnected Wi-Fi Network: <wifi_ssid>",
+    "sets": {
+      "airplane_mode": "from 'Airplane Mode: ON/OFF' line: ON->true, OFF->false",
+      "sim_status": "from 'SIM Card Status: <v>': one of active|missing|locked_pin|locked_puk",
+      "service_status": "from 'Cellular Connection: <v>': one of connected|no_service|searching",
+      "mobile_data_enabled": "from 'Mobile Data Enabled: Yes/No' line: Yes->true, No->false",
+      "roaming_enabled_device": "from 'Data Roaming Enabled: Yes/No' line: Yes->true, No->false"
+    }
+  },
+  "toggle_airplane_mode": {
+    "kind": "device",
+    "args": [],
+    "returns": "Airplane Mode is now ON/OFF.\nStatus Bar: <status indicators>",
+    "sets": {
+      "airplane_mode": "from 'Airplane Mode is now ON/OFF.' line: ON->true, OFF->false"
+    }
+  },
+  "reseat_sim_card": {
+    "kind": "device",
+    "args": [],
+    "returns": "SIM card re-seated successfully.\nStatus Bar: <status indicators>",
+    "sets": {
+      "sim_status": "successful reseat means missing->active, otherwise current SIM status remains active|locked_pin|locked_puk"
+    }
+  },
+  "check_apn_settings": {
+    "kind": "device",
+    "args": [],
+    "returns": "Current APN Name: <apn_name>\nMMSC URL (for picture messages): <mmsc_url>\n(These are technical settings, usually best left unchanged.)",
+    "sets": {
+      "apn_broken": "from 'Current APN Name: <apn_name>': broken->true, internet|carrier|default and any non-broken value->false",
+      "mmsc_url_present": "from 'MMSC URL (for picture messages): <mmsc_url>': Not Set->false, any URL/string other than Not Set->true"
+    },
+    "sentinel": [
+      "APN name 'broken' indicates broken APN settings",
+      "MMSC URL 'Not Set' indicates missing MMS URL"
+    ]
+  },
+  "reset_apn_settings": {
+    "kind": "device",
+    "args": [],
+    "returns": "APN settings will reset at reboot.\nStatus Bar: <status indicators>",
+    "sets": {
+      "apn_broken": "reset is scheduled; after reboot Current APN Name becomes default so broken->false",
+      "mmsc_url_present": "reset is scheduled; after reboot MMSC URL becomes present so Not Set->false and URL/string->true"
+    }
+  },
+  "reboot_device": {
+    "kind": "device",
+    "args": [],
+    "returns": "Resetting APN settings...\nRestarting network services...\nStatus Bar: <status indicators>",
+    "sets": {
+      "service_status": "from Status Bar after reboot: \u2708\ufe0f Airplane Mode or \ud83d\udcf5 No Signal->no_service, signal indicator Poor|Fair|Good|Excellent with network technology->connected",
+      "apn_rebooted": "reboot completed->true"
+    }
+  },
+  "get_bills_for_customer": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "limit"
+    ],
+    "returns": "List of Bill objects, ordered by issue date (newest first)",
+    "sets": {
+      "overdue_bill_id": "first Bill.bill_id where Bill.status is Overdue; if no overdue bill then null"
+    }
+  },
+  "send_payment_request": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "bill_id"
+    ],
+    "returns": "Payment request sent to the customer for bill <bill_id>",
+    "sets": {
+      "payment_requested": "return message 'Payment request sent to the customer for bill <bill_id>'->true, tool error/no message->false"
+    }
+  },
+  "check_payment_request": {
+    "kind": "device",
+    "args": [],
+    "returns": "No payment request has been made. OR You have a payment request for bill <bill_id> of <amount_due> USD.",
+    "sets": {
+      "payment_requested": "from output: 'You have a payment request for bill <bill_id> of <amount_due> USD.'->true, 'No payment request has been made.'->false"
+    }
+  },
+  "make_payment": {
+    "kind": "device",
+    "args": [],
+    "returns": "You do not have a payment request. OR Payment of <amount_due> USD has been made for bill <bill_id>.",
+    "sets": {
+      "bill_paid": "from output: 'Payment of <amount_due> USD has been made for bill <bill_id>.'->true, 'You do not have a payment request.'->false"
+    }
+  },
+  "resume_line": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "line_id"
+    ],
+    "returns": "{'message': 'Line resumed successfully', 'line': <updated Line>}",
+    "sets": {
+      "line_suspended": "successful resume sets Line.status to Active: Suspended before resume->false, Active after resume->false"
+    }
+  },
+  "run_speed_test": {
+    "kind": "device",
+    "args": [],
+    "returns": "Speed test failed: <description>. OR Speed Test Result: <speed_mbps> Mbps (<description>). <advice>",
+    "sets": {
+      "speed_test": "from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection",
+      "data_available": "from speed_test: no connection->false, excellent|good|fair|poor|very poor->true"
+    },
+    "vocab_collision": [
+      "The word 'Excellent' appears in status-bar/network signal output for signal strength and in speed-test output for internet speed."
+    ]
+  },
+  "toggle_roaming": {
+    "kind": "device",
+    "args": [],
+    "returns": "Data Roaming is now ON/OFF.\nStatus Bar: <status indicators>",
+    "sets": {
+      "roaming_enabled_device": "from 'Data Roaming is now ON/OFF.' line: ON->true, OFF->false"
+    }
+  },
+  "enable_roaming": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "line_id"
+    ],
+    "returns": "Roaming was already enabled OR Roaming enabled successfully",
+    "sets": {
+      "line_roaming_enabled": "from output: 'Roaming enabled successfully'->true, 'Roaming was already enabled'->true"
+    }
+  },
+  "toggle_data": {
+    "kind": "device",
+    "args": [],
+    "returns": "Mobile Data is now ON/OFF.\nStatus Bar: <status indicators>",
+    "sets": {
+      "mobile_data_enabled": "from 'Mobile Data is now ON/OFF.' line: ON->true, OFF->false"
+    }
+  },
+  "get_data_usage": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "line_id"
+    ],
+    "returns": "{'line_id': <line_id>, 'data_used_gb': <data_used_gb>, 'data_limit_gb': <data_limit_gb>, 'data_refueling_gb': <data_refueling_gb>, 'cycle_end_date': <cycle_end_date>}",
+    "sets": {
+      "data_usage_exceeded": "from returned numbers: data_used_gb > data_limit_gb + data_refueling_gb->true, data_used_gb <= data_limit_gb + data_refueling_gb->false"
+    }
+  },
+  "refuel_data": {
+    "kind": "backend",
+    "args": [
+      "customer_id",
+      "line_id",
+      "gb_amount"
+    ],
+    "returns": "{'message': 'Successfully added <gb_amount> GB of data for line <line_id> for $<charge_amount>', 'new_data_refueling_gb': <value>, 'charge': <charge_amount>}",
+    "sets": {
+      "data_usage_exceeded": "after successful refuel: if data_used_gb <= data_limit_gb + new_data_refueling_gb->false, otherwise true"
+    }
+  },
+  "check_data_restriction_status": {
+    "kind": "device",
+    "args": [],
+    "returns": "Data Saver mode is ON (limits data usage). OR Data Saver mode is OFF.",
+    "sets": {
+      "data_saver_on": "from output: 'Data Saver mode is ON (limits data usage).'->true, 'Data Saver mode is OFF.'->false"
+    }
+  },
+  "toggle_data_saver_mode": {
+    "kind": "device",
+    "args": [],
+    "returns": "Data Saver Mode is now ON/OFF.\nStatus Bar: <status indicators>",
+    "sets": {
+      "data_saver_on": "from 'Data Saver Mode is now ON/OFF.' line: ON->true, OFF->false"
+    }
+  },
+  "check_network_mode_preference": {
+    "kind": "device",
+    "args": [],
+    "returns": "Network Mode Preference: <network_mode>",
+    "sets": {
+      "network_mode": "from 'Network Mode Preference: <v>': one of 2g_only|3g_only|4g_only|4g_5g_preferred"
+    }
+  },
+  "set_network_mode_preference": {
+    "kind": "device",
+    "args": [
+      "mode"
+    ],
+    "returns": "Preferred Network Mode set to: <network_mode>\nStatus Bar: <status indicators> OR Failed to set network mode: '<mode>' is not a valid option. Please use one of: <options>\nStatus Bar: <status indicators>",
+    "sets": {
+      "network_mode": "from 'Preferred Network Mode set to: <v>': one of 2g_only|3g_only|4g_only|4g_5g_preferred; fix target is 4g_5g_preferred"
+    }
+  },
+  "check_vpn_status": {
+    "kind": "device",
+    "args": [],
+    "returns": "VPN is ON and connected. Details: <details> OR VPN is ON and connected (no specific details available). OR VPN is turned ON in settings, but currently not connected. OR VPN is turned OFF.",
+    "sets": {
+      "vpn_active": "from output: starts with 'VPN is ON and connected'->true, 'VPN is turned ON in settings, but currently not connected.'->false, 'VPN is turned OFF.'->false"
+    }
+  },
+  "disconnect_vpn": {
+    "kind": "device",
+    "args": [],
+    "returns": "VPN disconnected successfully.\nStatus Bar: <status indicators> OR No active VPN connection to disconnect.\nStatus Bar: <status indicators>",
+    "sets": {
+      "vpn_active": "from output: 'VPN disconnected successfully.'->false, 'No active VPN connection to disconnect.'->false"
+    }
+  },
+  "check_wifi_calling_status": {
+    "kind": "device",
+    "args": [],
+    "returns": "Wi-Fi Calling is currently turned ON/OFF.",
+    "sets": {
+      "wifi_calling_on": "from 'Wi-Fi Calling is currently turned ON/OFF.': ON->true, OFF->false"
+    }
+  },
+  "toggle_wifi_calling": {
+    "kind": "device",
+    "args": [],
+    "returns": "Wi-Fi Calling is now ON/OFF.\nStatus Bar: <status indicators>",
+    "sets": {
+      "wifi_calling_on": "from 'Wi-Fi Calling is now ON/OFF.' line: ON->true, OFF->false"
+    }
+  },
+  "check_app_permissions": {
+    "kind": "device",
+    "args": [
+      "app_name"
+    ],
+    "returns": "App '<app_name>' not found on this phone. OR App '<app_name>' currently has no permissions granted. OR App '<app_name>' has permission for: <permissions>.",
+    "sets": {
+      "mms_storage_perm": "for app_name 'messaging': output permission list contains 'storage'->true, output says no permissions/not found or permission list lacks 'storage'->false",
+      "mms_sms_perm": "for app_name 'messaging': output permission list contains 'sms'->true, output says no permissions/not found or permission list lacks 'sms'->false"
+    }
+  },
+  "grant_app_permission": {
+    "kind": "device",
+    "args": [
+      "app_name",
+      "permission"
+    ],
+    "returns": "Success. Permission '<permission>' granted to app '<app_name>'.\nStatus Bar: <status indicators> OR Error. <message>\nStatus Bar: <status indicators>",
+    "sets": {
+      "mms_storage_perm": "when app_name is 'messaging' and permission is 'storage': Success->true, Error->false",
+      "mms_sms_perm": "when app_name is 'messaging' and permission is 'sms': Success->true, Error->false"
+    }
+  },
+  "can_send_mms": {
+    "kind": "device",
+    "args": [],
+    "returns": "Your messaging app can send MMS messages. OR Your messaging app cannot send MMS messages.",
+    "sets": {
+      "can_send_mms": "from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false"
+    }
+  },
+  "transfer_to_human_agents": {
+    "kind": "backend",
+    "args": [
+      "summary"
+    ],
+    "returns": "Transfer successful",
+    "sets": {
+      "escalated": "from output 'Transfer successful'->true, any tool error/no transfer->false"
+    }
+  }
+}

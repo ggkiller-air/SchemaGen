@@ -1,0 +1,115 @@
+[
+  {
+    "id": "K1a_speed_for_data_unavailable",
+    "concept": "signal-strength is not data-speed (data-unavailable paths)",
+    "why": "run_speed_test is the ONLY source of data-speed/availability truth. After a fix toggle the 8B is tempted to read the toggle's status-bar 'Excellent' (which is SIGNAL strength) as data speed. For data-UNAVAILABLE faults (mobile data off, roaming off, data allowance exceeded) the task is resolved once data is back at ANY speed.",
+    "applies_to": {"subtask_types": ["FIX_MOBILE_DATA", "FIX_ROAMING_DEVICE", "FIX_LINE_ROAMING", "FIX_DATA_USAGE"]},
+    "field": "parse_rules",
+    "text": "Set task_state.speed_test / data_available / resolved ONLY from a run_speed_test result: 'Speed Test Result: <n> Mbps (<Desc>).' -> speed_test = <Desc> word lowercased, data_available = true; 'Speed test failed: No Connection.' -> speed_test = 'no connection', data_available = false. NEVER set these from a toggle/enable result — a status-bar 'Excellent' there is SIGNAL strength, NOT data speed, and means nothing here."
+  },
+  {
+    "id": "K1b_speed_for_data_slow",
+    "concept": "signal-strength is not data-speed (data-slow paths; resolve only at Excellent)",
+    "why": "Same signal-vs-speed trap, but for data-SLOW faults (data saver on, 2G/3G network mode, slow VPN) the data is present yet throttled, so the task is resolved ONLY when the re-measured speed is Excellent. This matters on multi-fault tasks: a non-Excellent reading means another cause remains and the agent must keep fixing.",
+    "applies_to": {"subtask_types": ["FIX_DATA_SAVER", "FIX_NETWORK_MODE", "FIX_VPN", "VERIFY_SPEED"]},
+    "field": "parse_rules",
+    "text": "Set task_state.speed_test / data_available / resolved ONLY from a run_speed_test result: 'Speed Test Result: <n> Mbps (<Desc>).' -> speed_test = <Desc> word lowercased, data_available = true, resolved = true ONLY if <Desc> is Excellent; 'Speed test failed: No Connection.' -> speed_test = 'no connection', data_available = false, resolved stays false. NEVER set these from a toggle/enable result — a status-bar 'Excellent' there is SIGNAL strength, NOT data speed."
+  },
+  {
+    "id": "K2_mms_negation",
+    "concept": "can_send_mms prose negation",
+    "why": "can_send_mms returns a sentence, and the 8B frequently flips its sense. ANY 'cannot' or 'not' means MMS is still broken; only an unqualified 'can send' means success.",
+    "applies_to": {"match": {"tool": "can_send_mms"}},
+    "field": "parse_rules",
+    "text": "Read the can_send_mms result carefully: if it contains 'cannot' or 'not', set task_state.can_send_mms = false and do NOT set resolved. ONLY if it says the app 'can send' with NO 'cannot'/'not' anywhere, set can_send_mms = true and resolved = true."
+  },
+  {
+    "id": "K3_apn_name_sentinel",
+    "concept": "APN-name broken/Not-Set sentinel",
+    "why": "A broken APN is reported as the literal name 'broken' or 'Not Set'; a healthy APN shows a normal carrier name. The 8B reads the field label and assumes it is configured.",
+    "applies_to": {"match": {"tool": "check_apn_settings", "field": "apn_broken"}},
+    "field": "parse_rules",
+    "text": "From 'Current APN Name: <v>' set task_state.apn_broken = true if the name is 'broken' or 'Not Set', otherwise false (a working APN shows a normal carrier name like 'internet')."
+  },
+  {
+    "id": "K4_mmsc_url_sentinel",
+    "concept": "MMSC-URL Not-Set sentinel",
+    "why": "A missing MMSC URL prints 'Not Set' (empty); the 8B sees the label and treats it as present, so MMS-by-APN tasks never trigger the reset.",
+    "applies_to": {"match": {"tool": "check_apn_settings", "field": "mmsc_url_present"}},
+    "field": "parse_rules",
+    "text": "From 'MMSC URL (for picture messages): <v>' set task_state.mmsc_url_present = false if it is 'Not Set' (empty), otherwise true."
+  },
+  {
+    "id": "K5_contract_end_date",
+    "concept": "contract-ended vs pinned current date 2025-02-25",
+    "why": "A suspension can be lifted ONLY if the contract has not ended; 'ended' means contract_end_date is strictly before the pinned current date 2025-02-25. The 8B omits this field or compares the dates the wrong way, so contract-ended suspensions are wrongly resumed instead of escalated.",
+    "applies_to": {"match": {"field": "contract_ended"}},
+    "field": "parse_rules",
+    "text": "You MUST ALSO set task_state.contract_ended from the line's contract_end_date in the SAME response: it is true ONLY if that date is strictly before the current date 2025-02-25, otherwise false. Examples: '2026-12-31' -> false (2026 is after 2025); '2025-06-30' -> false; '2025-01-31' or any 2024 date -> true. Never omit contract_ended."
+  },
+
+  {
+    "id": "S1_roaming_enable_success",
+    "concept": "enable_roaming success / already-enabled sentinel",
+    "why": "enable_roaming returns 'Roaming enabled successfully' or 'Roaming was already enabled' (when the line was already roaming). The 8B only reads roaming from the line details and never marks the fix done on these strings -> the fix loops enable_roaming forever and the agent never advances to the remaining faults (e.g. mobile data still off). This single missing sentinel caused most multi-fault abroad-roaming failures.",
+    "applies_to": {"match": {"tool": "enable_roaming"}},
+    "field": "parse_rules",
+    "text": "After enable_roaming returns 'Roaming enabled successfully' OR 'Roaming was already enabled', set task_state.line_roaming_enabled = true (both strings mean the line is now roaming-enabled). Then continue to the next applicable fix."
+  },
+  {
+    "id": "S2_sim_reseat_success",
+    "concept": "reseat_sim_card success sentinel",
+    "why": "reseat_sim_card returns 'SIM card re-seated successfully.' which clears a 'missing' SIM. The 8B may not update sim_status, so FIX_SIM never completes.",
+    "applies_to": {"match": {"tool": "reseat_sim_card"}},
+    "field": "parse_rules",
+    "text": "After reseat_sim_card returns 'SIM card re-seated successfully.', set task_state.sim_status = 'active' (a reseat fixes a missing SIM). A SIM locked with PIN/PUK is NOT fixed by reseating — that must be escalated."
+  },
+  {
+    "id": "S3_vpn_disconnect_success",
+    "concept": "disconnect_vpn success sentinel",
+    "why": "disconnect_vpn returns 'VPN disconnected successfully.'; the 8B may leave vpn_active set, so the VPN fix won't confirm and loops.",
+    "applies_to": {"match": {"tool": "disconnect_vpn"}},
+    "field": "parse_rules",
+    "text": "After disconnect_vpn returns 'VPN disconnected successfully.' (or 'No active VPN connection to disconnect.'), set task_state.vpn_active = false."
+  },
+  {
+    "id": "S4_apn_reset_success",
+    "concept": "reset_apn_settings reboot sentinel (APN name)",
+    "why": "reset_apn_settings returns 'APN settings will reset at reboot.'; the fix is confirmed by this string (the actual effect lands at the downstream reboot node). Without it FIX_APN never marks apn_broken false and loops.",
+    "applies_to": {"subtask_types": ["FIX_APN"]},
+    "field": "parse_rules",
+    "text": "After reset_apn_settings returns 'APN settings will reset at reboot.', set task_state.apn_broken = false (a reboot step then applies it)."
+  },
+  {
+    "id": "S5_mmsc_reset_success",
+    "concept": "reset_apn_settings reboot sentinel (MMSC URL)",
+    "why": "The same reset string restores the default APN, which includes the MMSC URL; RESET_APN_MMS must set mmsc_url_present true on it.",
+    "applies_to": {"subtask_types": ["RESET_APN_MMS"]},
+    "field": "parse_rules",
+    "text": "After reset_apn_settings returns 'APN settings will reset at reboot.', set task_state.mmsc_url_present = true (the default APN includes the MMSC URL; a reboot applies it)."
+  },
+  {
+    "id": "S6_resume_line_success",
+    "concept": "resume_line success sentinel",
+    "why": "resume_line returns a result whose message is 'Line resumed successfully'; the 8B may not clear line_suspended, stalling the suspension flow.",
+    "applies_to": {"match": {"tool": "resume_line"}},
+    "field": "parse_rules",
+    "text": "After resume_line returns 'Line resumed successfully', set task_state.line_suspended = false. The user must then reboot the device for service to return."
+  },
+  {
+    "id": "S7_refuel_amount",
+    "concept": "data refuel = exactly 2.0 GB, confirm by speed test",
+    "why": "The env reward asserts exactly 2.0 GB refueled; the agent must call refuel_data with gb_amount 2.0 and then confirm data with run_speed_test (not the refuel message).",
+    "applies_to": {"match": {"tool": "refuel_data"}},
+    "field": "parse_rules",
+    "text": "Call refuel_data with gb_amount exactly 2.0. After it returns its confirmation, data is restored — confirm with run_speed_test and set speed_test/data_available from that speed test only."
+  },
+  {
+    "id": "M1_escalate_when_concrete",
+    "concept": "escalate triggers spelled out for the 8B",
+    "why": "The 8B reads 'escalate when no remaining applicable fix' too vaguely and stops (agent_stop) without transferring. Naming the concrete unfixable cases makes it actually fire transfer_to_human_agents.",
+    "applies_to": {"subtask_types": ["ESCALATE"]},
+    "field": "executor_sys_rules",
+    "text": "Escalate by calling transfer_to_human_agents ONCE, then tell the user they are being transferred, when the issue cannot be fixed by you: a SIM locked with PIN or PUK (sim_status 'locked_pin'/'locked_puk'), a line whose contract has ended (contract_ended true), or when all relevant diagnostics and fixes have been tried without restoring service. After 'Transfer successful' set task_state.escalated = true and do NOT call transfer_to_human_agents again."
+  }
+]

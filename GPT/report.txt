@@ -1,0 +1,112 @@
+SPEC = GPT/compile   vs   golden
+
+==================================================================
+PART A — task_spec: sequence + guard
+==================================================================
+[no_service] order match: False (16 nodes)
+[mobile_data] order match: False (30 nodes)
+[mms] order match: False (35 nodes)
+guards: exact=21 semantic=0 differ=60 / 81
+  gap no_service/resolveLine: golden-extra ['task_state.customer_id != null']
+  gap no_service/checkService: golden-extra []
+  gap no_service/checkApn: golden-extra ['task_state.service_status != null', "task_state.sim_status == 'active'"]
+  gap no_service/checkSuspension: golden-extra ['task_state.apn_broken == false', 'task_state.line_suspended == null', 'task_state.service_status != null']
+  gap no_service/findBill: golden-extra ['task_state.pay_allowed == true']
+  gap no_service/makePayment: golden-extra []
+  gap no_service/resumeLine: golden-extra ['task_state.line_suspended == true']
+  gap no_service/rebootService: golden-extra ['task_state.bill_paid == true']
+  gap no_service/verifyService: golden-extra ['task_state.escalated != true']
+  gap no_service/verifyService: golden-extra ['task_state.escalated != true']
+  gap no_service/escalate: golden-extra []
+  gap mobile_data/resolveLine: golden-extra ['task_state.customer_id != null']
+  gap mobile_data/checkService: golden-extra []
+  gap mobile_data/checkApn: golden-extra ['task_state.service_status != null', "task_state.sim_status == 'active'"]
+  gap mobile_data/checkSuspension: golden-extra ['task_state.apn_broken == false', 'task_state.line_suspended == null', 'task_state.service_status != null']
+  gap mobile_data/findBill: golden-extra ['task_state.pay_allowed == true']
+  gap mobile_data/makePayment: golden-extra []
+  gap mobile_data/resumeLine: golden-extra ['task_state.line_suspended == true']
+  gap mobile_data/rebootService: golden-extra ['task_state.bill_paid == true']
+  gap mobile_data/verifyService: golden-extra []
+  gap mobile_data/diagnoseData: golden-extra []
+  gap mobile_data/checkNetworkStatus: golden-extra ['task_state.data_available == false']
+  gap mobile_data/fixRoamingDevice: golden-extra ['task_state.data_available == false']
+  gap mobile_data/fixLineRoaming: golden-extra ['task_state.data_available == false', 'task_state.line_roaming_enabled != true']
+  gap mobile_data/fixMobileData: golden-extra ['task_state.data_available == false']
+  gap mobile_data/checkDataUsage: golden-extra ['task_state.data_usage_exceeded == null', 'task_state.mobile_data_enabled == true']
+  gap mobile_data/fixDataUsage: golden-extra ['task_state.data_available == false']
+  gap mobile_data/checkDataSaver: golden-extra ['task_state.data_saver_on == null']
+  gap mobile_data/checkNetworkMode: golden-extra ['task_state.network_mode == null']
+  gap mobile_data/fixNetworkMode: golden-extra ["task_state.network_mode != '4g_5g_preferred'", 'task_state.network_mode != null']
+  gap mobile_data/checkVpn: golden-extra ['task_state.vpn_active == null']
+  gap mobile_data/verifySpeed: golden-extra ['task_state.data_available == true', "task_state.service_status == 'connected'"]
+  gap mobile_data/verifySpeed: golden-extra ['task_state.data_available == true', "task_state.service_status == 'connected'"]
+  gap mobile_data/escalate: golden-extra []
+  gap mms/resolveLine: golden-extra ['task_state.customer_id != null']
+  gap mms/checkService: golden-extra []
+  gap mms/checkApn: golden-extra ['task_state.service_status != null', "task_state.sim_status == 'active'"]
+  gap mms/checkSuspension: golden-extra ['task_state.apn_broken == false', 'task_state.line_suspended == null', 'task_state.service_status != null']
+  gap mms/findBill: golden-extra ['task_state.pay_allowed == true']
+  gap mms/makePayment: golden-extra []
+  gap mms/resumeLine: golden-extra ['task_state.line_suspended == true']
+  gap mms/rebootService: golden-extra ['task_state.bill_paid == true']
+  gap mms/verifyService: golden-extra []
+  gap mms/diagnoseData: golden-extra []
+  gap mms/checkNetworkStatus: golden-extra ['task_state.data_available == false']
+  gap mms/fixRoamingDevice: golden-extra ['task_state.data_available == false']
+  gap mms/fixLineRoaming: golden-extra ['task_state.data_available == false', 'task_state.line_roaming_enabled != true']
+  gap mms/fixMobileData: golden-extra ['task_state.data_available == false']
+  gap mms/checkDataUsage: golden-extra ['task_state.data_usage_exceeded == null', 'task_state.mobile_data_enabled == true']
+  gap mms/fixDataUsage: golden-extra ['task_state.data_available == false']
+  gap mms/fixNetworkModeMms: golden-extra ["task_state.network_mode != '4g_5g_preferred'", 'task_state.network_mode != null']
+  gap mms/checkWifiCalling: golden-extra ['task_state.wifi_calling_on == null']
+  gap mms/checkMmsPerms: golden-extra []
+  gap mms/checkApnMms: golden-extra ['task_state.mmsc_url_present == null']
+  gap mms/resetApnMms: golden-extra []
+  gap mms/rebootMms: golden-extra ['task_state.mmsc_url_present == true']
+  gap mms/retestMms: golden-extra ['task_state.apn_rebooted == true', 'task_state.can_send_mms == null']
+  gap mms/verifyMms: golden-extra ['task_state.data_available == true', "task_state.service_status == 'connected'"]
+  gap mms/verifyMms: golden-extra ['task_state.data_available == true', "task_state.service_status == 'connected'"]
+  gap mms/escalate: golden-extra []
+
+==================================================================
+PART B — subtask_spec field-level (allow-list / done / M-scaffold presence)
+==================================================================
+allow-list match: 31/40
+  CHECK_SUSPENSION: golden-only[] compiled-only['line_roaming_enabled']
+  FIX_ROAMING_DEVICE: golden-only['data_available'] compiled-only[]
+  FIX_LINE_ROAMING: golden-only['data_available'] compiled-only[]
+  FIX_MOBILE_DATA: golden-only['data_available'] compiled-only[]
+  FIX_DATA_USAGE: golden-only['data_available'] compiled-only[]
+  FIX_DATA_SAVER: golden-only['data_available'] compiled-only[]
+  FIX_NETWORK_MODE: golden-only['data_available'] compiled-only[]
+  FIX_VPN: golden-only['data_available'] compiled-only[]
+  RESET_APN_MMS: golden-only[] compiled-only['can_send_mms', 'resolved']
+done_when_all field match: 31/40
+  CHECK_SERVICE: golden-only[] compiled-only['airplane_mode']
+  FIX_SIM: golden-only['sim_status'] compiled-only[]
+  FIX_APN: golden-only['service_status'] compiled-only['apn_broken']
+  CHECK_SUSPENSION: golden-only[] compiled-only['line_roaming_enabled']
+  DIAGNOSE_DATA: golden-only[] compiled-only['data_available']
+  FIX_DATA_USAGE: golden-only[] compiled-only['data_usage_exceeded']
+  FIX_NETWORK_MODE: golden-only['network_mode'] compiled-only[]
+  FIX_NETWORK_MODE_MMS: golden-only['network_mode'] compiled-only[]
+  RESET_APN_MMS: golden-only[] compiled-only['can_send_mms']
+on_enter_reset presence match: 36/40    retest_guard presence match: 36/40
+
+==================================================================
+PART C — K scan (caveat residue in golden parse_rules)
+==================================================================
+caveat lines: 16 across 5 concepts
+  K1 excellent=signal    7 sites: ['FIX_ROAMING_DEVICE', 'FIX_LINE_ROAMING', 'FIX_MOBILE_DATA', 'FIX_DATA_USAGE', 'FIX_DATA_SAVER', 'FIX_NETWORK_MODE', 'FIX_VPN']
+  K2 mms-negation        6 sites: ['FIX_NETWORK_MODE_MMS', 'FIX_WIFI_CALLING', 'FIX_STORAGE_PERM', 'FIX_SMS_PERM', 'RETEST_MMS', 'VERIFY_MMS']
+  K3 apn-sentinel        1 sites: ['CHECK_APN']
+  K4 mmsc-sentinel       1 sites: ['CHECK_APN_MMS']
+  K5 contract-date       1 sites: ['CHECK_SUSPENSION']
+
+==================================================================
+PART D — completeness vs golden_minus_k (target = complete spec, K aside)
+==================================================================
+shared subtask types: 40
+  base_action tool lists match : 35/40
+  args-populated matches golden : 40/40
+  parse_rule count within ±1    : 39/40

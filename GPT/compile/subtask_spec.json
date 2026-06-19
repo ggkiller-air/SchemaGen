@@ -1,0 +1,1636 @@
+{
+  "IDENTIFY_CUSTOMER": {
+    "goal_template": "resolver via get_customer_by_phone",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "get_customer_by_phone",
+        "args": {
+          "phone_number": "<task_state.phone_number>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call get_customer_by_phone with args {\"phone_number\": \"<task_state.phone_number>\"} once."
+    ],
+    "parse_rules": [
+      "From get_customer_by_phone output set task_state.customer_id (Customer.customer_id).",
+      "From get_customer_by_phone output set task_state.candidate_line_ids (Customer.line_ids list).",
+      "Set task_state.candidate_line_ids to the customer's line_ids list VERBATIM as a JSON array, e.g. [\"L1001\",\"L1002\",\"L1003\"] \u2014 the resolver walks it one at a time."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.customer_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.candidate_line_ids"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.customer_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.customer_id\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.candidate_line_ids\", \"value\": \"<v>\"}]}"
+  },
+  "RESOLVE_LINE": {
+    "goal_template": "resolver via get_details_by_id",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "get_details_by_id",
+        "args": {
+          "id": "<FIRST id in task_state.candidate_line_ids>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call get_details_by_id with args {\"id\": \"<FIRST id in task_state.candidate_line_ids>\"} once."
+    ],
+    "parse_rules": [
+      "Look at the single line returned by get_details_by_id.",
+      "IF that line's phone_number == task_state.phone_number: set task_state.line_id = that line's line_id (you are done).",
+      "OTHERWISE (the phone_number does NOT match): do NOT set line_id. Instead set task_state.candidate_line_ids to the SAME list with its FIRST element removed, so the next call inspects the next candidate line. Keep walking until a phone_number matches."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.line_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.candidate_line_ids"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.line_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.line_id\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.candidate_line_ids\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_SERVICE": {
+    "goal_template": "diagnostic via check_network_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_network_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_network_status (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_network_status output set task_state.airplane_mode (from 'Airplane Mode: ON/OFF' line: ON->true, OFF->false).",
+      "From check_network_status output set task_state.sim_status (from 'SIM Card Status: <v>': one of active|missing|locked_pin|locked_puk).",
+      "From check_network_status output set task_state.service_status (from 'Cellular Connection: <v>': one of connected|no_service|searching)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        },
+        {
+          "op": "set",
+          "path": "task_state.airplane_mode"
+        },
+        {
+          "op": "set",
+          "path": "task_state.sim_status"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.airplane_mode != null",
+      "task_state.service_status != null",
+      "task_state.sim_status != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.airplane_mode\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.sim_status\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_AIRPLANE": {
+    "goal_template": "fix via toggle_airplane_mode, check_network_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "toggle_airplane_mode",
+        "args": {},
+        "when": "task_state.airplane_mode == true"
+      },
+      {
+        "tool": "check_network_status",
+        "args": {},
+        "when": "after toggle_airplane_mode succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call toggle_airplane_mode (no arguments).",
+      "Step 2: call check_network_status (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From toggle_airplane_mode output set task_state.airplane_mode (from 'Airplane Mode is now ON/OFF.' line: ON->true, OFF->false).",
+      "From check_network_status output set task_state.service_status (from 'Cellular Connection: <v>': one of connected|no_service|searching)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.airplane_mode"
+        },
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.airplane_mode == false",
+      "task_state.service_status != null"
+    ],
+    "on_enter_reset": [
+      "service_status"
+    ],
+    "retest_guard": {
+      "when": "task_state.airplane_mode == false",
+      "restrict_to": [
+        "check_network_status"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.airplane_mode\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_SIM": {
+    "goal_template": "fix via reseat_sim_card, check_network_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "reseat_sim_card",
+        "args": {},
+        "when": "task_state.sim_status == 'missing'"
+      },
+      {
+        "tool": "check_network_status",
+        "args": {},
+        "when": "after reseat_sim_card succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call reseat_sim_card (no arguments).",
+      "Step 2: call check_network_status (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From reseat_sim_card output set task_state.sim_status (successful reseat means missing->active, otherwise current SIM status remains active|locked_pin|locked_puk).",
+      "From check_network_status output set task_state.service_status (from 'Cellular Connection: <v>': one of connected|no_service|searching)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.sim_status"
+        },
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.service_status != null"
+    ],
+    "on_enter_reset": [
+      "service_status"
+    ],
+    "retest_guard": {
+      "when": "task_state.sim_status == 'active'",
+      "restrict_to": [
+        "check_network_status"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.sim_status\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_APN": {
+    "goal_template": "diagnostic via check_apn_settings",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_apn_settings",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_apn_settings (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_apn_settings output set task_state.apn_broken (from 'Current APN Name: <apn_name>': broken->true, internet|carrier|default and any non-broken value->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.apn_broken"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.apn_broken != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.apn_broken\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_APN": {
+    "goal_template": "fix via reset_apn_settings, reboot_device",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "reset_apn_settings",
+        "args": {},
+        "when": "task_state.apn_broken == true"
+      },
+      {
+        "tool": "reboot_device",
+        "args": {},
+        "when": "after reset_apn_settings succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call reset_apn_settings (no arguments).",
+      "Step 2: call reboot_device (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From reset_apn_settings output set task_state.apn_broken (reset is scheduled; after reboot Current APN Name becomes default so broken->false).",
+      "From reboot_device output set task_state.service_status (from Status Bar after reboot: \u2708\ufe0f Airplane Mode or \ud83d\udcf5 No Signal->no_service, signal indicator Poor|Fair|Good|Excellent with network technology->connected)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.apn_broken"
+        },
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.apn_broken != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.apn_broken\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_SUSPENSION": {
+    "goal_template": "diagnostic via get_details_by_id",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "get_details_by_id",
+        "args": {
+          "id": "<task_state.line_id>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call get_details_by_id with args {\"id\": \"<task_state.line_id>\"}.",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From get_details_by_id output set task_state.line_suspended (from Line.status: Suspended->true, Active|Pending Activation|Closed->false).",
+      "From get_details_by_id output set task_state.contract_ended (from Line.contract_end_date compared to current date 2025-02-25: past date->true, null or today/future->false).",
+      "From get_details_by_id output set task_state.line_roaming_enabled (from Line.roaming_enabled: true->true, false->false).",
+      "If get_details_by_id output has Line.status == \"Suspended\" AND Line.contract_end_date is a past date before 2025-02-25, set task_state.contract_ended=true and do not treat the suspension as bill-payment-resumable; contract-ended suspension requires transfer_to_human_agents."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.line_suspended"
+        },
+        {
+          "op": "set",
+          "path": "task_state.contract_ended"
+        },
+        {
+          "op": "set",
+          "path": "task_state.line_roaming_enabled"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.contract_ended != null",
+      "task_state.line_roaming_enabled != null",
+      "task_state.line_suspended != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.line_suspended\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.contract_ended\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.line_roaming_enabled\", \"value\": \"<v>\"}]}"
+  },
+  "FIND_BILL": {
+    "goal_template": "action via get_bills_for_customer",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "get_bills_for_customer",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "limit": "<task_state.limit>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call get_bills_for_customer with args {\"customer_id\": \"<task_state.customer_id>\", \"limit\": \"<task_state.limit>\"} once."
+    ],
+    "parse_rules": [
+      "From get_bills_for_customer output set task_state.overdue_bill_id (first Bill.bill_id where Bill.status is Overdue; if no overdue bill then null)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.overdue_bill_id"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.overdue_bill_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.overdue_bill_id\", \"value\": \"<v>\"}]}"
+  },
+  "REQUEST_PAYMENT": {
+    "goal_template": "action via send_payment_request",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "send_payment_request",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "bill_id": "<task_state.overdue_bill_id>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call send_payment_request with args {\"customer_id\": \"<task_state.customer_id>\", \"bill_id\": \"<task_state.overdue_bill_id>\"} once.",
+      "Never call send_payment_request when task_state.contract_ended == true; do not request or make payment for a contract-ended suspension, transfer_to_human_agents instead."
+    ],
+    "parse_rules": [
+      "From send_payment_request output set task_state.payment_requested (return message 'Payment request sent to the customer for bill <bill_id>'->true, tool error/no message->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.payment_requested"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.payment_requested != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.payment_requested\", \"value\": \"<v>\"}]}"
+  },
+  "MAKE_PAYMENT": {
+    "goal_template": "fix via check_payment_request, make_payment",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_payment_request",
+        "args": {},
+        "when": "task_state.payment_requested == true and task_state.pay_allowed == true and task_state.bill_paid != true"
+      },
+      {
+        "tool": "make_payment",
+        "args": {},
+        "when": "after check_payment_request succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call check_payment_request (no arguments).",
+      "Step 2: call make_payment (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From make_payment output set task_state.bill_paid (from output: 'Payment of <amount_due> USD has been made for bill <bill_id>.'->true, 'You do not have a payment request.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.bill_paid"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.bill_paid != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.bill_paid\", \"value\": \"<v>\"}]}"
+  },
+  "RESUME_LINE": {
+    "goal_template": "fix via resume_line",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "resume_line",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "line_id": "<task_state.line_id>"
+        },
+        "when": "task_state.bill_paid == true and task_state.contract_ended == false"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call resume_line with args {\"customer_id\": \"<task_state.customer_id>\", \"line_id\": \"<task_state.line_id>\"}.",
+      "Toggle/set tools flip state; call each at most once, in order.",
+      "Never call resume_line when task_state.contract_ended == true; contract-ended suspension is not self-service resumable and must be transferred to human agents."
+    ],
+    "parse_rules": [
+      "From resume_line output set task_state.line_suspended (successful resume sets Line.status to Active: Suspended before resume->false, Active after resume->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.line_suspended"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.line_suspended != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.line_suspended\", \"value\": \"<v>\"}]}"
+  },
+  "REBOOT_SERVICE": {
+    "goal_template": "fix via reboot_device",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "reboot_device",
+        "args": {},
+        "when": "task_state.line_suspended == false and task_state.service_status != 'connected'"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call reboot_device (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From reboot_device output set task_state.service_status (from Status Bar after reboot: \u2708\ufe0f Airplane Mode or \ud83d\udcf5 No Signal->no_service, signal indicator Poor|Fair|Good|Excellent with network technology->connected)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.service_status != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}]}"
+  },
+  "VERIFY_SERVICE": {
+    "goal_template": "terminal via check_network_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_network_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_network_status (no arguments) once to confirm the final state."
+    ],
+    "parse_rules": [
+      "From check_network_status output set task_state.service_status (from 'Cellular Connection: <v>': one of connected|no_service|searching)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.service_status"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.service_status != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.service_status\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "ESCALATE": {
+    "goal_template": "escalate via transfer_to_human_agents",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "transfer_to_human_agents",
+        "args": {
+          "summary": "<summary>"
+        },
+        "when": "no remaining applicable fix"
+      }
+    ],
+    "executor_sys_rules": [
+      "Escalate only when no remaining applicable fix exists.",
+      "Provide a concise summary."
+    ],
+    "parse_rules": [
+      "From transfer_to_human_agents output set task_state.escalated (from output 'Transfer successful'->true, any tool error/no transfer->false).",
+      "After 'Transfer successful' set task_state.escalated=true. This ENDS the workflow \u2014 do NOT call transfer_to_human_agents again."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.escalated"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.escalated == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.escalated\", \"value\": \"<v>\"}]}"
+  },
+  "DIAGNOSE_DATA": {
+    "goal_template": "diagnostic via run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call run_speed_test (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection).",
+      "From run_speed_test output set task_state.data_available (from speed_test: no connection->false, excellent|good|fair|poor|very poor->true)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        },
+        {
+          "op": "set",
+          "path": "task_state.data_available"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.data_available != null",
+      "task_state.speed_test != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.data_available\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_NETWORK_STATUS": {
+    "goal_template": "diagnostic via check_network_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_network_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_network_status (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_network_status output set task_state.mobile_data_enabled (from 'Mobile Data Enabled: Yes/No' line: Yes->true, No->false).",
+      "From check_network_status output set task_state.roaming_enabled_device (from 'Data Roaming Enabled: Yes/No' line: Yes->true, No->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mobile_data_enabled"
+        },
+        {
+          "op": "set",
+          "path": "task_state.roaming_enabled_device"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mobile_data_enabled != null",
+      "task_state.roaming_enabled_device != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mobile_data_enabled\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.roaming_enabled_device\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_ROAMING_DEVICE": {
+    "goal_template": "fix via toggle_roaming, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "toggle_roaming",
+        "args": {},
+        "when": "task_state.is_abroad == true and task_state.roaming_enabled_device == false"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after toggle_roaming succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call toggle_roaming (no arguments).",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From toggle_roaming output set task_state.roaming_enabled_device (from 'Data Roaming is now ON/OFF.' line: ON->true, OFF->false).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.roaming_enabled_device"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.roaming_enabled_device == true",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.roaming_enabled_device == true",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.roaming_enabled_device\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_LINE_ROAMING": {
+    "goal_template": "fix via enable_roaming, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "enable_roaming",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "line_id": "<task_state.line_id>"
+        },
+        "when": "task_state.is_abroad == true and task_state.roaming_enabled_device == true and task_state.line_roaming_enabled != true"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after enable_roaming succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call enable_roaming with args {\"customer_id\": \"<task_state.customer_id>\", \"line_id\": \"<task_state.line_id>\"}.",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From enable_roaming output set task_state.line_roaming_enabled (from output: 'Roaming enabled successfully'->true, 'Roaming was already enabled'->true).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.line_roaming_enabled"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.line_roaming_enabled == true",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.line_roaming_enabled == true",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.line_roaming_enabled\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_MOBILE_DATA": {
+    "goal_template": "fix via toggle_data, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "toggle_data",
+        "args": {},
+        "when": "task_state.mobile_data_enabled == false"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after toggle_data succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call toggle_data (no arguments).",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From toggle_data output set task_state.mobile_data_enabled (from 'Mobile Data is now ON/OFF.' line: ON->true, OFF->false).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mobile_data_enabled"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mobile_data_enabled == true",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.mobile_data_enabled == true",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mobile_data_enabled\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_DATA_USAGE": {
+    "goal_template": "diagnostic via get_data_usage",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "get_data_usage",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "line_id": "<task_state.line_id>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call get_data_usage with args {\"customer_id\": \"<task_state.customer_id>\", \"line_id\": \"<task_state.line_id>\"}.",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From get_data_usage output set task_state.data_usage_exceeded (from returned numbers: data_used_gb > data_limit_gb + data_refueling_gb->true, data_used_gb <= data_limit_gb + data_refueling_gb->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.data_usage_exceeded"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.data_usage_exceeded != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.data_usage_exceeded\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_DATA_USAGE": {
+    "goal_template": "fix via refuel_data, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "refuel_data",
+        "args": {
+          "customer_id": "<task_state.customer_id>",
+          "line_id": "<task_state.line_id>",
+          "gb_amount": "2.0"
+        },
+        "when": "task_state.data_usage_exceeded == true"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after refuel_data succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call refuel_data with args {\"customer_id\": \"<task_state.customer_id>\", \"line_id\": \"<task_state.line_id>\", \"gb_amount\": \"2.0\"}.",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From refuel_data output set task_state.data_usage_exceeded (after successful refuel: if data_used_gb <= data_limit_gb + new_data_refueling_gb->false, otherwise true).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection).",
+      "For MMS tasks too, if get_data_usage shows data_used_gb > data_limit_gb + data_refueling_gb (for example 15.1 > 15.0 + 0.0), data_usage_exceeded is true and the next fix must call refuel_data before concluding MMS is unresolved."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.data_usage_exceeded"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.data_usage_exceeded == false",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.data_usage_exceeded == false",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.data_usage_exceeded\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_DATA_SAVER": {
+    "goal_template": "diagnostic via check_data_restriction_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_data_restriction_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_data_restriction_status (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_data_restriction_status output set task_state.data_saver_on (from output: 'Data Saver mode is ON (limits data usage).'->true, 'Data Saver mode is OFF.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.data_saver_on"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.data_saver_on != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.data_saver_on\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_DATA_SAVER": {
+    "goal_template": "fix via toggle_data_saver_mode, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "toggle_data_saver_mode",
+        "args": {},
+        "when": "task_state.data_saver_on == true"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after toggle_data_saver_mode succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call toggle_data_saver_mode (no arguments).",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From toggle_data_saver_mode output set task_state.data_saver_on (from 'Data Saver Mode is now ON/OFF.' line: ON->true, OFF->false).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.data_saver_on"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.data_saver_on == false",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.data_saver_on == false",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.data_saver_on\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_NETWORK_MODE": {
+    "goal_template": "diagnostic via check_network_mode_preference",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_network_mode_preference",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_network_mode_preference (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_network_mode_preference output set task_state.network_mode (from 'Network Mode Preference: <v>': one of 2g_only|3g_only|4g_only|4g_5g_preferred)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.network_mode"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.network_mode != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.network_mode\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_NETWORK_MODE": {
+    "goal_template": "fix via set_network_mode_preference, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "set_network_mode_preference",
+        "args": {
+          "mode": "4g_5g_preferred"
+        },
+        "when": "task_state.network_mode == '2g_only' or task_state.network_mode == '3g_only'"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after set_network_mode_preference succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call set_network_mode_preference with args {\"mode\": \"4g_5g_preferred\"}.",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From set_network_mode_preference output set task_state.network_mode (from 'Preferred Network Mode set to: <v>': one of 2g_only|3g_only|4g_only|4g_5g_preferred; fix target is 4g_5g_preferred).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.network_mode"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.network_mode == '4g_5g_preferred'",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.network_mode\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_VPN": {
+    "goal_template": "diagnostic via check_vpn_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_vpn_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_vpn_status (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_vpn_status output set task_state.vpn_active (from output: starts with 'VPN is ON and connected'->true, 'VPN is turned ON in settings, but currently not connected.'->false, 'VPN is turned OFF.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.vpn_active"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.vpn_active != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.vpn_active\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_VPN": {
+    "goal_template": "fix via disconnect_vpn, run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "disconnect_vpn",
+        "args": {},
+        "when": "task_state.vpn_active == true"
+      },
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "after disconnect_vpn succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call disconnect_vpn (no arguments).",
+      "Step 2: call run_speed_test (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From disconnect_vpn output set task_state.vpn_active (from output: 'VPN disconnected successfully.'->false, 'No active VPN connection to disconnect.'->false).",
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.vpn_active"
+        },
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.vpn_active == false",
+      "task_state.speed_test != null"
+    ],
+    "on_enter_reset": [
+      "speed_test",
+      "data_available"
+    ],
+    "retest_guard": {
+      "when": "task_state.vpn_active == false",
+      "restrict_to": [
+        "run_speed_test"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.vpn_active\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "VERIFY_SPEED": {
+    "goal_template": "terminal via run_speed_test",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "run_speed_test",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call run_speed_test (no arguments) once to confirm the final state."
+    ],
+    "parse_rules": [
+      "From run_speed_test output set task_state.speed_test (from parenthesized or failed description: Excellent->excellent, Good->good, Fair->fair, Poor->poor, Very Poor->very poor, No Connection->no connection).",
+      "From run_speed_test output set task_state.data_available (from speed_test: no connection->false, excellent|good|fair|poor|very poor->true)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.speed_test"
+        },
+        {
+          "op": "set",
+          "path": "task_state.data_available"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.speed_test != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.speed_test\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.data_available\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_NETWORK_MODE_MMS": {
+    "goal_template": "fix via set_network_mode_preference, can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "set_network_mode_preference",
+        "args": {
+          "mode": "4g_5g_preferred"
+        },
+        "when": "task_state.network_mode == '2g_only'"
+      },
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "after set_network_mode_preference succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call set_network_mode_preference with args {\"mode\": \"4g_5g_preferred\"}.",
+      "Step 2: call can_send_mms (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From set_network_mode_preference output set task_state.network_mode (from 'Preferred Network Mode set to: <v>': one of 2g_only|3g_only|4g_only|4g_5g_preferred; fix target is 4g_5g_preferred).",
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.network_mode"
+        },
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.can_send_mms != null"
+    ],
+    "on_enter_reset": [
+      "can_send_mms"
+    ],
+    "retest_guard": {
+      "when": "task_state.network_mode == '4g_5g_preferred'",
+      "restrict_to": [
+        "can_send_mms"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.network_mode\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_WIFI_CALLING": {
+    "goal_template": "diagnostic via check_wifi_calling_status",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_wifi_calling_status",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_wifi_calling_status (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_wifi_calling_status output set task_state.wifi_calling_on (from 'Wi-Fi Calling is currently turned ON/OFF.': ON->true, OFF->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.wifi_calling_on"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.wifi_calling_on != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.wifi_calling_on\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_WIFI_CALLING": {
+    "goal_template": "fix via toggle_wifi_calling, can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "toggle_wifi_calling",
+        "args": {},
+        "when": "task_state.wifi_calling_on == true"
+      },
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "after toggle_wifi_calling succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call toggle_wifi_calling (no arguments).",
+      "Step 2: call can_send_mms (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From toggle_wifi_calling output set task_state.wifi_calling_on (from 'Wi-Fi Calling is now ON/OFF.' line: ON->true, OFF->false).",
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.wifi_calling_on"
+        },
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.wifi_calling_on == false",
+      "task_state.can_send_mms != null"
+    ],
+    "on_enter_reset": [
+      "can_send_mms"
+    ],
+    "retest_guard": {
+      "when": "task_state.wifi_calling_on == false",
+      "restrict_to": [
+        "can_send_mms"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.wifi_calling_on\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_MMS_PERMS": {
+    "goal_template": "diagnostic via check_app_permissions",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_app_permissions",
+        "args": {
+          "app_name": "messaging"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_app_permissions with args {\"app_name\": \"messaging\"}.",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_app_permissions output set task_state.mms_storage_perm (for app_name 'messaging': output permission list contains 'storage'->true, output says no permissions/not found or permission list lacks 'storage'->false).",
+      "From check_app_permissions output set task_state.mms_sms_perm (for app_name 'messaging': output permission list contains 'sms'->true, output says no permissions/not found or permission list lacks 'sms'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mms_storage_perm"
+        },
+        {
+          "op": "set",
+          "path": "task_state.mms_sms_perm"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mms_sms_perm != null",
+      "task_state.mms_storage_perm != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mms_storage_perm\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.mms_sms_perm\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_STORAGE_PERM": {
+    "goal_template": "fix via grant_app_permission, can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "grant_app_permission",
+        "args": {
+          "app_name": "messaging",
+          "permission": "storage"
+        },
+        "when": "task_state.mms_storage_perm != true"
+      },
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "after grant_app_permission succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call grant_app_permission with args {\"app_name\": \"messaging\", \"permission\": \"storage\"}.",
+      "Step 2: call can_send_mms (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From grant_app_permission output set task_state.mms_storage_perm (when app_name is 'messaging' and permission is 'storage': Success->true, Error->false).",
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mms_storage_perm"
+        },
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mms_storage_perm == true",
+      "task_state.can_send_mms != null"
+    ],
+    "on_enter_reset": [
+      "can_send_mms"
+    ],
+    "retest_guard": {
+      "when": "task_state.mms_storage_perm == true",
+      "restrict_to": [
+        "can_send_mms"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mms_storage_perm\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "FIX_SMS_PERM": {
+    "goal_template": "fix via grant_app_permission, can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "grant_app_permission",
+        "args": {
+          "app_name": "messaging",
+          "permission": "sms"
+        },
+        "when": "task_state.mms_sms_perm != true"
+      },
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "after grant_app_permission succeeded"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call grant_app_permission with args {\"app_name\": \"messaging\", \"permission\": \"sms\"}.",
+      "Step 2: call can_send_mms (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From grant_app_permission output set task_state.mms_sms_perm (when app_name is 'messaging' and permission is 'sms': Success->true, Error->false).",
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mms_sms_perm"
+        },
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mms_sms_perm == true",
+      "task_state.can_send_mms != null"
+    ],
+    "on_enter_reset": [
+      "can_send_mms"
+    ],
+    "retest_guard": {
+      "when": "task_state.mms_sms_perm == true",
+      "restrict_to": [
+        "can_send_mms"
+      ]
+    },
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mms_sms_perm\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "CHECK_APN_MMS": {
+    "goal_template": "diagnostic via check_apn_settings",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "check_apn_settings",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call check_apn_settings (no arguments).",
+      "Read-only; never apply a fix here."
+    ],
+    "parse_rules": [
+      "From check_apn_settings output set task_state.mmsc_url_present (from 'MMSC URL (for picture messages): <mmsc_url>': Not Set->false, any URL/string other than Not Set->true)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mmsc_url_present"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mmsc_url_present != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mmsc_url_present\", \"value\": \"<v>\"}]}"
+  },
+  "RESET_APN_MMS": {
+    "goal_template": "fix via reset_apn_settings",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "reset_apn_settings",
+        "args": {},
+        "when": "task_state.mmsc_url_present == false"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call reset_apn_settings (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From reset_apn_settings output set task_state.mmsc_url_present (reset is scheduled; after reboot MMSC URL becomes present so Not Set->false and URL/string->true)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.mmsc_url_present"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.mmsc_url_present != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.mmsc_url_present\", \"value\": \"<v>\"}]}"
+  },
+  "REBOOT_MMS": {
+    "goal_template": "fix via reboot_device",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "reboot_device",
+        "args": {},
+        "when": "task_state.mmsc_url_present == false and task_state.apn_rebooted != true"
+      }
+    ],
+    "executor_sys_rules": [
+      "Step 1: call reboot_device (no arguments).",
+      "Toggle/set tools flip state; call each at most once, in order."
+    ],
+    "parse_rules": [
+      "From reboot_device output set task_state.apn_rebooted (reboot completed->true)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.apn_rebooted"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.apn_rebooted != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.apn_rebooted\", \"value\": \"<v>\"}]}"
+  },
+  "RETEST_MMS": {
+    "goal_template": "action via can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call can_send_mms (no arguments) once.",
+      "If can_send_mms returns the exact text \"Your messaging app cannot send MMS messages.\", set can_send_mms=false and continue to the next unresolved prerequisite; do not stop or mark resolved on a negative retest."
+    ],
+    "parse_rules": [
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.can_send_mms != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  },
+  "VERIFY_MMS": {
+    "goal_template": "terminal via can_send_mms",
+    "reads": [],
+    "base_actions": [
+      {
+        "tool": "can_send_mms",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Call can_send_mms (no arguments) once to confirm the final state."
+    ],
+    "parse_rules": [
+      "From can_send_mms output set task_state.can_send_mms (from output: 'Your messaging app can send MMS messages.'->true, 'Your messaging app cannot send MMS messages.'->false)."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.can_send_mms"
+        },
+        {
+          "op": "set",
+          "path": "task_state.resolved"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.can_send_mms != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.can_send_mms\", \"value\": \"<v>\"}, {\"op\": \"set\", \"path\": \"task_state.resolved\", \"value\": \"<v>\"}]}"
+  }
+}

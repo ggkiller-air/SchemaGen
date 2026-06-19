@@ -1,0 +1,2177 @@
+{
+  "meta": {
+    "run": "strat90c",
+    "agent": "openai/qwen3-8b",
+    "total": 90,
+    "failures": 40,
+    "trimmed_to": 14
+  },
+  "cases": [
+    {
+      "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+      "family_prefix": "mms_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "bad_network_preference",
+        "data_usage_exceeded"
+      ],
+      "persona": "None",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 18,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ],
+        "missing_or_wrong_actions": [
+          "refuel_data"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_airplane_mode",
+          "set_network_mode_preference",
+          "refuel_data"
+        ],
+        "env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"da\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_mode_preference",
+          "args": {},
+          "result": "Network Mode Preference: 2g_only",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "set_network_mode_preference",
+          "args": {
+            "mode": "4g_5g_preferred"
+          },
+          "result": "Preferred Network Mode set to: 4g_5g_preferred\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_wifi_calling_status",
+          "args": {},
+          "result": "Wi-Fi Calling is currently turned OFF.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_app_permissions",
+          "args": {
+            "app_name": "messaging"
+          },
+          "result": "App 'messaging' has permission for: sms, storage, phone.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "family_prefix": "mms_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "bad_wifi_calling",
+        "break_app_sms_permission",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 20,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_can_send_mms"
+        ],
+        "missing_or_wrong_actions": [
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_airplane_mode",
+          "toggle_wifi_calling",
+          "grant_app_permission",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_can_send_mms"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"8.7\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_mode_preference",
+          "args": {},
+          "result": "Network Mode Preference: 4g_5g_preferred",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_wifi_calling_status",
+          "args": {},
+          "result": "Wi-Fi Calling is currently turned ON.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_wifi_calling",
+          "args": {},
+          "result": "Wi-Fi Calling is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_app_permissions",
+          "args": {
+            "app_name": "messaging"
+          },
+          "result": "App 'messaging' has permission for: storage, phone.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "grant_app_permission",
+          "args": {
+            "app_name": "messaging",
+            "permission": "sms"
+          },
+          "result": "Success. Permission 'sms' granted to app 'messaging'.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mms_issue]bad_network_preference|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "family_prefix": "mms_issue",
+      "fault_tags": [
+        "bad_network_preference",
+        "data_usage_exceeded",
+        "unseat_sim_card",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "Hard",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 19,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ],
+        "missing_or_wrong_actions": [
+          "refuel_data",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "set_network_mode_preference",
+          "refuel_data",
+          "reseat_sim_card",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"da\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: missing\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data En\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reseat_sim_card",
+          "args": {},
+          "result": "SIM card re-seated successfully.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_mode_preference",
+          "args": {},
+          "result": "Network Mode Preference: 2g_only",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "set_network_mode_preference",
+          "args": {
+            "mode": "4g_5g_preferred"
+          },
+          "result": "Preferred Network Mode set to: 4g_5g_preferred\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_wifi_calling_status",
+          "args": {},
+          "result": "Wi-Fi Calling is currently turned OFF.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_app_permissions",
+          "args": {
+            "app_name": "messaging"
+          },
+          "result": "App 'messaging' has permission for: sms, storage, phone.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mms_issue]break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "family_prefix": "mms_issue",
+      "fault_tags": [
+        "break_app_both_permissions",
+        "data_usage_exceeded",
+        "unseat_sim_card",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 21,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ],
+        "missing_or_wrong_actions": [
+          "refuel_data",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "grant_app_permission",
+          "grant_app_permission",
+          "refuel_data",
+          "reseat_sim_card",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_can_send_mms",
+          "assert_data_refueling_amount"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"da\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: missing\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data En\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reseat_sim_card",
+          "args": {},
+          "result": "SIM card re-seated successfully.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_mode_preference",
+          "args": {},
+          "result": "Network Mode Preference: 4g_5g_preferred",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_wifi_calling_status",
+          "args": {},
+          "result": "Wi-Fi Calling is currently turned OFF.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_app_permissions",
+          "args": {
+            "app_name": "messaging"
+          },
+          "result": "App 'messaging' has permission for: phone.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "grant_app_permission",
+          "args": {
+            "app_name": "messaging",
+            "permission": "storage"
+          },
+          "result": "Success. Permission 'storage' granted to app 'messaging'.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "grant_app_permission",
+          "args": {
+            "app_name": "messaging",
+            "permission": "sms"
+          },
+          "result": "Success. Permission 'sms' granted to app 'messaging'.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mms_issue]bad_wifi_calling|break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "family_prefix": "mms_issue",
+      "fault_tags": [
+        "bad_wifi_calling",
+        "break_app_storage_permission",
+        "unseat_sim_card",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "None",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 21,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_can_send_mms"
+        ],
+        "missing_or_wrong_actions": [
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_wifi_calling",
+          "grant_app_permission",
+          "reseat_sim_card",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_can_send_mms"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: missing\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data En\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reseat_sim_card",
+          "args": {},
+          "result": "SIM card re-seated successfully.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"8.7\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_mode_preference",
+          "args": {},
+          "result": "Network Mode Preference: 4g_5g_preferred",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_wifi_calling_status",
+          "args": {},
+          "result": "Wi-Fi Calling is currently turned ON.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_wifi_calling",
+          "args": {},
+          "result": "Wi-Fi Calling is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_app_permissions",
+          "args": {
+            "app_name": "messaging"
+          },
+          "result": "App 'messaging' has permission for: sms, phone.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "grant_app_permission",
+          "args": {
+            "app_name": "messaging",
+            "permission": "storage"
+          },
+          "result": "Success. Permission 'storage' granted to app 'messaging'.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "can_send_mms",
+          "args": {},
+          "result": "Your messaging app cannot send MMS messages.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "family_prefix": "mobile_data_issue",
+      "fault_tags": [
+        "data_mode_off",
+        "data_usage_exceeded",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "None",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 13,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ],
+        "missing_or_wrong_actions": [
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_data",
+          "refuel_data",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed",
+          "assert_data_refueling_amount"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"da\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_data",
+          "args": {},
+          "result": "Mobile Data is now ON.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "refuel_data",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002",
+            "gb_amount": 2.0
+          },
+          "result": "{\"message\": \"Successfully added 2.0 GB of data for line L1002 for $4.00\", \"new_data_refueling_gb\": \"2.0\", \"charge\": \"4.0\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mobile_data_issue]bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "family_prefix": "mobile_data_issue",
+      "fault_tags": [
+        "bad_vpn",
+        "data_usage_exceeded",
+        "user_abroad_roaming_disabled_off"
+      ],
+      "persona": "Hard",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 14,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ],
+        "missing_or_wrong_actions": [
+          "disconnect_vpn",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "disconnect_vpn",
+          "refuel_data",
+          "enable_roaming",
+          "toggle_roaming"
+        ],
+        "env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed",
+          "assert_data_refueling_amount"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"da\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_roaming",
+          "args": {},
+          "result": "Data Roaming is now ON.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd12 VPN Connected | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "refuel_data",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002",
+            "gb_amount": 2.0
+          },
+          "result": "{\"message\": \"Successfully added 2.0 GB of data for line L1002 for $4.00\", \"new_data_refueling_gb\": \"2.0\", \"charge\": \"4.0\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 2
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "family_prefix": "mobile_data_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "bad_network_preference",
+        "bad_vpn",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 11,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ],
+        "missing_or_wrong_actions": [
+          "set_network_mode_preference",
+          "disconnect_vpn",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_airplane_mode",
+          "set_network_mode_preference",
+          "disconnect_vpn",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd12 VPN Connected | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"8.7\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mobile_data_issue]airplane_mode_on|bad_vpn|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "family_prefix": "mobile_data_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "bad_vpn",
+        "data_mode_off",
+        "user_abroad_roaming_disabled_on"
+      ],
+      "persona": "None",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 12,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ],
+        "missing_or_wrong_actions": [
+          "disconnect_vpn",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_airplane_mode",
+          "disconnect_vpn",
+          "toggle_data",
+          "enable_roaming"
+        ],
+        "env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf5 Data Disabled | \ud83d\udd12 VPN Connected | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_data",
+          "args": {},
+          "result": "Mobile Data is now ON.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd12 VPN Connected | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"8.7\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "family_prefix": "mobile_data_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "bad_network_preference",
+        "data_saver_mode_on",
+        "user_abroad_roaming_disabled_off"
+      ],
+      "persona": "Hard",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 13,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ],
+        "missing_or_wrong_actions": [
+          "set_network_mode_preference",
+          "toggle_data_saver_mode",
+          "enable_roaming"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "toggle_airplane_mode",
+          "set_network_mode_preference",
+          "toggle_data_saver_mode",
+          "enable_roaming",
+          "toggle_roaming"
+        ],
+        "env_assertions": [
+          "assert_mobile_data_status",
+          "assert_internet_speed"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd3d Data Saver | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_roaming",
+          "args": {},
+          "result": "Data Roaming is now ON.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd3d Data Saver | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_data_usage",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"data_used_gb\": \"8.7\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "run_speed_test",
+          "args": {},
+          "result": "Speed test failed: No Connection.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: poor\nCellular Network Type: 2G\nMobile Data Enable\u2026",
+          "error": false,
+          "repeats": 1
+        }
+      ]
+    },
+    {
+      "task_id": "[service_issue]airplane_mode_on|contract_end_suspension[PERSONA:Easy]",
+      "family_prefix": "service_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "contract_end_suspension"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 14,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_service_status"
+        ],
+        "missing_or_wrong_actions": [
+          "transfer_to_human_agents"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "transfer_to_human_agents"
+        ],
+        "env_assertions": [
+          "assert_service_status"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_bills_for_customer",
+          "args": {
+            "customer_id": "C1001",
+            "limit": 12
+          },
+          "result": "[{\"bill_id\": \"B1003\", \"customer_id\": \"C1001\", \"period_start\": \"2025-03-01\", \"period_end\": \"2025-03-31\", \"issue_date\": \"2025-03-01\", \"total_d\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "send_payment_request",
+          "args": {
+            "customer_id": "C1001",
+            "bill_id": "B1234321"
+          },
+          "result": "Payment request sent to the customer for bill B1234321",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "make_payment",
+          "args": {},
+          "result": "Payment of 65.0 USD has been made for bill B1234321.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "resume_line",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"message\": \"Line resumed successfully\", \"line\": {\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reboot_device",
+          "args": {},
+          "result": "Restarting network services...\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        }
+      ]
+    },
+    {
+      "task_id": "[service_issue]airplane_mode_on|contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+      "family_prefix": "service_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "contract_end_suspension",
+        "unseat_sim_card"
+      ],
+      "persona": "Hard",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 16,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_service_status"
+        ],
+        "missing_or_wrong_actions": [
+          "transfer_to_human_agents"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "transfer_to_human_agents"
+        ],
+        "env_assertions": [
+          "assert_service_status"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: missing\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Ena\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reseat_sim_card",
+          "args": {},
+          "result": "SIM card re-seated successfully.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Ena\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: internet\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best le\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_bills_for_customer",
+          "args": {
+            "customer_id": "C1001",
+            "limit": 12
+          },
+          "result": "[{\"bill_id\": \"B1003\", \"customer_id\": \"C1001\", \"period_start\": \"2025-03-01\", \"period_end\": \"2025-03-31\", \"issue_date\": \"2025-03-01\", \"total_d\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "send_payment_request",
+          "args": {
+            "customer_id": "C1001",
+            "bill_id": "B1234321"
+          },
+          "result": "Payment request sent to the customer for bill B1234321",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "make_payment",
+          "args": {},
+          "result": "Payment of 65.0 USD has been made for bill B1234321.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "resume_line",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"message\": \"Line resumed successfully\", \"line\": {\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reboot_device",
+          "args": {},
+          "result": "Restarting network services...\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        }
+      ]
+    },
+    {
+      "task_id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension[PERSONA:Easy]",
+      "family_prefix": "service_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "break_apn_settings",
+        "contract_end_suspension"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 15,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_service_status"
+        ],
+        "missing_or_wrong_actions": [
+          "transfer_to_human_agents"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "transfer_to_human_agents"
+        ],
+        "env_assertions": [
+          "assert_service_status"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enab\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: broken\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best left\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reset_apn_settings",
+          "args": {},
+          "result": "APN settings will reset at reboot.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_bills_for_customer",
+          "args": {
+            "customer_id": "C1001",
+            "limit": 12
+          },
+          "result": "[{\"bill_id\": \"B1003\", \"customer_id\": \"C1001\", \"period_start\": \"2025-03-01\", \"period_end\": \"2025-03-31\", \"issue_date\": \"2025-03-01\", \"total_d\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "send_payment_request",
+          "args": {
+            "customer_id": "C1001",
+            "bill_id": "B1234321"
+          },
+          "result": "Payment request sent to the customer for bill B1234321",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "make_payment",
+          "args": {},
+          "result": "Payment of 65.0 USD has been made for bill B1234321.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "resume_line",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"message\": \"Line resumed successfully\", \"line\": {\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reboot_device",
+          "args": {},
+          "result": "Resetting APN settings...\nRestarting network services...\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        }
+      ]
+    },
+    {
+      "task_id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]",
+      "family_prefix": "service_issue",
+      "fault_tags": [
+        "airplane_mode_on",
+        "break_apn_settings",
+        "contract_end_suspension",
+        "unseat_sim_card"
+      ],
+      "persona": "Easy",
+      "reward": 0.0,
+      "termination_reason": "agent_stop",
+      "num_tool_calls": 17,
+      "failure_signal": {
+        "unmet_env_assertions": [
+          "assert_service_status"
+        ],
+        "missing_or_wrong_actions": [
+          "transfer_to_human_agents"
+        ],
+        "loop": null
+      },
+      "success_criteria": {
+        "expected_actions": [
+          "transfer_to_human_agents"
+        ],
+        "env_assertions": [
+          "assert_service_status"
+        ]
+      },
+      "trajectory": [
+        {
+          "tool": "get_customer_by_phone",
+          "args": {
+            "phone_number": "555-123-2002"
+          },
+          "result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-1\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1001"
+          },
+          "result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"dat\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: ON\nSIM Card Status: missing\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Ena\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "toggle_airplane_mode",
+          "args": {},
+          "result": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reseat_sim_card",
+          "args": {},
+          "result": "SIM card re-seated successfully.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Ena\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_apn_settings",
+          "args": {},
+          "result": "Current APN Name: broken\nMMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc\n(These are technical settings, usually best left\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reset_apn_settings",
+          "args": {},
+          "result": "APN settings will reset at reboot.\nStatus Bar: \ud83d\udcf5 No Signal | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_details_by_id",
+          "args": {
+            "id": "L1002"
+          },
+          "result": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Suspended\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "get_bills_for_customer",
+          "args": {
+            "customer_id": "C1001",
+            "limit": 12
+          },
+          "result": "[{\"bill_id\": \"B1003\", \"customer_id\": \"C1001\", \"period_start\": \"2025-03-01\", \"period_end\": \"2025-03-31\", \"issue_date\": \"2025-03-01\", \"total_d\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "send_payment_request",
+          "args": {
+            "customer_id": "C1001",
+            "bill_id": "B1234321"
+          },
+          "result": "Payment request sent to the customer for bill B1234321",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "make_payment",
+          "args": {},
+          "result": "Payment of 65.0 USD has been made for bill B1234321.",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "resume_line",
+          "args": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "result": "{\"message\": \"Line resumed successfully\", \"line\": {\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\"\u2026",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "reboot_device",
+          "args": {},
+          "result": "Resetting APN settings...\nRestarting network services...\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+          "error": false,
+          "repeats": 1
+        },
+        {
+          "tool": "check_network_status",
+          "args": {},
+          "result": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data E\u2026",
+          "error": false,
+          "repeats": 2
+        }
+      ]
+    }
+  ]
+}
