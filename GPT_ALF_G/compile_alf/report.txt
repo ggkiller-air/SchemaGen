@@ -1,0 +1,18 @@
+[A16] SEARCH_OBJECT: force '<object id> at <receptacle id>' value format on return.target_object_location
+[A14] SEARCH_OBJECT: mirror context injection 'all_receptacles' into memory (executor cannot see context)
+[A16] SEARCH_OBJ_AND_LIGHT: force '<object id> at <receptacle id>' value format on return.target_object_location
+[A16] SEARCH_OBJ_AND_LIGHT: force '<object id> at <receptacle id>' value format on return.lamp_object_location
+[A14] SEARCH_OBJ_AND_LIGHT: mirror context injection 'all_receptacles' into memory (executor cannot see context)
+[A16] SEARCH_TWO_OBJECT: force '<object id> at <receptacle id>' value format on return.target_object_location
+[A16] SEARCH_TWO_OBJECT: force '<object id> at <receptacle id>' value format on return.secondary_object_location
+[A14] SEARCH_TWO_OBJECT: mirror context injection 'all_receptacles' into memory (executor cannot see context)
+[A14] TAKE_OBJECT: mirror context injection 'inventory' into memory (executor cannot see context)
+[A14] TAKE_OBJECT_SECONDARY: mirror context injection 'inventory' into memory (executor cannot see context)
+[A17] MOVE_OBJECT_TO_RECEP: tie return.moved_target_object_location precondition to memory.target_receptacle_id
+[A16] MOVE_OBJECT_TO_RECEP: force '<object id> at <receptacle id>' value format on return.moved_target_object_location
+[A14] MOVE_OBJECT_TO_RECEP: mirror context injection 'target_receptacle' into memory (executor cannot see context)
+[A14] USE_LAMP: mirror context injection 'inventory' into memory (executor cannot see context)
+[K1] MOVE_OBJECT_TO_RECEP: REPLACE executor_sys_rules (No navigate-first discipline and no dropped-object recovery; rules keyed on stal)
+[K2] MOVE_OBJECT_TO_RECEP: APPEND operation note (The moved-op fires on a same-category but different instance; only the object ca)
+[K3] MOVE_OBJECT_TO_RECEP: APPEND operation note (Arrival observation showing a PREVIOUSLY moved same-category instance inside the)
+[K4] TAKE_OBJECT: APPEND operation note (Pickup op fires on any 'You pick up the ...' observation regardless of the objec)

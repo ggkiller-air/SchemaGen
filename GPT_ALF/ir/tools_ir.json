@@ -1,0 +1,694 @@
+{
+  "SEARCH_OBJECT": {
+    "goal_template": "find a concrete {target_object} instance",
+    "context_fields": {
+      "target_object": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {
+      "unsearched_receptacle_ids": []
+    },
+    "return_fields": {
+      "target_object_location": null
+    },
+    "done_when_all": [
+      "return.target_object_location"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the next concrete receptacle id in the frontier."
+      },
+      {
+        "action": "open <receptacle>",
+        "when": "Open a closed receptacle at the current location to reveal contents."
+      },
+      {
+        "action": "look",
+        "when": "Refresh the current observation if no state-changing command is applicable."
+      }
+    ],
+    "executor_rules": [
+      "IF return.target_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+      "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+      "IF return.target_object_location is empty and memory.unsearched_receptacle_ids is empty THEN output look"
+    ],
+    "state_ops": [
+      {
+        "name": "remove_searched_receptacle",
+        "precondition": "Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'",
+        "op": "list_remove",
+        "path": "memory.unsearched_receptacle_ids",
+        "value": "the current concrete receptacle id, e.g. cabinet 1"
+      },
+      {
+        "name": "set_target_location_on_arrival",
+        "precondition": "Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the concrete object id and current receptacle id, e.g. apple 2 at countertop 1"
+      },
+      {
+        "name": "set_target_location_on_open",
+        "precondition": "Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the concrete object id and current receptacle id, e.g. apple 2 at cabinet 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": [
+        {
+          "from": "all_receptacles",
+          "to": "unsearched_receptacle_ids"
+        }
+      ]
+    }
+  },
+  "SEARCH_OBJ_AND_LIGHT": {
+    "goal_template": "find a concrete {target_object} instance and a concrete {lamp_object}",
+    "context_fields": {
+      "target_object": null,
+      "lamp_object": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {
+      "unsearched_receptacle_ids": []
+    },
+    "return_fields": {
+      "target_object_location": null,
+      "lamp_object_location": null
+    },
+    "done_when_all": [
+      "return.target_object_location",
+      "return.lamp_object_location"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the next concrete receptacle id in the frontier."
+      },
+      {
+        "action": "open <receptacle>",
+        "when": "Open a closed receptacle at the current location to reveal contents."
+      },
+      {
+        "action": "look",
+        "when": "Refresh the current observation if no state-changing command is applicable."
+      }
+    ],
+    "executor_rules": [
+      "IF either return.target_object_location or return.lamp_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+      "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+      "IF memory.unsearched_receptacle_ids is empty and either required return field is empty THEN output look"
+    ],
+    "state_ops": [
+      {
+        "name": "remove_searched_receptacle",
+        "precondition": "Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'",
+        "op": "list_remove",
+        "path": "memory.unsearched_receptacle_ids",
+        "value": "the current concrete receptacle id, e.g. desk 1"
+      },
+      {
+        "name": "set_target_location_on_arrival",
+        "precondition": "Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the concrete object id and current receptacle id, e.g. mug 1 at shelf 1"
+      },
+      {
+        "name": "set_target_location_on_open",
+        "precondition": "Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the concrete object id and current receptacle id, e.g. mug 1 at cabinet 2"
+      },
+      {
+        "name": "set_lamp_location_on_arrival",
+        "precondition": "Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.lamp_object",
+        "op": "set",
+        "path": "return.lamp_object_location",
+        "value": "the concrete lamp object id and current receptacle id, e.g. desklamp 1 at desk 1"
+      },
+      {
+        "name": "set_lamp_location_on_open",
+        "precondition": "Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.lamp_object",
+        "op": "set",
+        "path": "return.lamp_object_location",
+        "value": "the concrete lamp object id and current receptacle id, e.g. desklamp 1 at cabinet 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "lamp_object",
+          "to": "lamp_object"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": [
+        {
+          "from": "all_receptacles",
+          "to": "unsearched_receptacle_ids"
+        }
+      ]
+    }
+  },
+  "SEARCH_TWO_OBJECT": {
+    "goal_template": "find two distinct concrete {target_object} instances",
+    "context_fields": {
+      "target_object": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {
+      "unsearched_receptacle_ids": []
+    },
+    "return_fields": {
+      "target_object_location": null,
+      "secondary_object_location": null
+    },
+    "done_when_all": [
+      "return.target_object_location",
+      "return.secondary_object_location"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the next concrete receptacle id in the frontier."
+      },
+      {
+        "action": "open <receptacle>",
+        "when": "Open a closed receptacle at the current location to reveal contents."
+      },
+      {
+        "action": "look",
+        "when": "Refresh the current observation if no state-changing command is applicable."
+      }
+    ],
+    "executor_rules": [
+      "IF either return.target_object_location or return.secondary_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+      "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+      "IF memory.unsearched_receptacle_ids is empty and either required return field is empty THEN output look"
+    ],
+    "state_ops": [
+      {
+        "name": "remove_searched_receptacle",
+        "precondition": "Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'",
+        "op": "list_remove",
+        "path": "memory.unsearched_receptacle_ids",
+        "value": "the current concrete receptacle id, e.g. drawer 2"
+      },
+      {
+        "name": "set_first_target_location_on_arrival",
+        "precondition": "Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the first concrete matching object id and current receptacle id, e.g. apple 1 at countertop 1"
+      },
+      {
+        "name": "set_first_target_location_on_open",
+        "precondition": "Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.target_object_location",
+        "value": "the first concrete matching object id and current receptacle id, e.g. apple 1 at drawer 1"
+      },
+      {
+        "name": "set_secondary_target_location_on_arrival",
+        "precondition": "Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a second distinct concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.secondary_object_location",
+        "value": "a distinct second concrete matching object id and current receptacle id, e.g. apple 2 at diningtable 1"
+      },
+      {
+        "name": "set_secondary_target_location_on_open",
+        "precondition": "Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a second distinct concrete id whose category equals context.target_object",
+        "op": "set",
+        "path": "return.secondary_object_location",
+        "value": "a distinct second concrete matching object id and current receptacle id, e.g. apple 2 at cabinet 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": [
+        {
+          "from": "all_receptacles",
+          "to": "unsearched_receptacle_ids"
+        }
+      ]
+    }
+  },
+  "TAKE_OBJECT": {
+    "goal_template": "take the concrete object recorded in {target_object_location}",
+    "context_fields": {
+      "target_object": null,
+      "target_object_location": null,
+      "inventory": null
+    },
+    "memory_fields": {
+      "inventory_snapshot": []
+    },
+    "return_fields": {
+      "inventory": []
+    },
+    "done_when_all": [
+      "return.inventory"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the concrete source receptacle parsed from target_object_location."
+      },
+      {
+        "action": "take <object> from <receptacle>",
+        "when": "Take the visible concrete object id parsed from target_object_location while hands are free."
+      },
+      {
+        "action": "inventory",
+        "when": "Check carried object if pickup evidence needs confirmation."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the source receptacle id parsed from context.target_object_location and core.inventory is empty THEN output take {object id parsed from context.target_object_location} from {source receptacle id parsed from context.target_object_location}",
+      "IF core.agent_position does not equal the source receptacle id parsed from context.target_object_location THEN output go to {source receptacle id parsed from context.target_object_location}",
+      "IF core.inventory contains an id matching context.target_object and return.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_inventory_from_pickup",
+        "precondition": "Observation matches 'You pick up the <object> from the <receptacle>.'",
+        "op": "set",
+        "path": "return.inventory",
+        "value": "a one-item list containing the picked up concrete object id, e.g. [apple 2]"
+      },
+      {
+        "name": "set_inventory_from_inventory",
+        "precondition": "Observation matches 'You are carrying: a <object>.' and the concrete id matches context.target_object",
+        "op": "set",
+        "path": "return.inventory",
+        "value": "a one-item list containing the carried concrete object id, e.g. [apple 2]"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "target_object_location",
+          "to": "target_object_location"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  },
+  "TAKE_OBJECT_SECONDARY": {
+    "goal_template": "take the second concrete object recorded in {secondary_object_location}",
+    "context_fields": {
+      "target_object": null,
+      "secondary_object_location": null,
+      "inventory": null
+    },
+    "memory_fields": {
+      "inventory_snapshot": []
+    },
+    "return_fields": {
+      "inventory": []
+    },
+    "done_when_all": [
+      "return.inventory"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the concrete source receptacle parsed from secondary_object_location."
+      },
+      {
+        "action": "take <object> from <receptacle>",
+        "when": "Take the visible concrete object id parsed from secondary_object_location while hands are free."
+      },
+      {
+        "action": "inventory",
+        "when": "Check carried object if pickup evidence needs confirmation."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the source receptacle id parsed from context.secondary_object_location and core.inventory is empty THEN output take {object id parsed from context.secondary_object_location} from {source receptacle id parsed from context.secondary_object_location}",
+      "IF core.agent_position does not equal the source receptacle id parsed from context.secondary_object_location THEN output go to {source receptacle id parsed from context.secondary_object_location}",
+      "IF core.inventory contains an id matching context.target_object and return.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_inventory_from_pickup",
+        "precondition": "Observation matches 'You pick up the <object> from the <receptacle>.'",
+        "op": "set",
+        "path": "return.inventory",
+        "value": "a one-item list containing the picked up concrete object id, e.g. [apple 3]"
+      },
+      {
+        "name": "set_inventory_from_inventory",
+        "precondition": "Observation matches 'You are carrying: a <object>.' and the concrete id matches context.target_object",
+        "op": "set",
+        "path": "return.inventory",
+        "value": "a one-item list containing the carried concrete object id, e.g. [apple 3]"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "secondary_object_location",
+          "to": "secondary_object_location"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  },
+  "MOVE_OBJECT_TO_RECEP": {
+    "goal_template": "move the carried object to {target_receptacle_id}",
+    "context_fields": {
+      "target_receptacle_id": null,
+      "inventory": null
+    },
+    "memory_fields": {
+      "inventory_snapshot": []
+    },
+    "return_fields": {
+      "moved_target_object_location": null
+    },
+    "done_when_all": [
+      "return.moved_target_object_location"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the concrete destination receptacle id."
+      },
+      {
+        "action": "move <object> to <receptacle>",
+        "when": "Place the carried concrete object at the current destination receptacle."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals context.target_receptacle_id and core.inventory contains one concrete object id THEN output move {the concrete object id in core.inventory} to {context.target_receptacle_id}",
+      "IF core.agent_position does not equal context.target_receptacle_id THEN output go to {context.target_receptacle_id}",
+      "IF core.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_moved_object_location",
+        "precondition": "Observation matches 'You move the <object> to the <receptacle>.'",
+        "op": "set",
+        "path": "return.moved_target_object_location",
+        "value": "the moved concrete object id and destination receptacle id, e.g. apple 2 at cabinet 1"
+      },
+      {
+        "name": "remove_object_from_memory_inventory",
+        "precondition": "Observation matches 'You move the <object> to the <receptacle>.'",
+        "op": "list_remove",
+        "path": "memory.inventory_snapshot",
+        "value": "the moved concrete object id, e.g. apple 2"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_receptacle_id",
+          "to": "target_receptacle_id"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        }
+      ],
+      "map_context_to_memory": [
+        {
+          "from": "inventory",
+          "to": "inventory_snapshot"
+        }
+      ]
+    }
+  },
+  "HEAT_OBJECT": {
+    "goal_template": "heat the carried {target_object} using the microwave",
+    "context_fields": {
+      "target_object": null,
+      "inventory": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {},
+    "return_fields": {
+      "heated_status": null
+    },
+    "done_when_all": [
+      "return.heated_status"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the lowest-numbered concrete microwave id in all_receptacles."
+      },
+      {
+        "action": "heat <object> with <receptacle>",
+        "when": "Heat the carried concrete object using the microwave at the current location."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the lowest-numbered microwave id in context.all_receptacles and core.inventory contains one concrete object id matching context.target_object THEN output heat {the concrete object id in core.inventory} with {lowest-numbered microwave id in context.all_receptacles}",
+      "IF core.agent_position does not equal the lowest-numbered microwave id in context.all_receptacles THEN output go to {lowest-numbered microwave id in context.all_receptacles}",
+      "IF core.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_heated_status",
+        "precondition": "Observation matches 'You heat the <object> using the <receptacle>.'",
+        "op": "set",
+        "path": "return.heated_status",
+        "value": "the heated concrete object id, e.g. heated potato 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  },
+  "COOL_OBJECT": {
+    "goal_template": "cool the carried {target_object} using the fridge",
+    "context_fields": {
+      "target_object": null,
+      "inventory": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {},
+    "return_fields": {
+      "cooled_status": null
+    },
+    "done_when_all": [
+      "return.cooled_status"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the lowest-numbered concrete fridge id in all_receptacles."
+      },
+      {
+        "action": "cool <object> with <receptacle>",
+        "when": "Cool the carried concrete object using the fridge at the current location."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the lowest-numbered fridge id in context.all_receptacles and core.inventory contains one concrete object id matching context.target_object THEN output cool {the concrete object id in core.inventory} with {lowest-numbered fridge id in context.all_receptacles}",
+      "IF core.agent_position does not equal the lowest-numbered fridge id in context.all_receptacles THEN output go to {lowest-numbered fridge id in context.all_receptacles}",
+      "IF core.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_cooled_status",
+        "precondition": "Observation matches 'You cool the <object> using the <receptacle>.'",
+        "op": "set",
+        "path": "return.cooled_status",
+        "value": "the cooled concrete object id, e.g. cooled apple 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  },
+  "CLEAN_OBJECT": {
+    "goal_template": "clean the carried {target_object} using the sinkbasin",
+    "context_fields": {
+      "target_object": null,
+      "inventory": null,
+      "all_receptacles": null
+    },
+    "memory_fields": {},
+    "return_fields": {
+      "cleaned_status": null
+    },
+    "done_when_all": [
+      "return.cleaned_status"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the lowest-numbered concrete sinkbasin id in all_receptacles."
+      },
+      {
+        "action": "clean <object> with <receptacle>",
+        "when": "Clean the carried concrete object using the sinkbasin at the current location."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the lowest-numbered sinkbasin id in context.all_receptacles and core.inventory contains one concrete object id matching context.target_object THEN output clean {the concrete object id in core.inventory} with {lowest-numbered sinkbasin id in context.all_receptacles}",
+      "IF core.agent_position does not equal the lowest-numbered sinkbasin id in context.all_receptacles THEN output go to {lowest-numbered sinkbasin id in context.all_receptacles}",
+      "IF core.inventory is empty THEN output inventory"
+    ],
+    "state_ops": [
+      {
+        "name": "set_cleaned_status",
+        "precondition": "Observation matches 'You clean the <object> using the <receptacle>.'",
+        "op": "set",
+        "path": "return.cleaned_status",
+        "value": "the cleaned concrete object id, e.g. cleaned mug 2"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "target_object",
+          "to": "target_object"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        },
+        {
+          "from": "all_receptacles",
+          "to": "all_receptacles"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  },
+  "USE_LAMP": {
+    "goal_template": "turn on the lamp recorded in {lamp_object_location}",
+    "context_fields": {
+      "lamp_object": null,
+      "lamp_object_location": null,
+      "inventory": null
+    },
+    "memory_fields": {},
+    "return_fields": {
+      "lamp_status": null
+    },
+    "done_when_all": [
+      "return.lamp_status"
+    ],
+    "base_actions": [
+      {
+        "action": "go to <receptacle>",
+        "when": "Navigate to the receptacle containing the concrete lamp object."
+      },
+      {
+        "action": "use <object>",
+        "when": "Turn on the concrete lamp object at the current location."
+      }
+    ],
+    "executor_rules": [
+      "IF core.agent_position equals the receptacle id parsed from context.lamp_object_location THEN output use {lamp object id parsed from context.lamp_object_location}",
+      "IF core.agent_position does not equal the receptacle id parsed from context.lamp_object_location THEN output go to {receptacle id parsed from context.lamp_object_location}",
+      "IF return.lamp_status is empty and context.lamp_object_location is present THEN output look"
+    ],
+    "state_ops": [
+      {
+        "name": "set_lamp_status",
+        "precondition": "Observation matches 'You turn on the <object>.'",
+        "op": "set",
+        "path": "return.lamp_status",
+        "value": "the turned-on concrete lamp object id, e.g. on desklamp 1"
+      }
+    ],
+    "caller_mapping": {
+      "inject_context_from_task_state": [
+        {
+          "from": "lamp_object",
+          "to": "lamp_object"
+        },
+        {
+          "from": "lamp_object_location",
+          "to": "lamp_object_location"
+        },
+        {
+          "from": "inventory",
+          "to": "inventory"
+        }
+      ],
+      "map_context_to_memory": []
+    }
+  }
+}

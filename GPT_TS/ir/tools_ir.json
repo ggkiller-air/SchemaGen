@@ -1,0 +1,448 @@
+{
+  "GET_CURRENT_TIMESTAMP": {
+    "goal": "Read the current POSIX timestamp.",
+    "tool": "get_current_timestamp",
+    "args": {},
+    "writes": [
+      "cur_timestamp"
+    ],
+    "parse": [
+      "The tool returns a float POSIX timestamp; set task_state.cur_timestamp to that returned float."
+    ],
+    "done": [
+      "cur_timestamp != null"
+    ]
+  },
+  "DERIVE_TOMORROW_DATE_FROM_CURRENT_TIMESTAMP": {
+    "goal": "Compute the calendar date for tomorrow from the current timestamp.",
+    "tool": "timestamp_to_datetime_info",
+    "args": {
+      "timestamp": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "target_year",
+      "target_month",
+      "target_day"
+    ],
+    "parse": [
+      "Read return object keys 'year', 'month', and 'day'. Compute the calendar date one day after that returned date; set task_state.target_year to the resulting year, task_state.target_month to the resulting month, and task_state.target_day to the resulting day."
+    ],
+    "done": [
+      "target_year != null and target_month != null and target_day != null"
+    ]
+  },
+  "DERIVE_NEXT_FRIDAY_DATE_FROM_CURRENT_TIMESTAMP": {
+    "goal": "Compute the calendar date for the next Friday after today.",
+    "tool": "timestamp_to_datetime_info",
+    "args": {
+      "timestamp": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "target_year",
+      "target_month",
+      "target_day"
+    ],
+    "parse": [
+      "Read return object keys 'year', 'month', 'day', and 'isoweekday'. Compute the next Friday strictly after the returned date, where Friday has isoweekday 5 and if key 'isoweekday' is 5 then add 7 days; set task_state.target_year, task_state.target_month, and task_state.target_day from that computed date."
+    ],
+    "done": [
+      "target_year != null and target_month != null and target_day != null"
+    ]
+  },
+  "BUILD_TARGET_5PM_TIMESTAMP": {
+    "goal": "Build a POSIX timestamp for the target date at 5 PM.",
+    "tool": "datetime_info_to_timestamp",
+    "args": {
+      "year": "<task_state.target_year>",
+      "month": "<task_state.target_month>",
+      "day": "<task_state.target_day>",
+      "hour": 17,
+      "minute": 0,
+      "second": 0
+    },
+    "writes": [
+      "reminder_timestamp"
+    ],
+    "parse": [
+      "The tool returns a float POSIX timestamp; set task_state.reminder_timestamp to that returned float."
+    ],
+    "done": [
+      "reminder_timestamp != null"
+    ]
+  },
+  "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP": {
+    "goal": "Create a reminder with the requested content and timestamp.",
+    "tool": "add_reminder",
+    "args": {
+      "content": "<task_state.content>",
+      "reminder_timestamp": "<task_state.reminder_timestamp>"
+    },
+    "writes": [
+      "reminder_id"
+    ],
+    "parse": [
+      "The tool returns a string reminder_id; set task_state.reminder_id to that returned string."
+    ],
+    "done": [
+      "reminder_id != null"
+    ]
+  },
+  "DERIVE_CHRISTMAS_SEARCH_YEAR_FROM_CURRENT_TIMESTAMP": {
+    "goal": "Choose the correct year in which to search for the upcoming Christmas Day.",
+    "tool": "timestamp_to_datetime_info",
+    "args": {
+      "timestamp": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "holiday_year"
+    ],
+    "parse": [
+      "Read return object keys 'year', 'month', and 'day'. If the returned month and day are on or before December 25, set task_state.holiday_year to key 'year'; otherwise set task_state.holiday_year to key 'year' plus 1."
+    ],
+    "done": [
+      "holiday_year != null"
+    ]
+  },
+  "SEARCH_CHRISTMAS_DAY_IN_HOLIDAY_YEAR": {
+    "goal": "Find the POSIX timestamp for Christmas Day in the chosen year.",
+    "tool": "search_holiday",
+    "args": {
+      "holiday_name": "Christmas Day",
+      "year": "<task_state.holiday_year>"
+    },
+    "writes": [
+      "holiday_timestamp"
+    ],
+    "parse": [
+      "If the tool returns a POSIX timestamp float, set task_state.holiday_timestamp to that returned float; if the tool returns None, set task_state.holiday_timestamp to null."
+    ],
+    "done": [
+      "holiday_timestamp != null"
+    ],
+    "hazard": "search_holiday uses None as the sentinel for a missing holiday result."
+  },
+  "COMPUTE_TIMESTAMP_DIFF_NOW_TO_HOLIDAY": {
+    "goal": "Compute the difference from now to the holiday timestamp.",
+    "tool": "timestamp_diff",
+    "args": {
+      "timestamp_0": "<task_state.cur_timestamp>",
+      "timestamp_1": "<task_state.holiday_timestamp>"
+    },
+    "writes": [
+      "days_until",
+      "seconds_remainder"
+    ],
+    "parse": [
+      "Read return object key 'days' and set task_state.days_until to that integer.",
+      "Read return object key 'seconds' and set task_state.seconds_remainder to that integer."
+    ],
+    "done": [
+      "days_until != null and seconds_remainder != null"
+    ]
+  },
+  "SEARCH_MESSAGES_UP_TO_NOW_SELECT_LATEST": {
+    "goal": "Find the latest message created no later than the current time.",
+    "tool": "search_messages",
+    "args": {
+      "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "latest_message_id",
+      "latest_message_content",
+      "latest_message_creation_timestamp",
+      "target_phone_number"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.latest_message_id from key 'message_id', task_state.latest_message_content from key 'content', task_state.latest_message_creation_timestamp from key 'creation_timestamp', and task_state.target_phone_number from key 'recipient_phone_number'.",
+      "If the returned list is empty, set task_state.latest_message_id, task_state.latest_message_content, task_state.latest_message_creation_timestamp, and task_state.target_phone_number to null."
+    ],
+    "done": [
+      "latest_message_id != null and latest_message_content != null and latest_message_creation_timestamp != null and target_phone_number != null"
+    ]
+  },
+  "SEARCH_MESSAGES_UP_TO_NOW_SELECT_OLDEST": {
+    "goal": "Find the oldest message created no later than the current time.",
+    "tool": "search_messages",
+    "args": {
+      "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "oldest_message_id",
+      "oldest_message_content",
+      "oldest_message_creation_timestamp",
+      "oldest_message_recipient_phone_number"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the minimum key 'creation_timestamp'. Set task_state.oldest_message_id from key 'message_id', task_state.oldest_message_content from key 'content', task_state.oldest_message_creation_timestamp from key 'creation_timestamp', and task_state.oldest_message_recipient_phone_number from key 'recipient_phone_number'.",
+      "If the returned list is empty, set task_state.oldest_message_id, task_state.oldest_message_content, task_state.oldest_message_creation_timestamp, and task_state.oldest_message_recipient_phone_number to null."
+    ],
+    "done": [
+      "oldest_message_id != null and oldest_message_content != null and oldest_message_creation_timestamp != null and oldest_message_recipient_phone_number != null"
+    ]
+  },
+  "SEARCH_CONTACT_BY_TARGET_PHONE": {
+    "goal": "Find the contact matching the target phone number.",
+    "tool": "search_contacts",
+    "args": {
+      "phone_number": "<task_state.target_phone_number>"
+    },
+    "writes": [
+      "target_person_id",
+      "target_contact_name",
+      "target_contact_phone_number"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+      "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, and task_state.target_contact_phone_number to null."
+    ],
+    "done": [
+      "target_person_id != null and target_contact_name != null and target_contact_phone_number != null"
+    ]
+  },
+  "MODIFY_CONTACT_PHONE_NUMBER": {
+    "goal": "Update the target contact's phone number.",
+    "tool": "modify_contact",
+    "args": {
+      "person_id": "<task_state.target_person_id>",
+      "phone_number": "<task_state.new_phone_number>"
+    },
+    "writes": [
+      "contact_modified"
+    ],
+    "parse": [
+      "If the tool returns None without an exception, set task_state.contact_modified to true.",
+      "If the tool raises an exception, set task_state.contact_modified to false."
+    ],
+    "done": [
+      "contact_modified == true"
+    ]
+  },
+  "REMOVE_TARGET_CONTACT": {
+    "goal": "Remove the target contact.",
+    "tool": "remove_contact",
+    "args": {
+      "person_id": "<task_state.target_person_id>"
+    },
+    "writes": [
+      "contact_removed"
+    ],
+    "parse": [
+      "If the tool returns None without an exception, set task_state.contact_removed to true.",
+      "If the tool raises an exception, set task_state.contact_removed to false."
+    ],
+    "done": [
+      "contact_removed == true"
+    ]
+  },
+  "SEARCH_REMINDERS_CREATED_UP_TO_NOW_SELECT_LATEST": {
+    "goal": "Find the most recently created reminder up to the current time.",
+    "tool": "search_reminder",
+    "args": {
+      "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "target_reminder_id",
+      "target_reminder_content",
+      "target_reminder_creation_timestamp",
+      "target_reminder_timestamp"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "done": [
+      "target_reminder_id != null and target_reminder_content != null and target_reminder_creation_timestamp != null and target_reminder_timestamp != null"
+    ]
+  },
+  "MODIFY_TARGET_REMINDER_TIMESTAMP": {
+    "goal": "Set the target reminder to the new reminder timestamp.",
+    "tool": "modify_reminder",
+    "args": {
+      "reminder_id": "<task_state.target_reminder_id>",
+      "reminder_timestamp": "<task_state.reminder_timestamp>"
+    },
+    "writes": [
+      "reminder_modified"
+    ],
+    "parse": [
+      "If the tool returns None without an exception, set task_state.reminder_modified to true.",
+      "If the tool raises an exception, set task_state.reminder_modified to false."
+    ],
+    "done": [
+      "reminder_modified == true"
+    ]
+  },
+  "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST": {
+    "goal": "Find the soonest reminder scheduled at or after the current time.",
+    "tool": "search_reminder",
+    "args": {
+      "reminder_timestamp_lowerbound": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "target_reminder_id",
+      "target_reminder_content",
+      "target_reminder_creation_timestamp",
+      "target_reminder_timestamp"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the minimum key 'reminder_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "done": [
+      "target_reminder_id != null and target_reminder_content != null and target_reminder_creation_timestamp != null and target_reminder_timestamp != null"
+    ]
+  },
+  "REMOVE_TARGET_REMINDER": {
+    "goal": "Remove the target reminder.",
+    "tool": "remove_reminder",
+    "args": {
+      "reminder_id": "<task_state.target_reminder_id>"
+    },
+    "writes": [
+      "reminder_removed"
+    ],
+    "parse": [
+      "If the tool returns None without an exception, set task_state.reminder_removed to true.",
+      "If the tool raises an exception, set task_state.reminder_removed to false."
+    ],
+    "done": [
+      "reminder_removed == true"
+    ]
+  },
+  "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP": {
+    "goal": "Read the current time of day and prepare negative deltas to reach today's midnight.",
+    "tool": "timestamp_to_datetime_info",
+    "args": {
+      "timestamp": "<task_state.cur_timestamp>"
+    },
+    "writes": [
+      "neg_cur_hour",
+      "neg_cur_minute",
+      "neg_cur_second"
+    ],
+    "parse": [
+      "Read return object key 'hour' and set task_state.neg_cur_hour to the negative of that integer.",
+      "Read return object key 'minute' and set task_state.neg_cur_minute to the negative of that integer.",
+      "Read return object key 'second' and set task_state.neg_cur_second to the negative of that integer."
+    ],
+    "done": [
+      "neg_cur_hour != null and neg_cur_minute != null and neg_cur_second != null"
+    ]
+  },
+  "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START": {
+    "goal": "Shift the current timestamp back to today at 00:00:00.",
+    "tool": "shift_timestamp",
+    "args": {
+      "timestamp": "<task_state.cur_timestamp>",
+      "hours": "<task_state.neg_cur_hour>",
+      "minutes": "<task_state.neg_cur_minute>",
+      "seconds": "<task_state.neg_cur_second>"
+    },
+    "writes": [
+      "today_start_timestamp"
+    ],
+    "parse": [
+      "The tool returns a float POSIX timestamp; set task_state.today_start_timestamp to that returned float."
+    ],
+    "done": [
+      "today_start_timestamp != null"
+    ]
+  },
+  "SHIFT_TODAY_START_TO_YESTERDAY_START": {
+    "goal": "Shift today's midnight timestamp back by one day.",
+    "tool": "shift_timestamp",
+    "args": {
+      "timestamp": "<task_state.today_start_timestamp>",
+      "days": -1
+    },
+    "writes": [
+      "yesterday_start_timestamp"
+    ],
+    "parse": [
+      "The tool returns a float POSIX timestamp; set task_state.yesterday_start_timestamp to that returned float."
+    ],
+    "done": [
+      "yesterday_start_timestamp != null"
+    ]
+  },
+  "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST": {
+    "goal": "Find a reminder created yesterday, selecting the latest-created match.",
+    "tool": "search_reminder",
+    "args": {
+      "creation_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+      "creation_timestamp_upperbound": "<task_state.today_start_timestamp>"
+    },
+    "writes": [
+      "target_reminder_id",
+      "target_reminder_content",
+      "target_reminder_creation_timestamp",
+      "target_reminder_timestamp"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "done": [
+      "target_reminder_id != null and target_reminder_content != null and target_reminder_creation_timestamp != null and target_reminder_timestamp != null"
+    ]
+  },
+  "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST": {
+    "goal": "Find a reminder scheduled yesterday, selecting the latest scheduled match.",
+    "tool": "search_reminder",
+    "args": {
+      "reminder_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+      "reminder_timestamp_upperbound": "<task_state.today_start_timestamp>"
+    },
+    "writes": [
+      "target_reminder_id",
+      "target_reminder_content",
+      "target_reminder_creation_timestamp",
+      "target_reminder_timestamp"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the object with the maximum key 'reminder_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "done": [
+      "target_reminder_id != null and target_reminder_content != null and target_reminder_creation_timestamp != null and target_reminder_timestamp != null"
+    ]
+  },
+  "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP": {
+    "goal": "Find a contact whose relationship is friend.",
+    "tool": "search_contacts",
+    "args": {
+      "relationship": "friend"
+    },
+    "writes": [
+      "target_person_id",
+      "target_contact_name",
+      "target_contact_phone_number"
+    ],
+    "parse": [
+      "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+      "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, and task_state.target_contact_phone_number to null."
+    ],
+    "done": [
+      "target_person_id != null and target_contact_name != null and target_contact_phone_number != null"
+    ],
+    "hazard": "The request says all friends, but modify_contact accepts only one person_id per call, so multiple matching friends are ambiguous in a single linear write step."
+  },
+  "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY": {
+    "goal": "Change the target contact relationship to enemy.",
+    "tool": "modify_contact",
+    "args": {
+      "person_id": "<task_state.target_person_id>",
+      "relationship": "enemy"
+    },
+    "writes": [
+      "contact_modified"
+    ],
+    "parse": [
+      "If the tool returns None without an exception, set task_state.contact_modified to true.",
+      "If the tool raises an exception, set task_state.contact_modified to false."
+    ],
+    "done": [
+      "contact_modified == true"
+    ]
+  }
+}

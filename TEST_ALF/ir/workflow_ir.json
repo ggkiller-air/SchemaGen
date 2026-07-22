@@ -1,0 +1,56 @@
+{
+ "families": {
+  "pick_and_place_simple": {
+   "goal_template": "take <target_object> and move it to <target_receptacle>",
+   "state_fields": {
+    "target_object_location": "string|null",
+    "moved_target_object_location": "list[string]"
+   },
+   "init_rules": [
+    "goal: normalized string",
+    "all_receptacles: ALL receptacle ids from INITIAL_OBSERVATION"
+   ],
+   "sequence": [
+    {
+     "name": "searchObject",
+     "subtask_type": "SEARCH_OBJECT",
+     "expects": [
+      "target_object"
+     ],
+     "produces": [
+      "target_object_location"
+     ]
+    },
+    {
+     "name": "takeObject",
+     "subtask_type": "TAKE_OBJECT",
+     "expects": [
+      "target_object_location"
+     ],
+     "produces": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "moveObject",
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "expects": [
+      "inventory"
+     ],
+     "produces": [
+      "moved_target_object_location"
+     ]
+    },
+    {
+     "name": "bogus",
+     "subtask_type": "TELEPORT",
+     "expects": [],
+     "produces": []
+    }
+   ]
+  },
+  "bogus_family": {
+   "sequence": []
+  }
+ }
+}

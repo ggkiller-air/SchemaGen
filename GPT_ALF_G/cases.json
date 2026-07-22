@@ -1,0 +1,6123 @@
+{
+ "meta": {
+  "runs": [
+   "essa_smoke_20260703_144414.json"
+  ],
+  "total_episodes": 50,
+  "failures": 32,
+  "failures_by_family": {
+   "pick_and_place_simple": 4,
+   "pick_clean_then_place_in_recep": 6,
+   "pick_cool_then_place_in_recep": 7,
+   "pick_heat_then_place_in_recep": 8,
+   "pick_two_obj_and_place": 7
+  }
+ },
+ "cases": [
+  {
+   "game_path": "pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190906_184021_215264",
+   "family": "pick_and_place_simple",
+   "goal": "put a peppershaker in drawer.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 3",
+     "inventory": [],
+     "subtask_goal": "move carried peppershaker to drawer"
+    },
+    "memory": {
+     "target_object": "peppershaker",
+     "target_receptacle_id": "drawer 1",
+     "inventory": [
+      "peppershaker 1"
+     ],
+     "target_receptacle": "drawer"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 1 from countertop 3",
+     "observation": "You pick up the peppershaker 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 1 to countertop 3",
+     "observation": "You move the peppershaker 1 to the countertop 3.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021613_077537",
+   "family": "pick_and_place_simple",
+   "goal": "put a saltshaker in drawer.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "SEARCH_OBJECT",
+     "agent_position": "shelf 1",
+     "inventory": [
+      "saltshaker 1"
+     ],
+     "subtask_goal": "find a concrete saltshaker"
+    },
+    "memory": {
+     "target_object": "saltshaker",
+     "unsearched_receptacle_ids": [
+      "shelf 2",
+      "shelf 1",
+      "sinkbasin 1",
+      "stoveburner 4",
+      "stoveburner 3",
+      "stoveburner 2",
+      "... +2 more"
+     ],
+     "all_receptacles": [
+      "shelf 2",
+      "shelf 1",
+      "sinkbasin 1",
+      "stoveburner 4",
+      "stoveburner 3",
+      "stoveburner 2",
+      "... +2 more"
+     ]
+    },
+    "return": {
+     "target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a creditcard 3, and a dishsponge 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a mug 3, and a statue 2.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004321_405868",
+   "family": "pick_and_place_simple",
+   "goal": "put a soapbottle in toilet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 36
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 1",
+     "inventory": [],
+     "subtask_goal": "move carried soapbottle to toilet"
+    },
+    "memory": {
+     "target_object": "soapbottle",
+     "target_receptacle_id": "toilet 1",
+     "inventory": [],
+     "target_receptacle": "toilet"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtow…",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. The cabinet 4 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 4",
+     "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. The cabinet 3 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 3",
+     "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see a soapbottle 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "soapbottle 2 at cabinet 3"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "take soapbottle 2 from cabinet 3",
+     "observation": "You pick up the soapbottle 2 from the cabinet 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.subtask_accomplished",
+       "value": true
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a candle 1, and a toiletpaper 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. The cabinet 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 1",
+     "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see a spraybottle 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      },
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "spraybottle 2 at cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a soapbottle 3, and a soapbottle 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "soapbottle 3 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a soapbottle 3, and a soapbottle 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "move soapbottle 2 to countertop 1",
+     "observation": "You move the soapbottle 2 to the countertop 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take soapbottle 3 from countertop 1",
+     "observation": "You pick up the soapbottle 3 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbottle 3"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 3 from countertop 1",
+     "observation": "You pick up the soapbottle 3 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 3 to countertop 1",
+     "observation": "You move the soapbottle 3 to the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "soapbottle 3"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 36
+    }
+   ]
+  },
+  {
+   "game_path": "pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205204_244321",
+   "family": "pick_and_place_simple",
+   "goal": "put a vase in safe.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "safe 1",
+     "inventory": [],
+     "subtask_goal": "move carried vase to safe"
+    },
+    "memory": {
+     "target_object": "vase",
+     "target_receptacle_id": "safe 1",
+     "inventory": [
+      "vase 1"
+     ],
+     "target_receptacle": "safe"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine safe 1",
+     "observation": "The safe 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "open safe 1",
+     "observation": "You open the safe 1. The safe 1 is open. In it, you see a watch 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "close safe 1",
+     "observation": "You close the safe 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine safe 1",
+     "observation": "The safe 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "open safe 1",
+     "observation": "You open the safe 1. The safe 1 is open. In it, you see a watch 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "close safe 1",
+     "observation": "You close the safe 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine safe 1",
+     "observation": "The safe 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "open safe 1",
+     "observation": "You open the safe 1. The safe 1 is open. In it, you see a watch 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "close safe 1",
+     "observation": "You close the safe 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine safe 1",
+     "observation": "The safe 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "open safe 1",
+     "observation": "You open the safe 1. The safe 1 is open. In it, you see a watch 2.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some bowl and put it in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "look",
+    "repeats": 20
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "SEARCH_OBJECT",
+     "agent_position": "toaster 1",
+     "inventory": [],
+     "subtask_goal": "find a concrete bowl"
+    },
+    "memory": {
+     "target_object": "bowl",
+     "unsearched_receptacle_ids": [],
+     "all_receptacles": []
+    },
+    "return": {
+     "target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open drawer 2",
+     "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a fork 1, and a peppershaker 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "drawer 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open drawer 1",
+     "observation": "You open the drawer 1. The drawer 1 is open. In it, you see a butterknife 2, and a saltshaker 3.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "drawer 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to fridge 1",
+     "observation": "You arrive at fridge 1. The fridge 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open fridge 1",
+     "observation": "You open the fridge 1. The fridge 1 is open. In it, you see a apple 3, a apple 1, a bread 2, a bread 1, a cup 2, a pan 1, a plate 1, and a potato 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "fridge 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a egg 2, a papertowelroll 1, a soapbottle 1, and a tomato 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "garbagecan 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "microwave 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see a apple 2, a cup 3, and a egg 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "microwave 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 3",
+     "observation": "You arrive at shelf 3. On the shelf 3, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see a pot 1, and a vase 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see a creditcard 1, a peppershaker 3, and a statue 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sinkbasin 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to stoveburner 4",
+     "observation": "You arrive at stoveburner 4. On the stoveburner 4, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "stoveburner 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to stoveburner 3",
+     "observation": "You arrive at stoveburner 3. On the stoveburner 3, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "stoveburner 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to stoveburner 2",
+     "observation": "You arrive at stoveburner 2. On the stoveburner 2, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "stoveburner 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to stoveburner 1",
+     "observation": "You arrive at stoveburner 1. On the stoveburner 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "stoveburner 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to toaster 1",
+     "observation": "You arrive at toaster 1. On the toaster 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "toaster 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "look",
+     "observation": "You are facing the toaster 1. Next to it, you see nothing.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\"",
+     "repeats": 20
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some cloth and put it in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "look",
+    "repeats": 31
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "SEARCH_OBJECT",
+     "agent_position": "toiletpaperhanger 1",
+     "inventory": [],
+     "subtask_goal": "find a concrete cloth"
+    },
+    "memory": {
+     "target_object": "cloth",
+     "unsearched_receptacle_ids": [],
+     "all_receptacles": []
+    },
+    "return": {
+     "target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 1",
+     "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see a soapbottle 3.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a candle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. The cabinet 3 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 3",
+     "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see a soapbar 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. The cabinet 4 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 4",
+     "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see a cloth 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "cloth 1 at cabinet 4"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "look",
+     "observation": "You are facing the cabinet 4. Next to it, you see nothing.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a candle 2, a soapbar 1, a soapbottle 2, a soapbottle 1, and a spraybottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "garbagecan 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to handtowelholder 1",
+     "observation": "You arrive at handtowelholder 1. On the handtowelholder 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "handtowelholder 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "handtowelholder 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sinkbasin 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sinkbasin 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to toilet 1",
+     "observation": "You arrive at toilet 1. On the toilet 1, you see a candle 3, a toiletpaper 2, and a toiletpaper 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "toilet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to towelholder 1",
+     "observation": "You arrive at towelholder 1. On the towelholder 1, you see a towel 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "towelholder 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to toiletpaperhanger 1",
+     "observation": "You arrive at toiletpaperhanger 1. On the toiletpaperhanger 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "toiletpaperhanger 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "look",
+     "observation": "You are facing the toiletpaperhanger 1. Next to it, you see nothing.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\"",
+     "repeats": 31
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some egg and put it in microwave.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "drawer 1",
+     "inventory": [],
+     "subtask_goal": "move carried egg to microwave"
+    },
+    "memory": {
+     "target_object": "egg",
+     "target_receptacle_id": "microwave 1",
+     "inventory": [],
+     "target_receptacle": "microwave"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some soapbar and put it in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 36
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "sinkbasin 1",
+     "inventory": [],
+     "subtask_goal": "move carried soapbar to cabinet"
+    },
+    "memory": {
+     "target_object": "soapbar",
+     "target_receptacle_id": "cabinet 1",
+     "inventory": [],
+     "target_receptacle": "cabinet"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtow…",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. The cabinet 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 1",
+     "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. The cabinet 3 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 3",
+     "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. The cabinet 4 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 4",
+     "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see a candle 1, and a cloth 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a soapbar 1, and a soapbottle 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "soapbar 1 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a soapbar 1, and a soapbottle 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take soapbar 1 from countertop 1",
+     "observation": "You pick up the soapbar 1 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbar 1"
+       ]
+      },
+      {
+       "op": "set",
+       "path": "return.subtask_accomplished",
+       "value": true
+      }
+     ]
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "take soapbar 1 from countertop 1",
+     "observation": "You pick up the soapbar 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "clean soapbar 1 with sinkbasin 1",
+     "observation": "You clean the soapbar 1 using the sinkbasin 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.cleaned_status",
+       "value": "cleaned soapbar 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "clean soapbar 1 with sinkbasin 1",
+     "observation": "You clean the soapbar 1 using the sinkbasin 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbar 1 to sinkbasin 1",
+     "observation": "You move the soapbar 1 to the sinkbasin 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "soapbar 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 36
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some soapbar and put it in countertop.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 1",
+     "inventory": [
+      "soapbottle 1"
+     ],
+     "subtask_goal": "move carried soapbar to countertop"
+    },
+    "memory": {
+     "target_object": "soapbar",
+     "target_receptacle_id": "countertop 1",
+     "inventory": [
+      "soapbar 1"
+     ],
+     "target_receptacle": "countertop"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbottle 1 to countertop 1",
+     "observation": "You move the soapbottle 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbottle 1 from countertop 1",
+     "observation": "You pick up the soapbottle 1 from the countertop 1.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080730_211959",
+   "family": "pick_clean_then_place_in_recep",
+   "goal": "clean some spatula and put it in drawer.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "CLEAN_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 29
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "drawer 1",
+     "inventory": [],
+     "subtask_goal": "move carried spatula to drawer"
+    },
+    "memory": {
+     "target_object": "spatula",
+     "target_receptacle_id": "drawer 1",
+     "inventory": [],
+     "target_receptacle": "drawer"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. On the cabinet 3, you see a vase 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a cup 1, and a glassbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a glassbottle 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a bread 1, a creditcard 1, a houseplant 1, a knife 2, a spatula 1, a spoon 1, and a statue 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "spatula 1 at countertop 3"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 3"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a bread 1, a creditcard 1, a houseplant 1, a knife 2, a spatula 1, a spoon 1, and a statue 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take spatula 1 from countertop 3",
+     "observation": "You pick up the spatula 1 from the countertop 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "spatula 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "take spatula 1 from countertop 3",
+     "observation": "You pick up the spatula 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 1, a butterknife 2, a potato 3, and a tomato 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "CLEAN_OBJECT",
+     "action": "clean spatula 1 with sinkbasin 1",
+     "observation": "You clean the spatula 1 using the sinkbasin 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.cleaned_status",
+       "value": "cleaned spatula 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "clean spatula 1 with sinkbasin 1",
+     "observation": "You clean the spatula 1 using the sinkbasin 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move spatula 1 to sinkbasin 1",
+     "observation": "You move the spatula 1 to the sinkbasin 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "spatula 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a soapbottle 3, and a soapbottle 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 29
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some bread and put it in countertop.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 1",
+     "inventory": [],
+     "subtask_goal": "move carried bread to countertop"
+    },
+    "memory": {
+     "target_object": "bread",
+     "target_receptacle_id": "countertop 1",
+     "inventory": [
+      "bread 1"
+     ],
+     "target_receptacle": "countertop"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a spatula 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see nothing.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some lettuce and put it in countertop.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 1",
+     "inventory": [
+      "vase 1"
+     ],
+     "subtask_goal": "move carried lettuce to countertop"
+    },
+    "memory": {
+     "target_object": "lettuce",
+     "target_receptacle_id": "countertop 1",
+     "inventory": [
+      "lettuce 1"
+     ],
+     "target_receptacle": "countertop"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move vase 1 to countertop 1",
+     "observation": "You move the vase 1 to the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take vase 1 from countertop 1",
+     "observation": "You pick up the vase 1 from the countertop 1.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Lettuce-None-SinkBasin-10/trial_T20190907_040233_171346",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some lettuce and put it in sinkbasin.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 31
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "sinkbasin 1",
+     "inventory": [
+      "plate 2"
+     ],
+     "subtask_goal": "move carried lettuce to sinkbasin"
+    },
+    "memory": {
+     "target_object": "lettuce",
+     "target_receptacle_id": "sinkbasin 1",
+     "inventory": [
+      "lettuce 2"
+     ],
+     "target_receptacle": "sinkbasin"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. On the cabinet 4, you see a vase 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. On the cabinet 3, you see a mug 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a cellphone 1, a cup 2, a dishsponge 2, a fork 1, a houseplant 1, a knife 1, a lettuce 2, a soapbottle 3, a spatula 3, a spatula 2, a spoon 3, a s…",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "lettuce 2 at countertop 3"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 3"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a cellphone 1, a cup 2, a dishsponge 2, a fork 1, a houseplant 1, a knife 1, a lettuce 2, a soapbottle 3, a spatula 3, a spatula 2, a spoon 3, a s…",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take lettuce 2 from countertop 3",
+     "observation": "You pick up the lettuce 2 from the countertop 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "lettuce 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "take lettuce 2 from countertop 3",
+     "observation": "You pick up the lettuce 2 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "go to fridge 1",
+     "observation": "You arrive at fridge 1. The fridge 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "open fridge 1",
+     "observation": "You open the fridge 1. The fridge 1 is open. In it, you see a bowl 2, a bowl 1, a bread 1, a egg 1, a plate 1, and a potato 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "cool lettuce 2 with fridge 1",
+     "observation": "You cool the lettuce 2 using the fridge 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.cooled_status",
+       "value": "cooled lettuce 2"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "cool lettuce 2 with fridge 1",
+     "observation": "You cool the lettuce 2 using the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 2 to fridge 1",
+     "observation": "You move the lettuce 2 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see a egg 3, and a plate 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take plate 2 from sinkbasin 1",
+     "observation": "You pick up the plate 2 from the sinkbasin 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a plate 2.",
+     "patch_ops": [],
+     "repeats": 31
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121559_082363",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some mug and put it in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 39
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "fridge 1",
+     "inventory": [],
+     "subtask_goal": "move carried mug to cabinet"
+    },
+    "memory": {
+     "target_object": "mug",
+     "target_receptacle_id": "cabinet 1",
+     "inventory": [],
+     "target_receptacle": "cabinet"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a…",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 6",
+     "observation": "You arrive at cabinet 6. The cabinet 6 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 6",
+     "observation": "You open the cabinet 6. The cabinet 6 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 6"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 5",
+     "observation": "You arrive at cabinet 5. The cabinet 5 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 5",
+     "observation": "You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 5"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. On the cabinet 4, you see a mug 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "mug 2 at cabinet 4"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. On the cabinet 4, you see a mug 2.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take mug 2 from cabinet 4",
+     "observation": "You pick up the mug 2 from the cabinet 4.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "mug 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "take mug 2 from cabinet 4",
+     "observation": "You pick up the mug 2 from the cabinet 4.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "go to fridge 1",
+     "observation": "You arrive at fridge 1. The fridge 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "open fridge 1",
+     "observation": "You open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 2, a egg 1, and a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "cool mug 2 with fridge 1",
+     "observation": "You cool the mug 2 using the fridge 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.cooled_status",
+       "value": "cooled mug 2"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "cool mug 2 with fridge 1",
+     "observation": "You cool the mug 2 using the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move mug 2 to fridge 1",
+     "observation": "You move the mug 2 to the fridge 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "mug 2"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 39
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183715_299073",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some mug and put it in coffeemachine.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 30
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "fridge 1",
+     "inventory": [],
+     "subtask_goal": "move carried mug to coffeemachine"
+    },
+    "memory": {
+     "target_object": "mug",
+     "target_receptacle_id": "coffeemachine 1",
+     "inventory": [],
+     "target_receptacle": "coffeemachine"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. On the cabinet 3, you see a plate 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a glassbottle 1, a saltshaker 2, and a vase 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a vase 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a bread 3, a butterknife 1, a cellphone 3, a creditcard 2, a fork 2, a houseplant 1, a pot 2, a potato 2, and a saltshaker 3.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a bread 2, a bread 1, a cellphone 1, a creditcard 1, a knife 2, a knife 1, a soapbottle 2, and a spoon 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "look",
+     "observation": "You are facing the countertop 2. Next to it, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a glassbottle 2, a mug 1, and a papertowelroll 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "mug 1 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a glassbottle 2, a mug 1, and a papertowelroll 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take mug 1 from countertop 1",
+     "observation": "You pick up the mug 1 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "mug 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "take mug 1 from countertop 1",
+     "observation": "You pick up the mug 1 from the countertop 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\n\n```"
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "go to fridge 1",
+     "observation": "You arrive at fridge 1. The fridge 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "open fridge 1",
+     "observation": "You open the fridge 1. The fridge 1 is open. In it, you see a apple 2, a apple 1, a bowl 2, a bowl 1, a egg 1, a lettuce 1, a plate 2, a potato 1, and a tomato 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "COOL_OBJECT",
+     "action": "cool mug 1 with fridge 1",
+     "observation": "You cool the mug 1 using the fridge 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.cooled_status",
+       "value": "cooled mug 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "cool mug 1 with fridge 1",
+     "observation": "You cool the mug 1 using the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move mug 1 to fridge 1",
+     "observation": "You move the mug 1 to the fridge 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "mug 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 30
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033157_424297",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some potato and put it in microwave.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "drawer 2",
+     "inventory": [],
+     "subtask_goal": "move carried potato to microwave"
+    },
+    "memory": {
+     "target_object": "potato",
+     "target_receptacle_id": "microwave 1",
+     "inventory": [],
+     "target_receptacle": "microwave"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102608_318800",
+   "family": "pick_cool_then_place_in_recep",
+   "goal": "cool some tomato and put it in microwave.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "COOL_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "drawer 1",
+     "inventory": [],
+     "subtask_goal": "move carried tomato to microwave"
+    },
+    "memory": {
+     "target_object": "tomato",
+     "target_receptacle_id": "microwave 1",
+     "inventory": [],
+     "target_receptacle": "microwave"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is open. In it, you see a saltshaker 2, a spoon 2, and a spoon 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is open. In it, you see a saltshaker 2, a spoon 2, and a spoon 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is open. In it, you see a saltshaker 2, a spoon 2, and a spoon 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 2",
+     "observation": "You arrive at drawer 2. The drawer 2 is open. In it, you see a saltshaker 2, a spoon 2, and a spoon 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot apple in fridge.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "fridge 1",
+     "inventory": [
+      "lettuce 1"
+     ],
+     "subtask_goal": "move carried apple to fridge"
+    },
+    "memory": {
+     "target_object": "apple",
+     "target_receptacle_id": "fridge 1",
+     "inventory": [
+      "apple 1"
+     ],
+     "target_receptacle": "fridge"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move lettuce 1 to fridge 1",
+     "observation": "You move the lettuce 1 to the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take lettuce 1 from fridge 1",
+     "observation": "You pick up the lettuce 1 from the fridge 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are carrying: a lettuce 1.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot apple in garbagecan.",
+   "success": false,
+   "total_steps": 21,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "done"
+    }
+   ],
+   "stuck_subtask": null,
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "garbagecan 1",
+     "inventory": [],
+     "subtask_goal": "move carried apple to garbagecan"
+    },
+    "memory": {
+     "target_object": "apple",
+     "target_receptacle_id": "garbagecan 1",
+     "inventory": [
+      "apple 1"
+     ],
+     "target_receptacle": "garbagecan"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 5",
+     "observation": "You open the cabinet 5. The cabinet 5 is open. In it, you see a peppershaker 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 5"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 6",
+     "observation": "You arrive at cabinet 6. The cabinet 6 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 6",
+     "observation": "You open the cabinet 6. The cabinet 6 is open. In it, you see a dishsponge 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 6"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a bowl 2, a bread 1, a butterknife 1, a knife 1, a potato 1, a spatula 1, and a statue 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a apple 1, a cellphone 1, a creditcard 1, and a tomato 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      },
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "apple 1 at countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a apple 1, a cellphone 1, a creditcard 1, and a tomato 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take apple 1 from countertop 1",
+     "observation": "You pick up the apple 1 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "apple 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "take apple 1 from countertop 1",
+     "observation": "You pick up the apple 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "heat apple 1 with microwave 1",
+     "observation": "You heat the apple 1 using the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.heated_status",
+       "value": "heated apple 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "heat apple 1 with microwave 1",
+     "observation": "You heat the apple 1 using the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move apple 1 to microwave 1",
+     "observation": "You move the apple 1 to the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 3, a apple 2, and a papertowelroll 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take apple 2 from garbagecan 1",
+     "observation": "You pick up the apple 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move apple 2 to garbagecan 1",
+     "observation": "You move the apple 2 to the garbagecan 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.moved_target_object_location",
+       "value": "apple 2 at garbagecan 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "apple 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Apple-None-SinkBasin-10/trial_T20190907_020258_749030",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot apple in sinkbasin.",
+   "success": false,
+   "total_steps": 32,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "done"
+    }
+   ],
+   "stuck_subtask": null,
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "sinkbasin 1",
+     "inventory": [],
+     "subtask_goal": "move carried apple to sinkbasin"
+    },
+    "memory": {
+     "target_object": "apple",
+     "target_receptacle_id": "sinkbasin 1",
+     "inventory": [
+      "apple 1"
+     ],
+     "target_receptacle": "sinkbasin"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open drawer 2",
+     "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a dishsponge 1, and a saltshaker 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "drawer 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to drawer 1",
+     "observation": "You arrive at drawer 1. The drawer 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open drawer 1",
+     "observation": "You open the drawer 1. The drawer 1 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "drawer 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to fridge 1",
+     "observation": "You arrive at fridge 1. The fridge 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open fridge 1",
+     "observation": "You open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a lettuce 1, a plate 1, and a potato 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "fridge 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 1, a egg 1, and a potato 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "apple 1 at garbagecan 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "garbagecan 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 1, a egg 1, and a potato 2.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take apple 1 from garbagecan 1",
+     "observation": "You pick up the apple 1 from the garbagecan 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "apple 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "take apple 1 from garbagecan 1",
+     "observation": "You pick up the apple 1 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "heat apple 1 with microwave 1",
+     "observation": "You heat the apple 1 using the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.heated_status",
+       "value": "heated apple 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "heat apple 1 with microwave 1",
+     "observation": "You heat the apple 1 using the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move apple 1 to microwave 1",
+     "observation": "You move the apple 1 to the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see a apple 2, a egg 3, a egg 2, a fork 1, a potato 3, and a spatula 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take apple 2 from sinkbasin 1",
+     "observation": "You pick up the apple 2 from the sinkbasin 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move apple 2 to sinkbasin 1",
+     "observation": "You move the apple 2 to the sinkbasin 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.moved_target_object_location",
+       "value": "apple 2 at sinkbasin 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "apple 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot cup in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "cabinet 2",
+     "inventory": [],
+     "subtask_goal": "move carried cup to cabinet"
+    },
+    "memory": {
+     "target_object": "cup",
+     "target_receptacle_id": "cabinet 1",
+     "inventory": [
+      "cup 1"
+     ],
+     "target_receptacle": "cabinet"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot egg in garbagecan.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "examine garbagecan 1",
+    "repeats": 31
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "garbagecan 1",
+     "inventory": [],
+     "subtask_goal": "move carried egg to garbagecan"
+    },
+    "memory": {
+     "target_object": "egg",
+     "target_receptacle_id": "garbagecan 1",
+     "inventory": [
+      "egg 1"
+     ],
+     "target_receptacle": "garbagecan"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. On the cabinet 4, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. On the cabinet 3, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a bowl 1, and a glassbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a butterknife 1, a cellphone 1, a cup 2, a egg 1, a fork 1, a houseplant 1, a lettuce 3, a plate 2, a plate 1, a potato 1, a toma…",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "egg 1 at countertop 3"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 3"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a butterknife 1, a cellphone 1, a cup 2, a egg 1, a fork 1, a houseplant 1, a lettuce 3, a plate 2, a plate 1, a potato 1, a toma…",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take egg 1 from countertop 3",
+     "observation": "You pick up the egg 1 from the countertop 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "egg 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "take egg 1 from countertop 3",
+     "observation": "You pick up the egg 1 from the countertop 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "heat egg 1 with microwave 1",
+     "observation": "You heat the egg 1 using the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.heated_status",
+       "value": "heated egg 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "heat egg 1 with microwave 1",
+     "observation": "You heat the egg 1 using the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 1 to microwave 1",
+     "observation": "You move the egg 1 to the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a soapbottle 2, and a tomato 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine garbagecan 1",
+     "observation": "On the garbagecan 1, you see a soapbottle 2, and a tomato 3.",
+     "patch_ops": [],
+     "repeats": 31
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171806_406231",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot mug in coffeemachine.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 35
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "microwave 1",
+     "inventory": [],
+     "subtask_goal": "move carried mug to coffeemachine"
+    },
+    "memory": {
+     "target_object": "mug",
+     "target_receptacle_id": "coffeemachine 1",
+     "inventory": [],
+     "target_receptacle": "coffeemachine"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 6",
+     "observation": "You arrive at cabinet 6. The cabinet 6 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 6",
+     "observation": "You open the cabinet 6. The cabinet 6 is open. In it, you see a glassbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 6"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 5",
+     "observation": "You arrive at cabinet 5. The cabinet 5 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 5",
+     "observation": "You open the cabinet 5. The cabinet 5 is open. In it, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 5"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. On the cabinet 4, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. On the cabinet 3, you see a soapbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a dishsponge 1, and a vase 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a mug 1, a plate 2, and a plate 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "mug 1 at cabinet 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see a mug 1, a plate 2, and a plate 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take mug 1 from cabinet 1",
+     "observation": "You pick up the mug 1 from the cabinet 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "mug 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "take mug 1 from cabinet 1",
+     "observation": "You pick up the mug 1 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "heat mug 1 with microwave 1",
+     "observation": "You heat the mug 1 using the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.heated_status",
+       "value": "heated mug 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "heat mug 1 with microwave 1",
+     "observation": "You heat the mug 1 using the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move mug 1 to microwave 1",
+     "observation": "You move the mug 1 to the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "mug 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 35
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161745_664033",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot potato in garbagecan.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "garbagecan 1",
+     "inventory": [],
+     "subtask_goal": "move carried potato to garbagecan"
+    },
+    "memory": {
+     "target_object": "potato",
+     "target_receptacle_id": "garbagecan 1",
+     "inventory": [
+      "potato 1"
+     ],
+     "target_receptacle": "garbagecan"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take egg 2 from garbagecan 1",
+     "observation": "You pick up the egg 2 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move egg 2 to garbagecan 1",
+     "observation": "You move the egg 2 to the garbagecan 1.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225046_020282",
+   "family": "pick_heat_then_place_in_recep",
+   "goal": "put a hot tomato in garbagecan.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "HEAT_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "examine garbagecan 1",
+    "repeats": 28
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "garbagecan 1",
+     "inventory": [
+      "papertowelroll 1"
+     ],
+     "subtask_goal": "move carried tomato to garbagecan"
+    },
+    "memory": {
+     "target_object": "tomato",
+     "target_receptacle_id": "garbagecan 1",
+     "inventory": [
+      "tomato 1"
+     ],
+     "target_receptacle": "garbagecan"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a cup 1, a glassbottle 1, and a vase 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. On the cabinet 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to coffeemachine 1",
+     "observation": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "coffeemachine 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 3",
+     "observation": "You arrive at countertop 3. On the countertop 3, you see a bread 1, a butterknife 1, a fork 2, a fork 1, a houseplant 1, a pan 1, a statue 2, a statue 1, and a vase 3.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 2",
+     "observation": "You arrive at countertop 2. On the countertop 2, you see a bowl 1, a lettuce 2, a lettuce 1, a soapbottle 3, a soapbottle 2, and a soapbottle 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "look",
+     "observation": "You are facing the countertop 2. Next to it, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a dishsponge 1, and a tomato 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "tomato 1 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a dishsponge 1, and a tomato 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take tomato 1 from countertop 1",
+     "observation": "You pick up the tomato 1 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "tomato 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "take tomato 1 from countertop 1",
+     "observation": "You pick up the tomato 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "go to microwave 1",
+     "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "open microwave 1",
+     "observation": "You open the microwave 1. The microwave 1 is open. In it, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "HEAT_OBJECT",
+     "action": "heat tomato 1 with microwave 1",
+     "observation": "You heat the tomato 1 using the microwave 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.heated_status",
+       "value": "heated tomato 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "heat tomato 1 with microwave 1",
+     "observation": "You heat the tomato 1 using the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move tomato 1 to microwave 1",
+     "observation": "You move the tomato 1 to the microwave 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a egg 3, and a papertowelroll 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take papertowelroll 1 from garbagecan 1",
+     "observation": "You pick up the papertowelroll 1 from the garbagecan 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "examine garbagecan 1",
+     "observation": "On the garbagecan 1, you see a egg 3.",
+     "patch_ops": [],
+     "repeats": 28
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_050942_897916",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two cd in safe.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 38
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "safe 1",
+     "inventory": [],
+     "subtask_goal": "move carried cd to safe"
+    },
+    "memory": {
+     "target_object": "cd",
+     "target_receptacle_id": "safe 1",
+     "inventory": [],
+     "target_receptacle": "safe"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan …",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to bed 1",
+     "observation": "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a cellphone 1, a laptop 2, a laptop 1, and a pillow 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "bed 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to desk 2",
+     "observation": "You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a cd 1, a creditcard 3, a mug 2, a pencil 3, and a pencil 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "cd 1 at desk 2"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "desk 2"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to desk 2",
+     "observation": "You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a cd 1, a creditcard 3, a mug 2, a pencil 3, and a pencil 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take cd 1 from desk 2",
+     "observation": "You pick up the cd 1 from the desk 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "cd 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take cd 1 from desk 2",
+     "observation": "You pick up the cd 1 from the desk 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to safe 1",
+     "observation": "You arrive at safe 1. The safe 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "open safe 1",
+     "observation": "You open the safe 1. The safe 1 is open. In it, you see a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move cd 1 to safe 1",
+     "observation": "You move the cd 1 to the safe 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.moved_target_object_location",
+       "value": "cd 1 at safe 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "cd 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT_SECONDARY",
+     "action": "move cd 1 to safe 1",
+     "observation": "You move the cd 1 to the safe 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT_SECONDARY",
+     "action": "go to desk 2",
+     "observation": "You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a creditcard 3, a mug 2, a pencil 3, and a pencil 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT_SECONDARY",
+     "action": "take cd 2 from desk 2",
+     "observation": "You pick up the cd 2 from the desk 2.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "cd 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take cd 2 from desk 2",
+     "observation": "You pick up the cd 2 from the desk 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move cd 2 to desk 2",
+     "observation": "You move the cd 2 to the desk 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "cd 2"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to safe 1",
+     "observation": "You arrive at safe 1. The safe 1 is open. In it, you see a cd 1, and a cellphone 2.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 38
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_011803_423115",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two keychain in safe.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 9
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "sofa 1",
+     "inventory": [],
+     "subtask_goal": "move carried keychain to safe"
+    },
+    "memory": {
+     "target_object": "keychain",
+     "target_receptacle_id": "safe 1",
+     "inventory": [],
+     "target_receptacle": "safe"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 10",
+     "observation": "You arrive at shelf 10. On the shelf 10, you see a box 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 10"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 9",
+     "observation": "You arrive at shelf 9. On the shelf 9, you see a tissuebox 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 9"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 8",
+     "observation": "You arrive at shelf 8. On the shelf 8, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 8"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 7",
+     "observation": "You arrive at shelf 7. On the shelf 7, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 7"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 6",
+     "observation": "You arrive at shelf 6. On the shelf 6, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 6"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 5",
+     "observation": "You arrive at shelf 5. On the shelf 5, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 5"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 4",
+     "observation": "You arrive at shelf 4. On the shelf 4, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 3",
+     "observation": "You arrive at shelf 3. On the shelf 3, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 12",
+     "observation": "You arrive at shelf 12. On the shelf 12, you see nothing.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 2",
+     "observation": "You arrive at shelf 2. On the shelf 2, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to shelf 1",
+     "observation": "You arrive at shelf 1. On the shelf 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "shelf 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sidetable 1",
+     "observation": "You arrive at sidetable 1. On the sidetable 1, you see a keychain 1, and a watch 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "keychain 1 at sidetable 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sidetable 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sofa 1",
+     "observation": "You arrive at sofa 1. On the sofa 1, you see a box 1, a keychain 2, and a remotecontrol 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sofa 1"
+      },
+      {
+       "op": "set",
+       "path": "return.secondary_object_location",
+       "value": "keychain 2 at sofa 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to sofa 1",
+     "observation": "You arrive at sofa 1. On the sofa 1, you see a box 1, a keychain 2, and a remotecontrol 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take keychain 2 from sofa 1",
+     "observation": "You pick up the keychain 2 from the sofa 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "keychain 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take keychain 2 from sofa 1",
+     "observation": "You pick up the keychain 2 from the sofa 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move keychain 2 to sofa 1",
+     "observation": "You move the keychain 2 to the sofa 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "keychain 2"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 9
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190908_010306_215435",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two peppershaker in drawer.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "cabinet 1",
+     "inventory": [],
+     "subtask_goal": "move carried peppershaker to drawer"
+    },
+    "memory": {
+     "target_object": "peppershaker",
+     "target_receptacle_id": "drawer 1",
+     "inventory": [
+      "peppershaker 2"
+     ],
+     "target_receptacle": "drawer"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take peppershaker 2 from cabinet 1",
+     "observation": "You pick up the peppershaker 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move peppershaker 2 to cabinet 1",
+     "observation": "You move the peppershaker 2 to the cabinet 1.",
+     "patch_ops": []
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163240_345855",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two pillow in sofa.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 46
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "armchair 1",
+     "inventory": [],
+     "subtask_goal": "move carried pillow to sofa"
+    },
+    "memory": {
+     "target_object": "pillow",
+     "target_receptacle_id": "sofa 1",
+     "inventory": [],
+     "target_receptacle": "sofa"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, …",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to armchair 1",
+     "observation": "You arrive at armchair 1. On the armchair 1, you see a pillow 2, a pillow 1, and a remotecontrol 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "pillow 1 at armchair 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "armchair 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to armchair 1",
+     "observation": "You arrive at armchair 1. On the armchair 1, you see a pillow 2, a pillow 1, and a remotecontrol 1.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take pillow 1 from armchair 1",
+     "observation": "You pick up the pillow 1 from the armchair 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "pillow 1"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take pillow 1 from armchair 1",
+     "observation": "You pick up the pillow 1 from the armchair 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move pillow 1 to armchair 1",
+     "observation": "You move the pillow 1 to the armchair 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "pillow 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 46
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081720_491733",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two soapbar in cabinet.",
+   "success": false,
+   "total_steps": 22,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "done"
+    }
+   ],
+   "stuck_subtask": null,
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "cabinet 1",
+     "inventory": [],
+     "subtask_goal": "move carried soapbar to cabinet"
+    },
+    "memory": {
+     "target_object": "soapbar",
+     "target_receptacle_id": "cabinet 1",
+     "inventory": [
+      "soapbar 2"
+     ],
+     "target_receptacle": "cabinet"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a soapbar 1, a soapbottle 1, a spraybottle 1, and a toiletpaper 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "soapbar 1 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to garbagecan 1",
+     "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "garbagecan 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 1",
+     "observation": "You arrive at handtowelholder 1. On the handtowelholder 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "handtowelholder 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 1",
+     "observation": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sinkbasin 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "sinkbasin 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to toilet 1",
+     "observation": "You arrive at toilet 1. On the toilet 1, you see a candle 1, a soapbar 2, and a spraybottle 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.secondary_object_location",
+       "value": "soapbar 2 at toilet 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "toilet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to toilet 1",
+     "observation": "You arrive at toilet 1. On the toilet 1, you see a candle 1, a soapbar 2, and a spraybottle 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbar 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take soapbar 2 from toilet 1",
+     "observation": "You pick up the soapbar 2 from the toilet 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbar 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbar 2 from toilet 1",
+     "observation": "You pick up the soapbar 2 from the toilet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. The cabinet 1 is open. In it, you see a cloth 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbar 2 to cabinet 1",
+     "observation": "You move the soapbar 2 to the cabinet 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.moved_target_object_location",
+       "value": "soapbar 2 at cabinet 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "soapbar 2"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT_SECONDARY",
+     "action": "move soapbar 2 to cabinet 1",
+     "observation": "You move the soapbar 2 to the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT_SECONDARY",
+     "action": "take soapbar 2 from cabinet 1",
+     "observation": "You pick up the soapbar 2 from the cabinet 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbar 2"
+       ]
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbar 2 from cabinet 1",
+     "observation": "You pick up the soapbar 2 from the cabinet 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbar 2 to cabinet 1",
+     "observation": "You move the soapbar 2 to the cabinet 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.moved_target_object_location",
+       "value": "soapbar 2 at cabinet 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "soapbar 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two soapbar in garbagecan.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "done"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": {
+    "action": "inventory",
+    "repeats": 38
+   },
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "MOVE_OBJECT_TO_RECEP",
+     "agent_position": "countertop 1",
+     "inventory": [],
+     "subtask_goal": "move carried soapbar to garbagecan"
+    },
+    "memory": {
+     "target_object": "soapbar",
+     "target_receptacle_id": "garbagecan 1",
+     "inventory": [],
+     "target_receptacle": "garbagecan"
+    },
+    "return": {
+     "moved_target_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "(init)",
+     "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtow…",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to cabinet 1",
+     "observation": "You arrive at cabinet 1. The cabinet 1 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "open cabinet 1",
+     "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see a soapbottle 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 1"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to cabinet 2",
+     "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "open cabinet 2",
+     "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a spraybottle 1, and a toiletpaper 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 2"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to cabinet 3",
+     "observation": "You arrive at cabinet 3. The cabinet 3 is closed.",
+     "patch_ops": "UNPARSEABLE: {\"patch_ops\":[]}\""
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "open cabinet 3",
+     "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see a cloth 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 3"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to cabinet 4",
+     "observation": "You arrive at cabinet 4. The cabinet 4 is closed.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "open cabinet 4",
+     "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see a spraybottle 2.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "cabinet 4"
+      }
+     ]
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.target_object_location",
+       "value": "soapbar 1 at countertop 1"
+      },
+      {
+       "op": "list_remove",
+       "path": "memory.unsearched_receptacle_ids",
+       "value": "countertop 1"
+      }
+     ]
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "go to countertop 1",
+     "observation": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "TAKE_OBJECT",
+     "action": "take soapbar 1 from countertop 1",
+     "observation": "You pick up the soapbar 1 from the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "set",
+       "path": "return.inventory",
+       "value": [
+        "soapbar 1"
+       ]
+      },
+      {
+       "op": "set",
+       "path": "return.subtask_accomplished",
+       "value": true
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "take soapbar 1 from countertop 1",
+     "observation": "You pick up the soapbar 1 from the countertop 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "move soapbar 1 to countertop 1",
+     "observation": "You move the soapbar 1 to the countertop 1.",
+     "patch_ops": [
+      {
+       "op": "list_remove",
+       "path": "memory.inventory",
+       "value": "soapbar 1"
+      }
+     ]
+    },
+    {
+     "subtask": "MOVE_OBJECT_TO_RECEP",
+     "action": "inventory",
+     "observation": "You are not carrying anything.",
+     "patch_ops": [],
+     "repeats": 38
+    }
+   ]
+  },
+  {
+   "game_path": "pick_two_obj_and_place-ToiletPaper-None-Cabinet-424/trial_T20190906_202926_527010",
+   "family": "pick_two_obj_and_place",
+   "goal": "put two toiletpaper in cabinet.",
+   "success": false,
+   "total_steps": 50,
+   "subtask_statuses": [
+    {
+     "type": "SEARCH_TWO_OBJECT",
+     "status": "running"
+    },
+    {
+     "type": "TAKE_OBJECT",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    },
+    {
+     "type": "TAKE_OBJECT_SECONDARY",
+     "status": "pending"
+    },
+    {
+     "type": "MOVE_OBJECT_TO_RECEP",
+     "status": "pending"
+    }
+   ],
+   "stuck_subtask": "MOVE_OBJECT_TO_RECEP",
+   "loop": null,
+   "final_subtask_state": {
+    "core": {
+     "subtask_type": "SEARCH_TWO_OBJECT",
+     "agent_position": "sinkbasin 2",
+     "inventory": [],
+     "subtask_goal": "find two distinct concrete toiletpaper instances"
+    },
+    "memory": {
+     "target_object": "toiletpaper",
+     "unsearched_receptacle_ids": [
+      "handtowelholder 2",
+      "sinkbasin 2",
+      "toilet 1",
+      "toiletpaperhanger 1",
+      "towelholder 1"
+     ],
+     "all_receptacles": [
+      "handtowelholder 2",
+      "sinkbasin 2",
+      "toilet 1",
+      "toiletpaperhanger 1",
+      "towelholder 1"
+     ]
+    },
+    "return": {
+     "target_object_location": "toiletpaper 1 at countertop 1",
+     "secondary_object_location": null,
+     "subtask_accomplished": false
+    }
+   },
+   "trajectory_tail": [
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to handtowelholder 2",
+     "observation": "You arrive at handtowelholder 2. On the handtowelholder 2, you see a handtowel 1.",
+     "patch_ops": []
+    },
+    {
+     "subtask": "SEARCH_TWO_OBJECT",
+     "action": "go to sinkbasin 2",
+     "observation": "You arrive at sinkbasin 2. On the sinkbasin 2, you see a soapbar 1.",
+     "patch_ops": []
+    }
+   ]
+  }
+ ]
+}

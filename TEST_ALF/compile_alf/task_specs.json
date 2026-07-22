@@ -1,0 +1,55 @@
+{
+ "pick_and_place_simple": {
+  "task_state_schema": {
+   "task_type": "pick_and_place_simple",
+   "goal_template": "take <target_object> and move it to <target_receptacle>",
+   "fields": {
+    "target_object_location": "string|null",
+    "moved_target_object_location": "list[string]",
+    "goal": "string",
+    "target_object": "string (surface form, e.g. apple)",
+    "target_receptacle": "string (surface form, e.g. desk)",
+    "target_receptacle_id": "string|null (a concrete destination id, e.g. 'desk 1'; deterministic: choose the smallest number)",
+    "all_receptacles": "list[string] (extract from initial observation)",
+    "agent_position": "string|null (best effort, from observation)",
+    "inventory": "list[string] (update using observation after inventory/take/move)"
+   }
+  },
+  "init_rules": [
+   "goal: normalized string",
+   "all_receptacles: ALL receptacle ids from INITIAL_OBSERVATION"
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchObject",
+    "subtask_type": "SEARCH_OBJECT",
+    "expects": [
+     "target_object"
+    ],
+    "produces": [
+     "target_object_location"
+    ]
+   },
+   {
+    "name": "takeObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object_location"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "moveObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "inventory"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ }
+}

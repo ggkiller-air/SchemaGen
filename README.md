@@ -46,7 +46,63 @@ SchemaGen/
   <WS>/               per-run workspace: <WS>/{ir, compile, report.txt, cases.json, repairs.json}
   golden/ golden_minus_k/   eval references (diff.py only)
   ir/ compiled/       hand-authored reference build (compile.py with no --input)
+  alfworld_data/      ALFWorld domain inputs (prompt.md + workflow_alfworld.md + tools.py)
+  compile_alfworld.py IR -> ESSA spec (task_specs.json + subtask_specs.json for LightWM-teamwork)
+  extract_golden_alfworld.py  dataset expert plans -> alfworld_golden/golden_traces.md (opt-in attach)
 ```
+
+---
+
+## ALFWorld domain (ESSA / LightWM-teamwork target)
+
+Same pipeline, third domain. The compiled spec is consumed by `ESSAAgent`
+(`LightWM-teamwork/src/LightWM/agent/ESSAAgent.py`), which loads it via the
+`ESSA_SPEC_DIR` env var.
+
+```bash
+# from SchemaGen/
+python3 gen_ir.py          --data alfworld_data --output GPT_ALF    # docs -> GPT_ALF/ir/
+python3 compile_alfworld.py --input GPT_ALF                          # IR -> GPT_ALF/compile_alf/
+
+# evaluate (from LightWM-teamwork/, local vLLM):
+ESSA_SPEC_DIR=/root/Project/SchemaFlex/SchemaGen/GPT_ALF/compile_alf \
+bash scripts/run_essa_with_local_model.sh --port 7000 --max-tasks 10
+```
+
+### Golden attachment — OPT-IN switch
+
+For domains/tasks where golden traces exist, `gen_ir.py --golden <file-or-dir>` attaches
+them to the generation prompt. **Default off** — the docs-only discipline stays the
+default; golden attach is an explicit, stamped deviation:
+
+```bash
+python3 extract_golden_alfworld.py --data ../LightWM-teamwork/data/alfworld/valid_seen --per-type 2
+python3 gen_ir.py --data alfworld_data --output GPT_ALF_G --golden alfworld_golden
+python3 compile_alfworld.py --input GPT_ALF_G
+```
+
+- `gen_ir.py` writes `<WS>/ir/provenance.json` (`golden_attached: true/false` + file list)
+  on every run; `compile_alfworld.py` copies it into `compile_alf/` so the flag follows
+  the spec into eval. **Golden-assisted numbers must be reported as such**, never mixed
+  into docs-only results.
+- Golden never lives inside a `<domain>_data/` folder and is never picked up implicitly.
+- `alfworld_golden/golden_traces.md` lists which dataset trials it used — check overlap
+  with the eval split before reporting.
+
+### ALFWorld K loop (run-log repairs)
+
+Same feedback loop as telecom, targeting the ESSA smoke logs:
+
+```bash
+python3 distill_alfworld.py --run ../LightWM-teamwork/logs/essa_smoke_<ts> --output GPT_ALF_G  # -> cases.json
+python3 analyze_runlog_alf.py --input GPT_ALF_G     # -> repairs.json (external big model)
+python3 compile_alfworld.py   --input GPT_ALF_G     # auto-injects GPT_ALF_G/repairs.json
+```
+
+Injection is write-scope locked to two text surfaces: `field=executor_rules` REPLACES a subtask's
+`executor_sys_rules` (max 3), `field=operation_note` APPENDS one line to its `operation_space`
+under `[EXPERIENCE NOTES]`. Structural proposals are reported and skipped. `--no-repairs`
+compiles the pre-K spec.
 
 ---
 

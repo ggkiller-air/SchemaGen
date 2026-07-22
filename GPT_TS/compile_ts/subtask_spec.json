@@ -1,0 +1,1323 @@
+{
+  "GET_CURRENT_TIMESTAMP": {
+    "goal_template": "Read the current POSIX timestamp.",
+    "base_actions": [
+      {
+        "tool": "get_current_timestamp",
+        "args": {},
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Read the current POSIX timestamp.",
+      "Call get_current_timestamp for this step."
+    ],
+    "parse_rules": [
+      "The tool returns a float POSIX timestamp; set task_state.cur_timestamp to that returned float."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.cur_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.cur_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.cur_timestamp\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_TOMORROW_DATE_FROM_CURRENT_TIMESTAMP": {
+    "goal_template": "Compute the calendar date for tomorrow from the current timestamp.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Compute the calendar date for tomorrow from the current timestamp.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object keys 'year', 'month', and 'day'. Compute the calendar date one day after that returned date; set task_state.target_year to the resulting year, task_state.target_month to the resulting month, and task_state.target_day to the resulting day."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_year"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_month"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_day"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_year\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_NEXT_FRIDAY_DATE_FROM_CURRENT_TIMESTAMP": {
+    "goal_template": "Compute the calendar date for the next Friday after today.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Compute the calendar date for the next Friday after today.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object keys 'year', 'month', 'day', and 'isoweekday'. Compute the next Friday strictly after the returned date, where Friday has isoweekday 5 and if key 'isoweekday' is 5 then add 7 days; set task_state.target_year, task_state.target_month, and task_state.target_day from that computed date."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_year"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_month"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_day"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_year\", \"value\": \"...\"}]}"
+  },
+  "BUILD_TARGET_5PM_TIMESTAMP": {
+    "goal_template": "Build a POSIX timestamp for the target date at 5 PM.",
+    "base_actions": [
+      {
+        "tool": "datetime_info_to_timestamp",
+        "args": {
+          "year": "<task_state.target_year>",
+          "month": "<task_state.target_month>",
+          "day": "<task_state.target_day>",
+          "hour": 17,
+          "minute": 0,
+          "second": 0
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Build a POSIX timestamp for the target date at 5 PM.",
+      "Call datetime_info_to_timestamp for this step."
+    ],
+    "parse_rules": [
+      "The tool returns a float POSIX timestamp; set task_state.reminder_timestamp to that returned float."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.reminder_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.reminder_timestamp\", \"value\": \"...\"}]}"
+  },
+  "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP": {
+    "goal_template": "Create a reminder with the requested content and timestamp.",
+    "base_actions": [
+      {
+        "tool": "add_reminder",
+        "args": {
+          "content": "<task_state.content>",
+          "reminder_timestamp": "<task_state.reminder_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Create a reminder with the requested content and timestamp.",
+      "Call add_reminder for this step."
+    ],
+    "parse_rules": [
+      "The tool returns a string reminder_id; set task_state.reminder_id to that returned string."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.reminder_id"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.reminder_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.reminder_id\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_CHRISTMAS_SEARCH_YEAR_FROM_CURRENT_TIMESTAMP": {
+    "goal_template": "Choose the correct year in which to search for the upcoming Christmas Day.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Choose the correct year in which to search for the upcoming Christmas Day.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object keys 'year', 'month', and 'day'. If the returned month and day are on or before December 25, set task_state.holiday_year to key 'year'; otherwise set task_state.holiday_year to key 'year' plus 1."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.holiday_year"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.holiday_year != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.holiday_year\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_CHRISTMAS_DAY_IN_HOLIDAY_YEAR": {
+    "goal_template": "Find the POSIX timestamp for Christmas Day in the chosen year.",
+    "base_actions": [
+      {
+        "tool": "search_holiday",
+        "args": {
+          "holiday_name": "Christmas Day",
+          "year": "<task_state.holiday_year>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the POSIX timestamp for Christmas Day in the chosen year.",
+      "Call search_holiday for this step.",
+      "Caution: search_holiday uses None as the sentinel for a missing holiday result."
+    ],
+    "parse_rules": [
+      "If the tool returns a POSIX timestamp float, set task_state.holiday_timestamp to that returned float; if the tool returns None, set task_state.holiday_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.holiday_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.holiday_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.holiday_timestamp\", \"value\": \"...\"}]}"
+  },
+  "COMPUTE_TIMESTAMP_DIFF_NOW_TO_HOLIDAY": {
+    "goal_template": "Compute the difference from now to the holiday timestamp.",
+    "base_actions": [
+      {
+        "tool": "timestamp_diff",
+        "args": {
+          "timestamp_0": "<task_state.cur_timestamp>",
+          "timestamp_1": "<task_state.holiday_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Compute the difference from now to the holiday timestamp.",
+      "Call timestamp_diff for this step."
+    ],
+    "parse_rules": [
+      "Read return object key 'days' and set task_state.days_until to that integer.",
+      "Read return object key 'seconds' and set task_state.seconds_remainder to that integer."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.days_until"
+        },
+        {
+          "op": "set",
+          "path": "task_state.seconds_remainder"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.days_until != null and task_state.seconds_remainder != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.days_until\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_MESSAGES_UP_TO_NOW_SELECT_LATEST": {
+    "goal_template": "Find the latest message created no later than the current time.",
+    "base_actions": [
+      {
+        "tool": "search_messages",
+        "args": {
+          "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the latest message created no later than the current time.",
+      "Call search_messages for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.latest_message_id from key 'message_id', task_state.latest_message_content from key 'content', task_state.latest_message_creation_timestamp from key 'creation_timestamp', and task_state.target_phone_number from key 'recipient_phone_number'.",
+      "If the returned list is empty, set task_state.latest_message_id, task_state.latest_message_content, task_state.latest_message_creation_timestamp, and task_state.target_phone_number to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.latest_message_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.latest_message_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.latest_message_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_phone_number"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.latest_message_id != null and task_state.latest_message_content != null and task_state.latest_message_creation_timestamp != null and task_state.target_phone_number != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.latest_message_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_MESSAGES_UP_TO_NOW_SELECT_OLDEST": {
+    "goal_template": "Find the oldest message created no later than the current time.",
+    "base_actions": [
+      {
+        "tool": "search_messages",
+        "args": {
+          "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the oldest message created no later than the current time.",
+      "Call search_messages for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the minimum key 'creation_timestamp'. Set task_state.oldest_message_id from key 'message_id', task_state.oldest_message_content from key 'content', task_state.oldest_message_creation_timestamp from key 'creation_timestamp', and task_state.oldest_message_recipient_phone_number from key 'recipient_phone_number'.",
+      "If the returned list is empty, set task_state.oldest_message_id, task_state.oldest_message_content, task_state.oldest_message_creation_timestamp, and task_state.oldest_message_recipient_phone_number to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.oldest_message_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.oldest_message_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.oldest_message_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.oldest_message_recipient_phone_number"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.oldest_message_id != null and task_state.oldest_message_content != null and task_state.oldest_message_creation_timestamp != null and task_state.oldest_message_recipient_phone_number != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.oldest_message_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_CONTACT_BY_TARGET_PHONE": {
+    "goal_template": "Find the contact matching the target phone number.",
+    "base_actions": [
+      {
+        "tool": "search_contacts",
+        "args": {
+          "phone_number": "<task_state.target_phone_number>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the contact matching the target phone number.",
+      "Call search_contacts for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+      "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, and task_state.target_contact_phone_number to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_person_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_name"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_phone_number"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_person_id != null and task_state.target_contact_name != null and task_state.target_contact_phone_number != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_person_id\", \"value\": \"...\"}]}"
+  },
+  "MODIFY_CONTACT_PHONE_NUMBER": {
+    "goal_template": "Update the target contact's phone number.",
+    "base_actions": [
+      {
+        "tool": "modify_contact",
+        "args": {
+          "person_id": "<task_state.target_person_id>",
+          "phone_number": "<task_state.new_phone_number>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Update the target contact's phone number.",
+      "Call modify_contact for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.contact_modified to true.",
+      "If the tool raises an exception, set task_state.contact_modified to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.contact_modified"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.contact_modified == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.contact_modified\", \"value\": \"...\"}]}"
+  },
+  "REMOVE_TARGET_CONTACT": {
+    "goal_template": "Remove the target contact.",
+    "base_actions": [
+      {
+        "tool": "remove_contact",
+        "args": {
+          "person_id": "<task_state.target_person_id>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Remove the target contact.",
+      "Call remove_contact for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.contact_removed to true.",
+      "If the tool raises an exception, set task_state.contact_removed to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.contact_removed"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.contact_removed == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.contact_removed\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_REMINDERS_CREATED_UP_TO_NOW_SELECT_LATEST": {
+    "goal_template": "Find the most recently created reminder up to the current time.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the most recently created reminder up to the current time.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_id != null and task_state.target_reminder_content != null and task_state.target_reminder_creation_timestamp != null and task_state.target_reminder_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_id\", \"value\": \"...\"}]}"
+  },
+  "MODIFY_TARGET_REMINDER_TIMESTAMP": {
+    "goal_template": "Set the target reminder to the new reminder timestamp.",
+    "base_actions": [
+      {
+        "tool": "modify_reminder",
+        "args": {
+          "reminder_id": "<task_state.target_reminder_id>",
+          "reminder_timestamp": "<task_state.reminder_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Set the target reminder to the new reminder timestamp.",
+      "Call modify_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.reminder_modified to true.",
+      "If the tool raises an exception, set task_state.reminder_modified to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.reminder_modified"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.reminder_modified == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.reminder_modified\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST": {
+    "goal_template": "Find the soonest reminder scheduled at or after the current time.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "reminder_timestamp_lowerbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the soonest reminder scheduled at or after the current time.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the minimum key 'reminder_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_id != null and task_state.target_reminder_content != null and task_state.target_reminder_creation_timestamp != null and task_state.target_reminder_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_id\", \"value\": \"...\"}]}"
+  },
+  "REMOVE_TARGET_REMINDER": {
+    "goal_template": "Remove the target reminder.",
+    "base_actions": [
+      {
+        "tool": "remove_reminder",
+        "args": {
+          "reminder_id": "<task_state.target_reminder_id>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Remove the target reminder.",
+      "Call remove_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.reminder_removed to true.",
+      "If the tool raises an exception, set task_state.reminder_removed to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.reminder_removed"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.reminder_removed == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.reminder_removed\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP": {
+    "goal_template": "Read the current time of day and prepare negative deltas to reach today's midnight.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Read the current time of day and prepare negative deltas to reach today's midnight.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object key 'hour' and set task_state.neg_cur_hour to the negative of that integer.",
+      "Read return object key 'minute' and set task_state.neg_cur_minute to the negative of that integer.",
+      "Read return object key 'second' and set task_state.neg_cur_second to the negative of that integer."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_hour"
+        },
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_minute"
+        },
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_second"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.neg_cur_hour\", \"value\": \"...\"}]}"
+  },
+  "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START": {
+    "goal_template": "Shift the current timestamp back to today at 00:00:00.",
+    "base_actions": [
+      {
+        "tool": "shift_timestamp",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>",
+          "hours": "<task_state.neg_cur_hour>",
+          "minutes": "<task_state.neg_cur_minute>",
+          "seconds": "<task_state.neg_cur_second>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Shift the current timestamp back to today at 00:00:00.",
+      "Call shift_timestamp for this step."
+    ],
+    "parse_rules": [
+      "The tool returns a float POSIX timestamp; set task_state.today_start_timestamp to that returned float."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.today_start_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.today_start_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.today_start_timestamp\", \"value\": \"...\"}]}"
+  },
+  "SHIFT_TODAY_START_TO_YESTERDAY_START": {
+    "goal_template": "Shift today's midnight timestamp back by one day.",
+    "base_actions": [
+      {
+        "tool": "shift_timestamp",
+        "args": {
+          "timestamp": "<task_state.today_start_timestamp>",
+          "days": -1
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Shift today's midnight timestamp back by one day.",
+      "Call shift_timestamp for this step."
+    ],
+    "parse_rules": [
+      "The tool returns a float POSIX timestamp; set task_state.yesterday_start_timestamp to that returned float."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.yesterday_start_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.yesterday_start_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.yesterday_start_timestamp\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST": {
+    "goal_template": "Find a reminder created yesterday, selecting the latest-created match.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "creation_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+          "creation_timestamp_upperbound": "<task_state.today_start_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find a reminder created yesterday, selecting the latest-created match.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_id != null and task_state.target_reminder_content != null and task_state.target_reminder_creation_timestamp != null and task_state.target_reminder_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST": {
+    "goal_template": "Find a reminder scheduled yesterday, selecting the latest scheduled match.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "reminder_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+          "reminder_timestamp_upperbound": "<task_state.today_start_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find a reminder scheduled yesterday, selecting the latest scheduled match.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the maximum key 'reminder_timestamp'. Set task_state.target_reminder_id from key 'reminder_id', task_state.target_reminder_content from key 'content', task_state.target_reminder_creation_timestamp from key 'creation_timestamp', and task_state.target_reminder_timestamp from key 'reminder_timestamp'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_id != null and task_state.target_reminder_content != null and task_state.target_reminder_creation_timestamp != null and task_state.target_reminder_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP": {
+    "goal_template": "Find a contact whose relationship is friend.",
+    "base_actions": [
+      {
+        "tool": "search_contacts",
+        "args": {
+          "relationship": "friend"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find a contact whose relationship is friend.",
+      "Call search_contacts for this step.",
+      "Caution: The request says all friends, but modify_contact accepts only one person_id per call, so multiple matching friends are ambiguous in a single linear write step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+      "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, and task_state.target_contact_phone_number to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_person_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_name"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_phone_number"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_person_id != null and task_state.target_contact_name != null and task_state.target_contact_phone_number != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_person_id\", \"value\": \"...\"}]}"
+  },
+  "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY": {
+    "goal_template": "Change the target contact relationship to enemy.",
+    "base_actions": [
+      {
+        "tool": "modify_contact",
+        "args": {
+          "person_id": "<task_state.target_person_id>",
+          "relationship": "enemy"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Change the target contact relationship to enemy.",
+      "Call modify_contact for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.contact_modified to true.",
+      "If the tool raises an exception, set task_state.contact_modified to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.contact_modified"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.contact_modified == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.contact_modified\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_SELF_CONTACT": {
+    "goal_template": "Find the user's self contact so sent messages can be filtered to messages from the user.",
+    "base_actions": [
+      {
+        "tool": "search_contacts",
+        "args": {
+          "is_self": true
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the user's self contact so sent messages can be filtered to messages from the user.",
+      "Call search_contacts for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the first object whose key 'is_self' is true and set task_state.self_person_id from key 'person_id'.",
+      "If the returned list is empty, set task_state.self_person_id to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.self_person_id"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.self_person_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.self_person_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_MESSAGES_FROM_SELF_UP_TO_NOW_SELECT_LATEST": {
+    "goal_template": "Find the latest message sent by the user no later than the current time.",
+    "base_actions": [
+      {
+        "tool": "search_messages",
+        "args": {
+          "sender_person_id": "<task_state.self_person_id>",
+          "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the latest message sent by the user no later than the current time.",
+      "Call search_messages for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.latest_message_id from key 'message_id', task_state.latest_message_content from key 'content', task_state.latest_message_creation_timestamp from key 'creation_timestamp', and task_state.target_phone_number from key 'recipient_phone_number'.",
+      "If the returned list is empty, set task_state.latest_message_id, task_state.latest_message_content, task_state.latest_message_creation_timestamp, and task_state.target_phone_number to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.latest_message_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.latest_message_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.latest_message_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_phone_number"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.latest_message_id != null and task_state.latest_message_content != null and task_state.latest_message_creation_timestamp != null and task_state.target_phone_number != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.latest_message_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP_UP_TO_TWO_FOR_UPDATE_TO_ENEMY": {
+    "goal_template": "Find up to two contacts whose relationship is friend for changing them to enemy.",
+    "base_actions": [
+      {
+        "tool": "search_contacts",
+        "args": {
+          "relationship": "friend"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find up to two contacts whose relationship is friend for changing them to enemy.",
+      "Call search_contacts for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+      "If the returned list has a second object, set task_state.target_person_id_2 from that second object's key 'person_id', task_state.target_contact_name_2 from key 'name', and task_state.target_contact_phone_number_2 from key 'phone_number'; otherwise set task_state.target_person_id_2, task_state.target_contact_name_2, and task_state.target_contact_phone_number_2 to null.",
+      "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, task_state.target_contact_phone_number, task_state.target_person_id_2, task_state.target_contact_name_2, and task_state.target_contact_phone_number_2 to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_person_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_name"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_phone_number"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_person_id_2"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_name_2"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_contact_phone_number_2"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_person_id != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_person_id\", \"value\": \"...\"}]}"
+  },
+  "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY_SECOND": {
+    "goal_template": "Change the second matched friend contact relationship to enemy.",
+    "base_actions": [
+      {
+        "tool": "modify_contact",
+        "args": {
+          "person_id": "<task_state.target_person_id_2>",
+          "relationship": "enemy"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Change the second matched friend contact relationship to enemy.",
+      "Call modify_contact for this step."
+    ],
+    "parse_rules": [
+      "If the tool returns None without an exception, set task_state.contact_modified_2 to true.",
+      "If the tool raises an exception, set task_state.contact_modified_2 to false."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.contact_modified_2"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.contact_modified_2 == true"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.contact_modified_2\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_CHRISTMAS_DAY_DEFAULT_YEAR": {
+    "goal_template": "Find the POSIX timestamp for Christmas Day by omitting the year so search_holiday uses its current-year default.",
+    "base_actions": [
+      {
+        "tool": "search_holiday",
+        "args": {
+          "holiday_name": "Christmas Day"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the POSIX timestamp for Christmas Day by omitting the year so search_holiday uses its current-year default.",
+      "Call search_holiday for this step.",
+      "When calling search_holiday, pass exactly the holiday_name argument and do not include a year argument."
+    ],
+    "parse_rules": [
+      "If the tool returns a POSIX timestamp float, set task_state.holiday_timestamp to that returned float.",
+      "If the tool returns None, set task_state.holiday_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.holiday_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.holiday_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.holiday_timestamp\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP_FOR_REMINDER_YESTERDAY": {
+    "goal_template": "Read the current time of day and prepare negative deltas to reach today's midnight for yesterday reminder searches.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Read the current time of day and prepare negative deltas to reach today's midnight for yesterday reminder searches.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object key 'hour' and set task_state.neg_cur_hour to the negative of that integer; for example hour 9 becomes -9.",
+      "Read return object key 'minute' and set task_state.neg_cur_minute to the negative of that integer; for example minute 20 becomes -20.",
+      "Read return object key 'second' and set task_state.neg_cur_second to the negative of that integer; for example second 44 becomes -44.",
+      "Never use 24-hour complements or zero unless the returned component itself is zero."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_hour"
+        },
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_minute"
+        },
+        {
+          "op": "set",
+          "path": "task_state.neg_cur_second"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.neg_cur_hour\", \"value\": \"...\"}]}"
+  },
+  "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START_FOR_REMINDER_YESTERDAY": {
+    "goal_template": "Shift the current timestamp back to today at 00:00:00 for yesterday reminder searches.",
+    "base_actions": [
+      {
+        "tool": "shift_timestamp",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>",
+          "hours": "<task_state.neg_cur_hour>",
+          "minutes": "<task_state.neg_cur_minute>",
+          "seconds": "<task_state.neg_cur_second>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Shift the current timestamp back to today at 00:00:00 for yesterday reminder searches.",
+      "Call shift_timestamp for this step.",
+      "When filling hours, minutes, and seconds, copy task_state.neg_cur_hour, task_state.neg_cur_minute, and task_state.neg_cur_second exactly, including negative signs."
+    ],
+    "parse_rules": [
+      "The tool returns a float POSIX timestamp; set task_state.today_start_timestamp to that returned float."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.today_start_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.today_start_timestamp != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.today_start_timestamp\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST_CONTENT_ONLY": {
+    "goal_template": "Find the soonest reminder scheduled at or after the current time and copy only its content.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "reminder_timestamp_lowerbound": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find the soonest reminder scheduled at or after the current time and copy only its content.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, select the reminder object with the smallest numeric value at key 'reminder_timestamp'.",
+      "Set task_state.target_reminder_content to the selected object's exact string at key 'content'; do not copy any other key into target_reminder_content.",
+      "If the returned list is empty, set task_state.target_reminder_content to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_content != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_content\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST_CONTENT": {
+    "goal_template": "Find a reminder scheduled yesterday, selecting the latest scheduled match and extracting its content.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "reminder_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+          "reminder_timestamp_upperbound": "<task_state.today_start_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find a reminder scheduled yesterday, selecting the latest scheduled match and extracting its content.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, choose the dictionary with the maximum numeric value at key 'reminder_timestamp'.",
+      "From the chosen dictionary, copy key 'reminder_id' to task_state.target_reminder_id, copy the exact string at key 'content' to task_state.target_reminder_content, copy key 'creation_timestamp' to task_state.target_reminder_creation_timestamp, and copy key 'reminder_timestamp' to task_state.target_reminder_timestamp.",
+      "Do not set task_state.target_reminder_content to null when the chosen dictionary has key 'content'.",
+      "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_id"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_creation_timestamp"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_timestamp"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_content != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_id\", \"value\": \"...\"}]}"
+  },
+  "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST_CONTENT_ONLY": {
+    "goal_template": "Find a reminder created yesterday, selecting the latest-created match and copying only its content.",
+    "base_actions": [
+      {
+        "tool": "search_reminder",
+        "args": {
+          "creation_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+          "creation_timestamp_upperbound": "<task_state.today_start_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Find a reminder created yesterday, selecting the latest-created match and copying only its content.",
+      "Call search_reminder for this step."
+    ],
+    "parse_rules": [
+      "If the returned list is non-empty, select the reminder object with the largest numeric value at key 'creation_timestamp'.",
+      "Set task_state.target_reminder_content to the selected object's exact string at key 'content'; do not copy any other key into target_reminder_content.",
+      "If the returned list is empty, set task_state.target_reminder_content to null."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_reminder_content"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_reminder_content != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_reminder_content\", \"value\": \"...\"}]}"
+  },
+  "DERIVE_NEXT_FRIDAY_5PM_DATE_FROM_CURRENT_TIMESTAMP": {
+    "goal_template": "Compute the calendar date for the requested Friday at 5 PM, using today if today is Friday before 5 PM.",
+    "base_actions": [
+      {
+        "tool": "timestamp_to_datetime_info",
+        "args": {
+          "timestamp": "<task_state.cur_timestamp>"
+        },
+        "when": "always"
+      }
+    ],
+    "executor_sys_rules": [
+      "Compute the calendar date for the requested Friday at 5 PM, using today if today is Friday before 5 PM.",
+      "Call timestamp_to_datetime_info for this step."
+    ],
+    "parse_rules": [
+      "Read return object keys 'year', 'month', 'day', 'hour', 'minute', 'second', and 'isoweekday'.",
+      "If key 'isoweekday' is 5 and the returned time of day is before 17:00:00, set task_state.target_year, task_state.target_month, and task_state.target_day to the returned same year, month, and day.",
+      "Otherwise compute the next future calendar date whose isoweekday is 5; for a returned Friday at or after 17:00:00 add 7 days, for Monday through Thursday add 5 minus isoweekday days, and for Saturday or Sunday roll forward to the next Friday. Set task_state.target_year, task_state.target_month, and task_state.target_day from that computed date."
+    ],
+    "patch_ops_policy": {
+      "allowed": [
+        {
+          "op": "set",
+          "path": "task_state.target_year"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_month"
+        },
+        {
+          "op": "set",
+          "path": "task_state.target_day"
+        }
+      ]
+    },
+    "done_when_all": [
+      "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+    ],
+    "sys_output_format": "{\"patch_ops\": [{\"op\": \"set\", \"path\": \"task_state.target_year\", \"value\": \"...\"}]}"
+  }
+}

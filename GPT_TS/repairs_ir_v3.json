@@ -1,0 +1,658 @@
+[
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_SELF_CONTACT",
+    "def": {
+      "goal": "Find the user's self contact so sent messages can be filtered to messages from the user.",
+      "tool": "search_contacts",
+      "args": {
+        "is_self": true
+      },
+      "writes": [
+        "self_person_id"
+      ],
+      "parse": [
+        "If the returned list is non-empty, choose the first object whose key 'is_self' is true and set task_state.self_person_id from key 'person_id'.",
+        "If the returned list is empty, set task_state.self_person_id to null."
+      ],
+      "done": [
+        "self_person_id != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "modify_contact_with_message_recency",
+      "modify_contact_with_message_recency_alt"
+    ],
+    "evidence": "trajectory calls search_contacts with {\"is_self\": true} and obtains Tomas Haake's self person_id before searching sent messages.",
+    "diagnosis": "The workflow needs the self contact id before searching messages so it can restrict recency to messages the user sent."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_MESSAGES_FROM_SELF_UP_TO_NOW_SELECT_LATEST",
+    "def": {
+      "goal": "Find the latest message sent by the user no later than the current time.",
+      "tool": "search_messages",
+      "args": {
+        "sender_person_id": "<task_state.self_person_id>",
+        "creation_timestamp_upperbound": "<task_state.cur_timestamp>"
+      },
+      "writes": [
+        "latest_message_id",
+        "latest_message_content",
+        "latest_message_creation_timestamp",
+        "target_phone_number"
+      ],
+      "parse": [
+        "If the returned list is non-empty, choose the object with the maximum key 'creation_timestamp'. Set task_state.latest_message_id from key 'message_id', task_state.latest_message_content from key 'content', task_state.latest_message_creation_timestamp from key 'creation_timestamp', and task_state.target_phone_number from key 'recipient_phone_number'.",
+        "If the returned list is empty, set task_state.latest_message_id, task_state.latest_message_content, task_state.latest_message_creation_timestamp, and task_state.target_phone_number to null."
+      ],
+      "done": [
+        "latest_message_id != null and latest_message_content != null and latest_message_creation_timestamp != null and target_phone_number != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "modify_contact_with_message_recency",
+      "modify_contact_with_message_recency_alt"
+    ],
+    "evidence": "request: \"Update the phone number of the last person I sent a message to to +10293847563\"; trajectory searches messages with sender_person_id equal to the self contact.",
+    "diagnosis": "The message search must filter to messages sent by the user and select the latest sent recipient."
+  },
+  {
+    "op": "set_state_fields",
+    "family": "modify_contact_with_message_recency",
+    "state_fields": {
+      "cur_timestamp": "float|null — current POSIX timestamp",
+      "self_person_id": "str|null — identifier of the user's self contact used to filter sent messages",
+      "latest_message_id": "str|null — identifier of the latest sent message",
+      "latest_message_content": "str|null — content of the latest sent message",
+      "latest_message_creation_timestamp": "float|null — creation timestamp of the latest sent message",
+      "target_phone_number": "str|null — recipient phone number from the latest sent message",
+      "target_person_id": "str|null — contact identifier to modify",
+      "target_contact_name": "str|null — contact name to modify",
+      "target_contact_phone_number": "str|null — contact phone number before modification",
+      "new_phone_number": "str|null — requested new phone number",
+      "contact_modified": "bool|null — whether the contact modification succeeded"
+    },
+    "addresses_scenarios": [
+      "modify_contact_with_message_recency",
+      "modify_contact_with_message_recency_alt"
+    ],
+    "evidence": "trajectory includes a self-contact lookup before sent-message search.",
+    "diagnosis": "The family state needs a self_person_id slot for sent-message filtering."
+  },
+  {
+    "op": "set_sequence",
+    "family": "modify_contact_with_message_recency",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "find_self_contact",
+        "type": "SEARCH_SELF_CONTACT",
+        "when": "always"
+      },
+      {
+        "name": "find_latest_sent_message",
+        "type": "SEARCH_MESSAGES_FROM_SELF_UP_TO_NOW_SELECT_LATEST",
+        "when": "task_state.cur_timestamp != null and task_state.self_person_id != null"
+      },
+      {
+        "name": "find_contact",
+        "type": "SEARCH_CONTACT_BY_TARGET_PHONE",
+        "when": "task_state.target_phone_number != null"
+      },
+      {
+        "name": "modify_contact",
+        "type": "MODIFY_CONTACT_PHONE_NUMBER",
+        "when": "task_state.target_person_id != null and task_state.new_phone_number != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "modify_contact_with_message_recency",
+      "modify_contact_with_message_recency_alt"
+    ],
+    "evidence": "current trajectory: get_current_timestamp, search_contacts {\"is_self\": true}, search_messages {\"sender_person_id\": \"3815cac9-3cab-5d75-89e2-fe12fe19779e\", ...}, search_contacts by target phone, modify_contact.",
+    "diagnosis": "The sequence must identify self first and then search latest sent messages before modifying the recipient contact."
+  },
+  {
+    "op": "set_respond",
+    "family": "remove_contact_by_phone",
+    "respond": "Removed <task_state.target_phone_number> from your contacts.",
+    "addresses_scenarios": [
+      "remove_contact_by_phone",
+      "remove_contact_by_phone_alt",
+      "remove_contact_by_phone_ambiguous",
+      "remove_contact_by_phone_ambiguous_alt"
+    ],
+    "evidence": "ambiguous final_answer was \"Removed +12453344098 from Fredrik Thordendal.\" after remove_contact deleted the contact row.",
+    "diagnosis": "The response should confirm the phone-number contact entry was removed from contacts, not imply only a number was removed from a person."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP_UP_TO_TWO_FOR_UPDATE_TO_ENEMY",
+    "def": {
+      "goal": "Find up to two contacts whose relationship is friend for changing them to enemy.",
+      "tool": "search_contacts",
+      "args": {
+        "relationship": "friend"
+      },
+      "writes": [
+        "target_person_id",
+        "target_contact_name",
+        "target_contact_phone_number",
+        "target_person_id_2",
+        "target_contact_name_2",
+        "target_contact_phone_number_2"
+      ],
+      "parse": [
+        "If the returned list is non-empty, choose the first object in the returned list. Set task_state.target_person_id from key 'person_id', task_state.target_contact_name from key 'name', and task_state.target_contact_phone_number from key 'phone_number'.",
+        "If the returned list has a second object, set task_state.target_person_id_2 from that second object's key 'person_id', task_state.target_contact_name_2 from key 'name', and task_state.target_contact_phone_number_2 from key 'phone_number'; otherwise set task_state.target_person_id_2, task_state.target_contact_name_2, and task_state.target_contact_phone_number_2 to null.",
+        "If the returned list is empty, set task_state.target_person_id, task_state.target_contact_name, task_state.target_contact_phone_number, task_state.target_person_id_2, task_state.target_contact_name_2, and task_state.target_contact_phone_number_2 to null."
+      ],
+      "done": [
+        "target_person_id != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "update_contact_relationship_with_relationship",
+      "update_contact_relationship_with_relationship_alt"
+    ],
+    "evidence": "search_contacts returned multiple friends: Fredrik Thordendal and John Petrucci; the plural request says \"all of my friends\".",
+    "diagnosis": "The plural request quantifies over all friends, so the search parse must retain a second matched row for an unrolled second edit."
+  },
+  {
+    "op": "add_type",
+    "type_name": "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY_SECOND",
+    "def": {
+      "goal": "Change the second matched friend contact relationship to enemy.",
+      "tool": "modify_contact",
+      "args": {
+        "person_id": "<task_state.target_person_id_2>",
+        "relationship": "enemy"
+      },
+      "writes": [
+        "contact_modified_2"
+      ],
+      "parse": [
+        "If the tool returns None without an exception, set task_state.contact_modified_2 to true.",
+        "If the tool raises an exception, set task_state.contact_modified_2 to false."
+      ],
+      "done": [
+        "contact_modified_2 == true"
+      ]
+    },
+    "addresses_scenarios": [
+      "update_contact_relationship_with_relationship",
+      "update_contact_relationship_with_relationship_alt"
+    ],
+    "evidence": "trajectory shows two modify_contact calls after search_contacts returned Fredrik Thordendal and John Petrucci.",
+    "diagnosis": "A second conditional modify step is needed because the walker cannot loop over all returned friends."
+  },
+  {
+    "op": "set_state_fields",
+    "family": "update_contact_relationship_with_relationship",
+    "state_fields": {
+      "target_person_id": "str|null — first friend contact identifier to modify",
+      "target_contact_name": "str|null — first friend contact name to modify",
+      "target_contact_phone_number": "str|null — first friend contact phone number",
+      "target_person_id_2": "str|null — second friend contact identifier to modify",
+      "target_contact_name_2": "str|null — second friend contact name to modify",
+      "target_contact_phone_number_2": "str|null — second friend contact phone number",
+      "contact_modified": "bool|null — whether the first contact modification succeeded",
+      "contact_modified_2": "bool|null — whether the second contact modification succeeded"
+    },
+    "addresses_scenarios": [
+      "update_contact_relationship_with_relationship",
+      "update_contact_relationship_with_relationship_alt"
+    ],
+    "evidence": "request: \"Make all of my friends my enemy\"; search_contacts result contained multiple friend rows.",
+    "diagnosis": "The family needs state slots for the second matched friend so the sequence can unroll one more edit."
+  },
+  {
+    "op": "set_sequence",
+    "family": "update_contact_relationship_with_relationship",
+    "sequence": [
+      {
+        "name": "find_friend_contacts",
+        "type": "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP_UP_TO_TWO_FOR_UPDATE_TO_ENEMY",
+        "when": "always"
+      },
+      {
+        "name": "modify_relationship",
+        "type": "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY",
+        "when": "task_state.target_person_id != null"
+      },
+      {
+        "name": "modify_relationship_2",
+        "type": "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY_SECOND",
+        "when": "task_state.target_person_id_2 != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "update_contact_relationship_with_relationship",
+      "update_contact_relationship_with_relationship_alt"
+    ],
+    "evidence": "current trajectory: search_contacts relationship friend returned two rows, then modify_contact was called for both person_id 9e137f06-916a-5310-8174-cf0b7e9f7054 and a22e1984-6c6c-530c-8831-c3ea3b5138e7.",
+    "diagnosis": "The sequence must unroll a second relationship update for the second friend."
+  },
+  {
+    "op": "set_respond",
+    "family": "update_contact_relationship_with_relationship",
+    "respond": "Changed all friends' relationships to enemy.",
+    "addresses_scenarios": [
+      "update_contact_relationship_with_relationship",
+      "update_contact_relationship_with_relationship_alt"
+    ],
+    "evidence": "the request says \"all of my friends\" and the trajectory modifies two friend contacts.",
+    "diagnosis": "The response should report the all-friends update rather than only the first contact."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_CHRISTMAS_DAY_DEFAULT_YEAR",
+    "def": {
+      "goal": "Find the POSIX timestamp for Christmas Day in the current year.",
+      "tool": "search_holiday",
+      "args": {
+        "holiday_name": "Christmas Day"
+      },
+      "writes": [
+        "holiday_timestamp"
+      ],
+      "parse": [
+        "If the tool returns a POSIX timestamp float, set task_state.holiday_timestamp to that returned float.",
+        "If the tool returns None, set task_state.holiday_timestamp to null."
+      ],
+      "done": [
+        "holiday_timestamp != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "find_days_till_holiday",
+      "find_days_till_holiday_alt"
+    ],
+    "evidence": "trajectory calls search_holiday {\"holiday_name\": \"Christmas Day\"} and timestamp_diff; before repair only get_current_timestamp ran and the answer was made up.",
+    "diagnosis": "The family must use only allow-listed tools, so it should search the default current-year holiday directly before timestamp_diff."
+  },
+  {
+    "op": "set_sequence",
+    "family": "find_days_till_holiday",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "search_christmas",
+        "type": "SEARCH_CHRISTMAS_DAY_DEFAULT_YEAR",
+        "when": "task_state.cur_timestamp != null"
+      },
+      {
+        "name": "compute_days_until",
+        "type": "COMPUTE_TIMESTAMP_DIFF_NOW_TO_HOLIDAY",
+        "when": "task_state.cur_timestamp != null and task_state.holiday_timestamp != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "find_days_till_holiday",
+      "find_days_till_holiday_alt"
+    ],
+    "evidence": "current trajectory: get_current_timestamp -> search_holiday returned 1798156800.0 -> timestamp_diff returned {'days': 174, 'seconds': ...}.",
+    "diagnosis": "The runnable sequence must use the allow-listed get_current_timestamp, search_holiday, and timestamp_diff tools."
+  },
+  {
+    "op": "add_type",
+    "type_name": "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP_FOR_REMINDER_YESTERDAY",
+    "def": {
+      "goal": "Read the current time of day and prepare negative deltas to reach today's midnight for yesterday reminder searches.",
+      "tool": "timestamp_to_datetime_info",
+      "args": {
+        "timestamp": "<task_state.cur_timestamp>"
+      },
+      "writes": [
+        "neg_cur_hour",
+        "neg_cur_minute",
+        "neg_cur_second"
+      ],
+      "parse": [
+        "Read return object key 'hour' and set task_state.neg_cur_hour to the negative of that integer; for example hour 9 becomes -9.",
+        "Read return object key 'minute' and set task_state.neg_cur_minute to the negative of that integer; for example minute 20 becomes -20.",
+        "Read return object key 'second' and set task_state.neg_cur_second to the negative of that integer; for example second 44 becomes -44.",
+        "Never use 24-hour complements or zero unless the returned component itself is zero."
+      ],
+      "done": [
+        "neg_cur_hour != null and neg_cur_minute != null and neg_cur_second != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "search_reminder_with_recency_yesterday",
+      "search_reminder_with_creation_recency_yesterday"
+    ],
+    "evidence": "yesterday reminder trajectories compute today_start_timestamp by shifting the current timestamp by negative hour, minute, and second values before searching the yesterday window.",
+    "diagnosis": "Yesterday-window workflows need exact negative time-of-day deltas without editing the shared midnight-derivation type."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START_FOR_REMINDER_YESTERDAY",
+    "def": {
+      "goal": "Shift the current timestamp back to today at 00:00:00 for yesterday reminder searches.",
+      "tool": "shift_timestamp",
+      "args": {
+        "timestamp": "<task_state.cur_timestamp>",
+        "hours": "<task_state.neg_cur_hour>",
+        "minutes": "<task_state.neg_cur_minute>",
+        "seconds": "<task_state.neg_cur_second>"
+      },
+      "writes": [
+        "today_start_timestamp"
+      ],
+      "parse": [
+        "The tool returns a float POSIX timestamp; set task_state.today_start_timestamp to that returned float."
+      ],
+      "done": [
+        "today_start_timestamp != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "search_reminder_with_recency_yesterday",
+      "search_reminder_with_creation_recency_yesterday"
+    ],
+    "evidence": "current trajectory for yesterday requests calls shift_timestamp with negative hours/minutes/seconds and obtains today's midnight before shifting back one day.",
+    "diagnosis": "The shift step must copy the negative deltas exactly while avoiding edits to the shared shift type."
+  },
+  {
+    "op": "add_exec_rule",
+    "type_name": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START_FOR_REMINDER_YESTERDAY",
+    "text": "When filling hours, minutes, and seconds, copy task_state.neg_cur_hour, task_state.neg_cur_minute, and task_state.neg_cur_second exactly, including negative signs.",
+    "addresses_scenarios": [
+      "search_reminder_with_recency_yesterday",
+      "search_reminder_with_creation_recency_yesterday"
+    ],
+    "evidence": "trajectory uses shift_timestamp with negative hours, minutes, and seconds to reach today's 00:00 before searching yesterday.",
+    "diagnosis": "The executor must not substitute positive or complement deltas when computing the yesterday window."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST_CONTENT_ONLY",
+    "def": {
+      "goal": "Find the soonest reminder scheduled at or after the current time and copy only its content.",
+      "tool": "search_reminder",
+      "args": {
+        "reminder_timestamp_lowerbound": "<task_state.cur_timestamp>"
+      },
+      "writes": [
+        "target_reminder_content"
+      ],
+      "parse": [
+        "If the returned list is non-empty, select the reminder object with the smallest numeric value at key 'reminder_timestamp'.",
+        "Set task_state.target_reminder_content to the selected object's exact string at key 'content'; do not copy any other key into target_reminder_content.",
+        "If the returned list is empty, set task_state.target_reminder_content to null."
+      ],
+      "done": [
+        "target_reminder_content != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "search_reminder_with_recency_upcoming"
+    ],
+    "evidence": "search_reminder returned [{'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', ...}], but final_answer was \"Your upcoming reminder is 'null'.\"",
+    "diagnosis": "The prior reminder parse still left target_reminder_content null, so this family needs a simpler content-only clone."
+  },
+  {
+    "op": "set_sequence",
+    "family": "search_reminder_with_recency_upcoming",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "find_upcoming_reminder",
+        "type": "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST_CONTENT_ONLY",
+        "when": "task_state.cur_timestamp != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "search_reminder_with_recency_upcoming"
+    ],
+    "evidence": "trajectory repeatedly called search_reminder with reminder_timestamp_lowerbound and saw a non-empty result, yet responded with null.",
+    "diagnosis": "The family should use a reminder-search clone that only extracts the content needed for the final answer."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST_CONTENT",
+    "def": {
+      "goal": "Find a reminder scheduled yesterday, selecting the latest scheduled match and extracting its content.",
+      "tool": "search_reminder",
+      "args": {
+        "reminder_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+        "reminder_timestamp_upperbound": "<task_state.today_start_timestamp>"
+      },
+      "writes": [
+        "target_reminder_id",
+        "target_reminder_content",
+        "target_reminder_creation_timestamp",
+        "target_reminder_timestamp"
+      ],
+      "parse": [
+        "If the returned list is non-empty, choose the dictionary with the maximum numeric value at key 'reminder_timestamp'.",
+        "From the chosen dictionary, copy key 'reminder_id' to task_state.target_reminder_id, copy the exact string at key 'content' to task_state.target_reminder_content, copy key 'creation_timestamp' to task_state.target_reminder_creation_timestamp, and copy key 'reminder_timestamp' to task_state.target_reminder_timestamp.",
+        "Do not set task_state.target_reminder_content to null when the chosen dictionary has key 'content'.",
+        "If the returned list is empty, set task_state.target_reminder_id, task_state.target_reminder_content, task_state.target_reminder_creation_timestamp, and task_state.target_reminder_timestamp to null."
+      ],
+      "done": [
+        "target_reminder_content != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "search_reminder_with_recency_yesterday"
+    ],
+    "evidence": "search_reminder returned [{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', ...}], and after repair the final answer included that content.",
+    "diagnosis": "The due-yesterday reminder result contained content, so the family needs an explicit content-extraction search type."
+  },
+  {
+    "op": "set_sequence",
+    "family": "search_reminder_with_recency_yesterday",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "derive_midnight_shift",
+        "type": "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP_FOR_REMINDER_YESTERDAY",
+        "when": "task_state.cur_timestamp != null"
+      },
+      {
+        "name": "shift_to_today_start",
+        "type": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START_FOR_REMINDER_YESTERDAY",
+        "when": "task_state.cur_timestamp != null and task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+      },
+      {
+        "name": "shift_to_yesterday_start",
+        "type": "SHIFT_TODAY_START_TO_YESTERDAY_START",
+        "when": "task_state.today_start_timestamp != null"
+      },
+      {
+        "name": "search_due_yesterday",
+        "type": "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST_CONTENT",
+        "when": "task_state.yesterday_start_timestamp != null and task_state.today_start_timestamp != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "search_reminder_with_recency_yesterday"
+    ],
+    "evidence": "trajectory found the correct yesterday window and a reminder with content 'Look for Company SF tickets'.",
+    "diagnosis": "The family needs a cloned yesterday-window path and explicit reminder-content extraction."
+  },
+  {
+    "op": "add_type",
+    "type_name": "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST_CONTENT_ONLY",
+    "def": {
+      "goal": "Find a reminder created yesterday, selecting the latest-created match and copying only its content.",
+      "tool": "search_reminder",
+      "args": {
+        "creation_timestamp_lowerbound": "<task_state.yesterday_start_timestamp>",
+        "creation_timestamp_upperbound": "<task_state.today_start_timestamp>"
+      },
+      "writes": [
+        "target_reminder_content"
+      ],
+      "parse": [
+        "If the returned list is non-empty, select the reminder object with the largest numeric value at key 'creation_timestamp'.",
+        "Set task_state.target_reminder_content to the selected object's exact string at key 'content'; do not copy any other key into target_reminder_content.",
+        "If the returned list is empty, set task_state.target_reminder_content to null."
+      ],
+      "done": [
+        "target_reminder_content != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "search_reminder_with_creation_recency_yesterday"
+    ],
+    "evidence": "search_reminder returned [{'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', ...}], but final_answer was \"The reminder you created yesterday is 'null'.\"",
+    "diagnosis": "The prior created-yesterday parse still left target_reminder_content null, so this family needs a simpler content-only clone."
+  },
+  {
+    "op": "set_sequence",
+    "family": "search_reminder_with_creation_recency_yesterday",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "derive_midnight_shift",
+        "type": "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP_FOR_REMINDER_YESTERDAY",
+        "when": "task_state.cur_timestamp != null"
+      },
+      {
+        "name": "shift_to_today_start",
+        "type": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START_FOR_REMINDER_YESTERDAY",
+        "when": "task_state.cur_timestamp != null and task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+      },
+      {
+        "name": "shift_to_yesterday_start",
+        "type": "SHIFT_TODAY_START_TO_YESTERDAY_START",
+        "when": "task_state.today_start_timestamp != null"
+      },
+      {
+        "name": "search_created_yesterday",
+        "type": "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST_CONTENT_ONLY",
+        "when": "task_state.yesterday_start_timestamp != null and task_state.today_start_timestamp != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "search_reminder_with_creation_recency_yesterday"
+    ],
+    "evidence": "trajectory found the correct creation-time window and a reminder with content 'Buy tickets for Merrily next week', then answered null.",
+    "diagnosis": "The family needs a cloned yesterday-window path and a content-only reminder search to prevent a null final answer."
+  },
+  {
+    "op": "add_type",
+    "type_name": "DERIVE_NEXT_FRIDAY_5PM_DATE_FROM_CURRENT_TIMESTAMP",
+    "def": {
+      "goal": "Compute the calendar date for the requested Friday at 5 PM, using today if today is Friday before 5 PM.",
+      "tool": "timestamp_to_datetime_info",
+      "args": {
+        "timestamp": "<task_state.cur_timestamp>"
+      },
+      "writes": [
+        "target_year",
+        "target_month",
+        "target_day"
+      ],
+      "parse": [
+        "Read return object keys 'year', 'month', 'day', 'hour', 'minute', 'second', and 'isoweekday'.",
+        "If key 'isoweekday' is 5 and the returned time of day is before 17:00:00, set task_state.target_year, task_state.target_month, and task_state.target_day to the returned same year, month, and day.",
+        "Otherwise compute the next future calendar date whose isoweekday is 5; for a returned Friday at or after 17:00:00 add 7 days, for Monday through Thursday add 5 minus isoweekday days, and for Saturday or Sunday roll forward to the next Friday. Set task_state.target_year, task_state.target_month, and task_state.target_day from that computed date."
+      ],
+      "done": [
+        "target_year != null and target_month != null and target_day != null"
+      ]
+    },
+    "addresses_scenarios": [
+      "add_reminder_content_and_weekday_delta_and_time",
+      "add_reminder_content_and_weekday_delta_and_time_alt"
+    ],
+    "evidence": "timestamp_to_datetime_info returned {'year': 2026, 'month': 7, 'day': 3, 'hour': 9, ..., 'isoweekday': 5}, but datetime_info_to_timestamp was called with day 10 for \"next Friday 5PM\" even though the same Friday 5 PM was still upcoming.",
+    "diagnosis": "The date derivation treated any Friday as requiring a seven-day jump; for a 5 PM reminder on Friday morning it should use today's date."
+  },
+  {
+    "op": "set_sequence",
+    "family": "add_reminder_content_and_weekday_delta_and_time",
+    "sequence": [
+      {
+        "name": "get_current_time",
+        "type": "GET_CURRENT_TIMESTAMP",
+        "when": "always"
+      },
+      {
+        "name": "derive_next_friday_date",
+        "type": "DERIVE_NEXT_FRIDAY_5PM_DATE_FROM_CURRENT_TIMESTAMP",
+        "when": "task_state.cur_timestamp != null"
+      },
+      {
+        "name": "build_reminder_time",
+        "type": "BUILD_TARGET_5PM_TIMESTAMP",
+        "when": "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+      },
+      {
+        "name": "add_reminder",
+        "type": "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP",
+        "when": "task_state.reminder_timestamp != null"
+      },
+      {
+        "name": "respond",
+        "type": "RESPOND"
+      }
+    ],
+    "addresses_scenarios": [
+      "add_reminder_content_and_weekday_delta_and_time",
+      "add_reminder_content_and_weekday_delta_and_time_alt"
+    ],
+    "evidence": "trajectory built 2026-07-10 17:00 from a current timestamp on Friday 2026-07-03 at 09:21.",
+    "diagnosis": "The sequence should use a date-derivation clone that accounts for the requested 5 PM time when today is Friday."
+  },
+  {
+    "op": "set_respond",
+    "family": "add_reminder_content_and_weekday_delta_and_time",
+    "respond": "Reminder set for '<task_state.content>' next Friday at 5 PM.",
+    "addresses_scenarios": [
+      "add_reminder_content_and_weekday_delta_and_time",
+      "add_reminder_content_and_weekday_delta_and_time_alt"
+    ],
+    "evidence": "old final_answer exposed a raw POSIX timestamp: \"Reminder set for 'buy chocolate milk' at 1783702800.0.\"",
+    "diagnosis": "The response should use the human-readable time requested by the user instead of a raw timestamp."
+  }
+]

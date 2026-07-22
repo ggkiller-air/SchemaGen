@@ -1,0 +1,66 @@
+{
+ "search_message_with_recency_oldest": {
+  "before": 0.978,
+  "after": 1.0
+ },
+ "search_message_with_recency_oldest_alt": {
+  "before": 0.995,
+  "after": 0.985
+ },
+ "modify_contact_with_message_recency": {
+  "before": 0.941,
+  "after": 0.941
+ },
+ "modify_contact_with_message_recency_alt": {
+  "before": 0.941,
+  "after": 0.941
+ },
+ "remove_contact_by_phone": {
+  "before": 0.926,
+  "after": 0.926
+ },
+ "remove_contact_by_phone_alt": {
+  "before": 0.926,
+  "after": 0.926
+ },
+ "remove_contact_by_phone_ambiguous": {
+  "before": 0.886,
+  "after": 0.886
+ },
+ "remove_contact_by_phone_ambiguous_alt": {
+  "before": 0.886,
+  "after": 0.886
+ },
+ "update_contact_relationship_with_relationship": {
+  "before": 0.924,
+  "after": 0.924
+ },
+ "find_days_till_holiday": {
+  "before": 0.994,
+  "after": 0.994
+ },
+ "find_days_till_holiday_alt": {
+  "before": 0.994,
+  "after": 0.994
+ },
+ "search_reminder_with_recency_upcoming": {
+  "before": 0.667,
+  "after": 0.667
+ },
+ "search_reminder_with_recency_yesterday": {
+  "before": 0.667,
+  "after": 0.975
+ },
+ "search_reminder_with_creation_recency_yesterday": {
+  "before": 0.667,
+  "after": 0.667
+ },
+ "add_reminder_content_and_weekday_delta_and_time": {
+  "before": 0.5,
+  "after": 1.0
+ },
+ "add_reminder_content_and_weekday_delta_and_time_alt": {
+  "before": 0.5,
+  "after": 1.0
+ }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "addresses_families": [
+      "pick_and_place_simple",
+      "pick_clean_then_place_in_recep",
+      "pick_cool_then_place_in_recep",
+      "pick_heat_then_place_in_recep",
+      "pick_two_obj_and_place"
+    ],
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "field": "executor_rules",
+    "evidence": "30/32 failures stuck in MOVE_OBJECT_TO_RECEP. (a) ping-pong at the wrong receptacle: action='move peppershaker 1 to countertop 3' -> 'You move the peppershaker 1 to the countertop 3.' repeated, target was drawer 1 — the game silently rewrites a move issued away from the target into dropping at the current spot; (b) empty-hand loops: 'inventory' repeated 29-46x after the object was dropped (e.g. 'move apple 1 to microwave 1' left the heated apple in the microwave); the old rule 3 said 'IF memory.inventory is empty THEN output inventory', but memory.inventory is the stale entry snapshot, so the rule never fired and the live core.inventory=[] had no recovery path.",
+    "diagnosis": "No navigate-first discipline and no dropped-object recovery; rules keyed on stale memory.inventory instead of live core.inventory.",
+    "proposed_rules": [
+      "IF core.inventory is non-empty AND core.agent_position is not memory.target_receptacle_id THEN output `go to {memory.target_receptacle_id}`. NEVER output a move/put command before you have ARRIVED at memory.target_receptacle_id — issued anywhere else, the game silently converts it into dropping the object where you stand, losing it.",
+      "IF core.inventory is non-empty AND core.agent_position equals memory.target_receptacle_id THEN output `move {the object id in core.inventory} to {memory.target_receptacle_id}` (if the observation says the receptacle is closed, output `open {memory.target_receptacle_id}` first).",
+      "IF core.inventory is empty THEN the carried object was dropped and you MUST recover THAT EXACT id (the id in memory.inventory): if the latest observation lists that id at your position, output `take {that id} from {core.agent_position}`; otherwise output `go to {the receptacle named in the most recent 'You move the <object> to the <receptacle>.' observation}` and take it there. NEVER take a different id of the same category as a substitute (a different instance was not cleaned/heated/cooled and fails the task)."
+    ],
+    "kind": "K",
+    "source": "authored-from-runlog cases.json (logs/essa_smoke_20260703_144414); analyze_runlog_alf.py blocked by invalid MICU token on 2026-07-05 — re-derivable once the key is refreshed"
+  },
+  {
+    "addresses_families": [
+      "pick_heat_then_place_in_recep",
+      "pick_cool_then_place_in_recep",
+      "pick_clean_then_place_in_recep",
+      "pick_two_obj_and_place"
+    ],
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "field": "operation_note",
+    "evidence": "pick_heat...Apple-GarbageCan trial_T20190908_145050: agent dropped the heated apple 1 in the microwave, then took apple 2 (never heated) at the garbagecan and moved it; the updater recorded return.moved_target_object_location='apple 2 at garbagecan 1' and done fired — false success at step 21.",
+    "diagnosis": "The moved-op fires on a same-category but different instance; only the object carried into this subtask (memory.inventory) counts.",
+    "proposed_text": "set return.moved_target_object_location ONLY when the moved <object id> is EXACTLY the id stored in memory.inventory (the object this subtask was entered carrying). An observation like 'You move the apple 2 to the garbagecan 1.' when memory.inventory is [\"apple 1\"] is NOT success (that instance was never cleaned/heated/cooled) — output {\"patch_ops\":[]} for it.",
+    "kind": "K",
+    "source": "authored-from-runlog cases.json (logs/essa_smoke_20260703_144414)"
+  },
+  {
+    "addresses_families": [
+      "pick_two_obj_and_place"
+    ],
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "field": "operation_note",
+    "evidence": "pick_two_obj...CD-Safe trial_T20190907_050942 (run 20260705_143031): carrying cd 2, action='go to safe 1' -> 'You arrive at safe 1. The safe 1 is open. In it, you see a cd 1, ...' and the updater emitted set return.moved_target_object_location='cd 2 at safe 1' — cd 2 was still in hand; done fired at step 9 and the second cd was never placed. 6/7 two_obj failures end this way.",
+    "diagnosis": "Arrival observation showing a PREVIOUSLY moved same-category instance inside the receptacle is mistaken for move-completion evidence.",
+    "proposed_text": "the ONLY evidence for return.moved_target_object_location is the exact sentence 'You move the <object id> to the <receptacle id>.' produced by YOUR LAST ACTION. An arrival observation ('You arrive at ...', 'In it, you see ...', 'On the ..., you see ...') is NEVER move evidence — even if the receptacle already contains another instance of the same category (that was an EARLIER move; the object in core.inventory is still in hand). For any non-'You move ...' observation, output {\"patch_ops\":[]}.",
+    "kind": "K",
+    "source": "authored-from-runlog cases (logs/essa_smoke_20260705_143031)"
+  },
+  {
+    "addresses_families": [
+      "pick_and_place_simple",
+      "pick_clean_then_place_in_recep",
+      "pick_cool_then_place_in_recep",
+      "pick_heat_then_place_in_recep"
+    ],
+    "subtask_type": "TAKE_OBJECT",
+    "field": "operation_note",
+    "evidence": "Earlier full-run failures ended MOVE with the wrong category carried (e.g. lettuce when the goal object was apple) — the pickup was recorded into return.inventory even though the observation named a different category than memory.target_object.",
+    "diagnosis": "Pickup op fires on any 'You pick up the ...' observation regardless of the object category.",
+    "proposed_text": "set return.inventory ONLY when the picked-up id is an instance of memory.target_object (i.e. the id starts with the target_object word, like 'apple 2' for target_object 'apple'). 'You pick up the lettuce 1 ...' when memory.target_object is 'apple' is NOT the target — output {\"patch_ops\":[]} for it.",
+    "kind": "K",
+    "source": "authored-from-runlog (logs/essa_smoke_20260703_134438 diagnosis notes)"
+  }
+]

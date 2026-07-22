@@ -1,0 +1,894 @@
+{
+ "SEARCH_OBJECT": {
+  "goal_template": "find a concrete {target_object} instance",
+  "output_para": [
+   "target_object_location"
+  ],
+  "done_when_all": [
+   "return.target_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the next concrete receptacle id in the frontier."
+   },
+   {
+    "action": "open <receptacle>",
+    "when": "Open a closed receptacle at the current location to reveal contents."
+   },
+   {
+    "action": "look",
+    "when": "Refresh the current observation if no state-changing command is applicable."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF return.target_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+   "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+   "IF return.target_object_location is empty and memory.unsearched_receptacle_ids is empty THEN output look"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "all_receptacles",
+     "to": "unsearched_receptacle_ids"
+    },
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "list_remove",
+     "path": "memory.unsearched_receptacle_ids"
+    },
+    {
+     "op": "set",
+     "path": "return.target_object_location"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: memory.unsearched_receptacle_ids, return.target_object_location>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "remove_searched_receptacle:\n- precondition: Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'\n- function: remove the value from memory.unsearched_receptacle_ids.\n- MUST output: {\"patch_ops\": [{\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<json value>\"}]}\n\nset_target_location_on_arrival:\n- precondition: Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the concrete object id and current receptacle id, e.g. apple 2 at countertop 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_target_location_on_open:\n- precondition: Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the concrete object id and current receptacle id, e.g. apple 2 at cabinet 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- Do NOT remove a receptacle you have not inspected yet (a closed container stays in memory.unsearched_receptacle_ids until opened).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "SEARCH_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "unsearched_receptacle_ids": [],
+    "target_object": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "target_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "SEARCH_OBJ_AND_LIGHT": {
+  "goal_template": "find a concrete {target_object} instance and a concrete {lamp_object}",
+  "output_para": [
+   "target_object_location",
+   "lamp_object_location"
+  ],
+  "done_when_all": [
+   "return.target_object_location",
+   "return.lamp_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the next concrete receptacle id in the frontier."
+   },
+   {
+    "action": "open <receptacle>",
+    "when": "Open a closed receptacle at the current location to reveal contents."
+   },
+   {
+    "action": "look",
+    "when": "Refresh the current observation if no state-changing command is applicable."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF either return.target_object_location or return.lamp_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+   "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+   "IF memory.unsearched_receptacle_ids is empty and either required return field is empty THEN output look"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "lamp_object",
+     "to": "lamp_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "all_receptacles",
+     "to": "unsearched_receptacle_ids"
+    },
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "lamp_object",
+     "to": "lamp_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "list_remove",
+     "path": "memory.unsearched_receptacle_ids"
+    },
+    {
+     "op": "set",
+     "path": "return.target_object_location"
+    },
+    {
+     "op": "set",
+     "path": "return.lamp_object_location"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: memory.unsearched_receptacle_ids, return.target_object_location, return.lamp_object_location>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "remove_searched_receptacle:\n- precondition: Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'\n- function: remove the value from memory.unsearched_receptacle_ids.\n- MUST output: {\"patch_ops\": [{\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<json value>\"}]}\n\nset_target_location_on_arrival:\n- precondition: Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the concrete object id and current receptacle id, e.g. mug 1 at shelf 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_target_location_on_open:\n- precondition: Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the concrete object id and current receptacle id, e.g. mug 1 at cabinet 2.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_lamp_location_on_arrival:\n- precondition: Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.lamp_object\n- function: set return.lamp_object_location = the concrete lamp object id and current receptacle id, e.g. desklamp 1 at desk 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.lamp_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.lamp_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_lamp_location_on_open:\n- precondition: Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.lamp_object\n- function: set return.lamp_object_location = the concrete lamp object id and current receptacle id, e.g. desklamp 1 at cabinet 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.lamp_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.lamp_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- Do NOT remove a receptacle you have not inspected yet (a closed container stays in memory.unsearched_receptacle_ids until opened).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "SEARCH_OBJ_AND_LIGHT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "lamp_object": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "unsearched_receptacle_ids": [],
+    "target_object": null,
+    "lamp_object": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "target_object_location": null,
+    "lamp_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "SEARCH_TWO_OBJECT": {
+  "goal_template": "find two distinct concrete {target_object} instances",
+  "output_para": [
+   "target_object_location",
+   "secondary_object_location"
+  ],
+  "done_when_all": [
+   "return.target_object_location",
+   "return.secondary_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the next concrete receptacle id in the frontier."
+   },
+   {
+    "action": "open <receptacle>",
+    "when": "Open a closed receptacle at the current location to reveal contents."
+   },
+   {
+    "action": "look",
+    "when": "Refresh the current observation if no state-changing command is applicable."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF either return.target_object_location or return.secondary_object_location is empty, memory.unsearched_receptacle_ids is non-empty, and the current observation is not 'The <receptacle> is closed.' THEN output go to {FIRST memory.unsearched_receptacle_ids}",
+   "IF the current observation is 'The <receptacle> is closed.' and core.agent_position is that concrete receptacle id THEN output open {core.agent_position}",
+   "IF memory.unsearched_receptacle_ids is empty and either required return field is empty THEN output look"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "all_receptacles",
+     "to": "unsearched_receptacle_ids"
+    },
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "list_remove",
+     "path": "memory.unsearched_receptacle_ids"
+    },
+    {
+     "op": "set",
+     "path": "return.target_object_location"
+    },
+    {
+     "op": "set",
+     "path": "return.secondary_object_location"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: memory.unsearched_receptacle_ids, return.target_object_location, return.secondary_object_location>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "remove_searched_receptacle:\n- precondition: Observation contains 'You arrive at <receptacle>.' or 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...'\n- function: remove the value from memory.unsearched_receptacle_ids.\n- MUST output: {\"patch_ops\": [{\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<json value>\"}]}\n\nset_first_target_location_on_arrival:\n- precondition: Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the first concrete matching object id and current receptacle id, e.g. apple 1 at countertop 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_first_target_location_on_open:\n- precondition: Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a concrete id whose category equals context.target_object\n- function: set return.target_object_location = the first concrete matching object id and current receptacle id, e.g. apple 1 at drawer 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_secondary_target_location_on_arrival:\n- precondition: Observation matches 'You arrive at <receptacle>. On the <receptacle>, you see a <object>, ...' and includes a second distinct concrete id whose category equals context.target_object\n- function: set return.secondary_object_location = a distinct second concrete matching object id and current receptacle id, e.g. apple 2 at diningtable 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.secondary_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.secondary_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n\nset_secondary_target_location_on_open:\n- precondition: Observation matches 'You open the <receptacle>. The <receptacle> is open. In it, you see a <object>, ...' and includes a second distinct concrete id whose category equals context.target_object\n- function: set return.secondary_object_location = a distinct second concrete matching object id and current receptacle id, e.g. apple 2 at cabinet 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.secondary_object_location\", \"value\": \"<json value>\"}]}\n- If the receptacle you inspected is in memory.unsearched_receptacle_ids, you MUST include list_remove in the SAME response: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.secondary_object_location\", \"value\": \"<json value>\"}, {\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<receptacle id>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- Do NOT remove a receptacle you have not inspected yet (a closed container stays in memory.unsearched_receptacle_ids until opened).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "SEARCH_TWO_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "unsearched_receptacle_ids": [],
+    "target_object": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "target_object_location": null,
+    "secondary_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "TAKE_OBJECT": {
+  "goal_template": "take object",
+  "output_para": [
+   "inventory"
+  ],
+  "done_when_all": [
+   "return.inventory"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the concrete source receptacle parsed from target_object_location."
+   },
+   {
+    "action": "take <object> from <receptacle>",
+    "when": "Take the visible concrete object id parsed from target_object_location while hands are free."
+   },
+   {
+    "action": "inventory",
+    "when": "Check carried object if pickup evidence needs confirmation."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the source receptacle id parsed from memory.target_object_location and core.inventory is empty THEN output take {object id parsed from memory.target_object_location} from {source receptacle id parsed from memory.target_object_location}",
+   "IF core.agent_position does not equal the source receptacle id parsed from memory.target_object_location THEN output go to {source receptacle id parsed from memory.target_object_location}",
+   "IF core.inventory contains an id matching memory.target_object and return.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "target_object_location",
+     "to": "target_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "target_object_location",
+     "to": "target_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.inventory"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.inventory>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_inventory_from_pickup:\n- precondition: Observation matches 'You pick up the <object> from the <receptacle>.'\n- function: set return.inventory = a one-item list containing the picked up concrete object id, e.g. [apple 2].\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.inventory\", \"value\": \"<json value>\"}]}\n\nset_inventory_from_inventory:\n- precondition: Observation matches 'You are carrying: a <object>.' and the concrete id matches context.target_object\n- function: set return.inventory = a one-item list containing the carried concrete object id, e.g. [apple 2].\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.inventory\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "TAKE_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "target_object_location": null,
+    "inventory": null
+   },
+   "memory": {
+    "inventory_snapshot": [],
+    "target_object": null,
+    "target_object_location": null,
+    "inventory": null
+   },
+   "return": {
+    "inventory": [],
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "TAKE_OBJECT_SECONDARY": {
+  "goal_template": "take object secondary",
+  "output_para": [
+   "inventory"
+  ],
+  "done_when_all": [
+   "return.inventory"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the concrete source receptacle parsed from secondary_object_location."
+   },
+   {
+    "action": "take <object> from <receptacle>",
+    "when": "Take the visible concrete object id parsed from secondary_object_location while hands are free."
+   },
+   {
+    "action": "inventory",
+    "when": "Check carried object if pickup evidence needs confirmation."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the source receptacle id parsed from memory.secondary_object_location and core.inventory is empty THEN output take {object id parsed from memory.secondary_object_location} from {source receptacle id parsed from memory.secondary_object_location}",
+   "IF core.agent_position does not equal the source receptacle id parsed from memory.secondary_object_location THEN output go to {source receptacle id parsed from memory.secondary_object_location}",
+   "IF core.inventory contains an id matching memory.target_object and return.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "secondary_object_location",
+     "to": "secondary_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "secondary_object_location",
+     "to": "secondary_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.inventory"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.inventory>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_inventory_from_pickup:\n- precondition: Observation matches 'You pick up the <object> from the <receptacle>.'\n- function: set return.inventory = a one-item list containing the picked up concrete object id, e.g. [apple 3].\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.inventory\", \"value\": \"<json value>\"}]}\n\nset_inventory_from_inventory:\n- precondition: Observation matches 'You are carrying: a <object>.' and the concrete id matches context.target_object\n- function: set return.inventory = a one-item list containing the carried concrete object id, e.g. [apple 3].\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.inventory\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "TAKE_OBJECT_SECONDARY",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "secondary_object_location": null,
+    "inventory": null
+   },
+   "memory": {
+    "inventory_snapshot": [],
+    "target_object": null,
+    "secondary_object_location": null,
+    "inventory": null
+   },
+   "return": {
+    "inventory": [],
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "MOVE_OBJECT_TO_RECEP": {
+  "goal_template": "move the carried object to {target_receptacle_id}",
+  "output_para": [
+   "moved_target_object_location"
+  ],
+  "done_when_all": [
+   "return.moved_target_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the concrete destination receptacle id."
+   },
+   {
+    "action": "move <object> to <receptacle>",
+    "when": "Place the carried concrete object at the current destination receptacle."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals memory.target_receptacle_id and core.inventory contains one concrete object id THEN output move {the concrete object id in core.inventory} to {memory.target_receptacle_id}",
+   "IF core.agent_position does not equal memory.target_receptacle_id THEN output go to {memory.target_receptacle_id}",
+   "IF core.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_receptacle_id",
+     "to": "target_receptacle_id"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "inventory",
+     "to": "inventory_snapshot"
+    },
+    {
+     "from": "target_receptacle_id",
+     "to": "target_receptacle_id"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.moved_target_object_location"
+    },
+    {
+     "op": "list_remove",
+     "path": "memory.inventory_snapshot"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.moved_target_object_location, memory.inventory_snapshot>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_moved_object_location:\n- precondition: Observation matches 'You move the <object> to the <receptacle>.'\n- function: set return.moved_target_object_location = the moved concrete object id and destination receptacle id, e.g. apple 2 at cabinet 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.moved_target_object_location\", \"value\": \"<json value>\"}]}\n\nremove_object_from_memory_inventory:\n- precondition: Observation matches 'You move the <object> to the <receptacle>.'\n- function: remove the value from memory.inventory_snapshot.\n- MUST output: {\"patch_ops\": [{\"op\": \"list_remove\", \"path\": \"memory.inventory_snapshot\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_receptacle_id": null,
+    "inventory": null
+   },
+   "memory": {
+    "inventory_snapshot": [],
+    "target_receptacle_id": null,
+    "inventory": null
+   },
+   "return": {
+    "moved_target_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "HEAT_OBJECT": {
+  "goal_template": "heat the carried {target_object} using the microwave",
+  "output_para": [
+   "heated_status"
+  ],
+  "done_when_all": [
+   "return.heated_status"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the lowest-numbered concrete microwave id in all_receptacles."
+   },
+   {
+    "action": "heat <object> with <receptacle>",
+    "when": "Heat the carried concrete object using the microwave at the current location."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the lowest-numbered microwave id in memory.all_receptacles and core.inventory contains one concrete object id matching memory.target_object THEN output heat {the concrete object id in core.inventory} with {lowest-numbered microwave id in memory.all_receptacles}",
+   "IF core.agent_position does not equal the lowest-numbered microwave id in memory.all_receptacles THEN output go to {lowest-numbered microwave id in memory.all_receptacles}",
+   "IF core.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.heated_status"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.heated_status>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_heated_status:\n- precondition: Observation matches 'You heat the <object> using the <receptacle>.'\n- function: set return.heated_status = the heated concrete object id, e.g. heated potato 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.heated_status\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "HEAT_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "heated_status": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "COOL_OBJECT": {
+  "goal_template": "cool the carried {target_object} using the fridge",
+  "output_para": [
+   "cooled_status"
+  ],
+  "done_when_all": [
+   "return.cooled_status"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the lowest-numbered concrete fridge id in all_receptacles."
+   },
+   {
+    "action": "cool <object> with <receptacle>",
+    "when": "Cool the carried concrete object using the fridge at the current location."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the lowest-numbered fridge id in memory.all_receptacles and core.inventory contains one concrete object id matching memory.target_object THEN output cool {the concrete object id in core.inventory} with {lowest-numbered fridge id in memory.all_receptacles}",
+   "IF core.agent_position does not equal the lowest-numbered fridge id in memory.all_receptacles THEN output go to {lowest-numbered fridge id in memory.all_receptacles}",
+   "IF core.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.cooled_status"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.cooled_status>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_cooled_status:\n- precondition: Observation matches 'You cool the <object> using the <receptacle>.'\n- function: set return.cooled_status = the cooled concrete object id, e.g. cooled apple 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.cooled_status\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "COOL_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "cooled_status": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "CLEAN_OBJECT": {
+  "goal_template": "clean the carried {target_object} using the sinkbasin",
+  "output_para": [
+   "cleaned_status"
+  ],
+  "done_when_all": [
+   "return.cleaned_status"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the lowest-numbered concrete sinkbasin id in all_receptacles."
+   },
+   {
+    "action": "clean <object> with <receptacle>",
+    "when": "Clean the carried concrete object using the sinkbasin at the current location."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the lowest-numbered sinkbasin id in memory.all_receptacles and core.inventory contains one concrete object id matching memory.target_object THEN output clean {the concrete object id in core.inventory} with {lowest-numbered sinkbasin id in memory.all_receptacles}",
+   "IF core.agent_position does not equal the lowest-numbered sinkbasin id in memory.all_receptacles THEN output go to {lowest-numbered sinkbasin id in memory.all_receptacles}",
+   "IF core.inventory is empty THEN output inventory"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "all_receptacles"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.cleaned_status"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.cleaned_status>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_cleaned_status:\n- precondition: Observation matches 'You clean the <object> using the <receptacle>.'\n- function: set return.cleaned_status = the cleaned concrete object id, e.g. cleaned mug 2.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.cleaned_status\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "CLEAN_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "memory": {
+    "target_object": null,
+    "inventory": null,
+    "all_receptacles": null
+   },
+   "return": {
+    "cleaned_status": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "USE_LAMP": {
+  "goal_template": "use lamp",
+  "output_para": [
+   "lamp_status"
+  ],
+  "done_when_all": [
+   "return.lamp_status"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "Navigate to the receptacle containing the concrete lamp object."
+   },
+   {
+    "action": "use <object>",
+    "when": "Turn on the concrete lamp object at the current location."
+   }
+  ],
+  "executor_sys_rules": [
+   "IF core.agent_position equals the receptacle id parsed from memory.lamp_object_location THEN output use {lamp object id parsed from memory.lamp_object_location}",
+   "IF core.agent_position does not equal the receptacle id parsed from memory.lamp_object_location THEN output go to {receptacle id parsed from memory.lamp_object_location}",
+   "IF return.lamp_status is empty and memory.lamp_object_location is present THEN output look"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [
+    {
+     "from": "lamp_object",
+     "to": "lamp_object"
+    },
+    {
+     "from": "lamp_object_location",
+     "to": "lamp_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ],
+   "map_context_to_memory": [
+    {
+     "from": "lamp_object",
+     "to": "lamp_object"
+    },
+    {
+     "from": "lamp_object_location",
+     "to": "lamp_object_location"
+    },
+    {
+     "from": "inventory",
+     "to": "inventory"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.lamp_status"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.lamp_status>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_lamp_status:\n- precondition: Observation matches 'You turn on the <object>.'\n- function: set return.lamp_status = the turned-on concrete lamp object id, e.g. on desklamp 1.\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.lamp_status\", \"value\": \"<json value>\"}]}\n[SELECTION POLICY]\n- Evaluate the ops IN THE ORDER LISTED. Include EVERY op whose precondition holds in ONE patch_ops list (multiple ops per response are expected).\n- NEVER re-set a return field that already holds a non-null value (check [SUBTASK_STATE]); emit the remaining applicable ops instead.\n- Only if no precondition holds, output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "USE_LAMP",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "lamp_object": null,
+    "lamp_object_location": null,
+    "inventory": null
+   },
+   "memory": {
+    "lamp_object": null,
+    "lamp_object_location": null,
+    "inventory": null
+   },
+   "return": {
+    "lamp_status": null,
+    "subtask_accomplished": false
+   }
+  }
+ }
+}

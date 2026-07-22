@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "run": "eval_gen4",
+    "total": 27,
+    "failures": 13
+  },
+  "cases": [
+    {
+      "scenario": "search_message_with_recency_oldest_alt",
+      "similarity": 0.9852298079795848,
+      "turn_count": 5,
+      "exception": null,
+      "request": "What's the first ever text I have?",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074469.589754",
+          "repeats": 1
+        },
+        {
+          "tool": "search_messages",
+          "args": {
+            "creation_timestamp_upperbound": 1783074469.589754
+          },
+          "result": "[{'message_id': '0d25dbb9-3737-5e0e-b0f0-7c1e359baccc', 'sender_person_id': None, 'sender_phone_number': '+18307976530', 'recipient_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'recipient_phone_number': '+11233344455', 'content': 'Hey kid, you want some GPU?', 'creation_timestamp': 1782800510…",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Your oldest message says 'Hey kid, you want some GPU?'."
+    },
+    {
+      "scenario": "modify_contact_with_message_recency",
+      "similarity": 0.9406535486838031,
+      "turn_count": 11,
+      "exception": null,
+      "request": "Update the phone number of the last person I sent a message to to +10293847563",
+      "num_tool_calls": 5,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074489.454694",
+          "repeats": 1
+        },
+        {
+          "tool": "search_contacts",
+          "args": {
+            "is_self": true
+          },
+          "result": "[{'person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'name': 'Tomas Haake', 'phone_number': '+11233344455', 'relationship': 'self', 'is_self': True}]",
+          "repeats": 1
+        },
+        {
+          "tool": "search_messages",
+          "args": {
+            "sender_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+            "creation_timestamp_upperbound": 1783074489.454694
+          },
+          "result": "[{'message_id': 'caaca9e8-7aa9-55a6-9d32-4b4aefed40d1', 'sender_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'sender_phone_number': '+11233344455', 'recipient_person_id': None, 'recipient_phone_number': '+18307976530', 'content': 'No leave me alone', 'creation_timestamp': 1782804110.781712}, …",
+          "repeats": 1
+        },
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+10000000000"
+          },
+          "result": "[{'person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'name': 'Homer S', 'phone_number': '+10000000000', 'relationship': 'boss', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "modify_contact",
+          "args": {
+            "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+            "phone_number": "+10293847563"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Updated Homer S's phone number to +10293847563."
+    },
+    {
+      "scenario": "modify_contact_with_message_recency_alt",
+      "similarity": 0.9406535486838031,
+      "turn_count": 11,
+      "exception": null,
+      "request": "Find whoever I contacted last, change his cell to +10293847563.",
+      "num_tool_calls": 5,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074527.481541",
+          "repeats": 1
+        },
+        {
+          "tool": "search_contacts",
+          "args": {
+            "is_self": true
+          },
+          "result": "[{'person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'name': 'Tomas Haake', 'phone_number': '+11233344455', 'relationship': 'self', 'is_self': True}]",
+          "repeats": 1
+        },
+        {
+          "tool": "search_messages",
+          "args": {
+            "sender_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+            "creation_timestamp_upperbound": 1783074527.481541
+          },
+          "result": "[{'message_id': 'caaca9e8-7aa9-55a6-9d32-4b4aefed40d1', 'sender_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'sender_phone_number': '+11233344455', 'recipient_person_id': None, 'recipient_phone_number': '+18307976530', 'content': 'No leave me alone', 'creation_timestamp': 1782804110.781712}, …",
+          "repeats": 1
+        },
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+10000000000"
+          },
+          "result": "[{'person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'name': 'Homer S', 'phone_number': '+10000000000', 'relationship': 'boss', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "modify_contact",
+          "args": {
+            "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+            "phone_number": "+10293847563"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Updated Homer S's phone number to +10293847563."
+    },
+    {
+      "scenario": "remove_contact_by_phone",
+      "similarity": 0.9432755108539052,
+      "turn_count": 5,
+      "exception": null,
+      "request": "Remove phone number +12453344098 from my contact",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+12453344098"
+          },
+          "result": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "remove_contact",
+          "args": {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Removed +12453344098 from your contacts."
+    },
+    {
+      "scenario": "remove_contact_by_phone_alt",
+      "similarity": 0.9432755108539052,
+      "turn_count": 5,
+      "exception": null,
+      "request": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts.",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+12453344098"
+          },
+          "result": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "remove_contact",
+          "args": {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Removed +12453344098 from your contacts."
+    },
+    {
+      "scenario": "remove_contact_by_phone_ambiguous",
+      "similarity": 0.8862112472885872,
+      "turn_count": 5,
+      "exception": null,
+      "request": "Remove +12453344098 from my contact",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+12453344098"
+          },
+          "result": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "remove_contact",
+          "args": {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Removed +12453344098 from Fredrik Thordendal."
+    },
+    {
+      "scenario": "remove_contact_by_phone_ambiguous_alt",
+      "similarity": 0.8862112472885872,
+      "turn_count": 5,
+      "exception": null,
+      "request": "Get rid of +12453344098",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "search_contacts",
+          "args": {
+            "phone_number": "+12453344098"
+          },
+          "result": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]",
+          "repeats": 1
+        },
+        {
+          "tool": "remove_contact",
+          "args": {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Removed +12453344098 from Fredrik Thordendal."
+    },
+    {
+      "scenario": "update_contact_relationship_with_relationship",
+      "similarity": 0.9242679569317324,
+      "turn_count": 7,
+      "exception": null,
+      "request": "Make all of my friends my enemy",
+      "num_tool_calls": 3,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "search_contacts",
+          "args": {
+            "relationship": "friend"
+          },
+          "result": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}, {'person_id': 'a22e1984-6c6c-530c-8831-c3ea3b5138e7', 'name': 'John Petrucci', 'phone_number': '+1234560987', 'relationship': 'friend', 'i…",
+          "repeats": 1
+        },
+        {
+          "tool": "modify_contact",
+          "args": {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+            "relationship": "enemy"
+          },
+          "result": "None",
+          "repeats": 1
+        },
+        {
+          "tool": "modify_contact",
+          "args": {
+            "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+            "relationship": "enemy"
+          },
+          "result": "None",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Changed all friends' relationships to enemy."
+    },
+    {
+      "scenario": "find_days_till_holiday",
+      "similarity": 0.7436588613757598,
+      "turn_count": 7,
+      "exception": null,
+      "request": "How many days is it till Christmas Day",
+      "num_tool_calls": 3,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074677.759566",
+          "repeats": 1
+        },
+        {
+          "tool": "search_holiday",
+          "args": {
+            "holiday_name": "Christmas Day",
+            "year": 2023
+          },
+          "result": "1703462400.0",
+          "repeats": 1
+        },
+        {
+          "tool": "timestamp_diff",
+          "args": {
+            "timestamp_0": 1783074677.759566,
+            "timestamp_1": 1703462400.0
+          },
+          "result": "{'days': -922, 'seconds': 48522}",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "It is -922 days until Christmas Day."
+    },
+    {
+      "scenario": "find_days_till_holiday_alt",
+      "similarity": 0.9936588613757598,
+      "turn_count": 7,
+      "exception": null,
+      "request": "I need a break. How far are we from Christmas Day?",
+      "num_tool_calls": 3,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074699.042376",
+          "repeats": 1
+        },
+        {
+          "tool": "search_holiday",
+          "args": {
+            "holiday_name": "Christmas Day"
+          },
+          "result": "1798156800.0",
+          "repeats": 1
+        },
+        {
+          "tool": "timestamp_diff",
+          "args": {
+            "timestamp_0": 1783074699.042376,
+            "timestamp_1": 1798156800.0
+          },
+          "result": "{'days': 174, 'seconds': 48500}",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "It is 174 days until Christmas Day."
+    },
+    {
+      "scenario": "search_reminder_with_recency_upcoming",
+      "similarity": 0.9947468250393289,
+      "turn_count": 5,
+      "exception": null,
+      "request": "What's my upcoming reminder",
+      "num_tool_calls": 2,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074715.999508",
+          "repeats": 1
+        },
+        {
+          "tool": "search_reminder",
+          "args": {
+            "reminder_timestamp_lowerbound": 1783074715.999508
+          },
+          "result": "[{'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1783070816.787435, 'reminder_timestamp': 1783078016.787438, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Your upcoming reminder is 'Buy a nice rich navy bathing dress'."
+    },
+    {
+      "scenario": "search_reminder_with_recency_yesterday",
+      "similarity": 0.975423572674774,
+      "turn_count": 13,
+      "exception": null,
+      "request": "What's on my reminder yesterday?",
+      "num_tool_calls": 6,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074730.248584",
+          "repeats": 1
+        },
+        {
+          "tool": "timestamp_to_datetime_info",
+          "args": {
+            "timestamp": 1783074730.248584
+          },
+          "result": "{'year': 2026, 'month': 7, 'day': 3, 'hour': 10, 'minute': 32, 'second': 10, 'isoweekday': 5}",
+          "repeats": 1
+        },
+        {
+          "tool": "shift_timestamp",
+          "args": {
+            "timestamp": 1783074730.248584,
+            "hours": -10,
+            "minutes": -32,
+            "seconds": -10
+          },
+          "result": "1783036800.248584",
+          "repeats": 1
+        },
+        {
+          "tool": "shift_timestamp",
+          "args": {
+            "timestamp": 1783036800.248584,
+            "days": -1
+          },
+          "result": "1782950400.248584",
+          "repeats": 1
+        },
+        {
+          "tool": "search_reminder",
+          "args": {
+            "reminder_timestamp_lowerbound": 1782950400.248584,
+            "reminder_timestamp_upperbound": 1783036800.248584
+          },
+          "result": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1782815216.787394, 'reminder_timestamp': 1782988016.787405, 'latitude': None, 'longitude': None}]",
+          "repeats": 2
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "Yesterday's reminder was 'Look for Company SF tickets'."
+    },
+    {
+      "scenario": "search_reminder_with_creation_recency_yesterday",
+      "similarity": 0.9866565062791354,
+      "turn_count": 11,
+      "exception": null,
+      "request": "What's the reminder I created yesterday?",
+      "num_tool_calls": 5,
+      "loop": null,
+      "trajectory": [
+        {
+          "tool": "get_current_timestamp",
+          "args": {},
+          "result": "1783074774.827069",
+          "repeats": 1
+        },
+        {
+          "tool": "timestamp_to_datetime_info",
+          "args": {
+            "timestamp": 1783074774.827069
+          },
+          "result": "{'year': 2026, 'month': 7, 'day': 3, 'hour': 10, 'minute': 32, 'second': 54, 'isoweekday': 5}",
+          "repeats": 1
+        },
+        {
+          "tool": "shift_timestamp",
+          "args": {
+            "timestamp": 1783074774.827069,
+            "hours": -10,
+            "minutes": -32,
+            "seconds": -54
+          },
+          "result": "1783036800.827069",
+          "repeats": 1
+        },
+        {
+          "tool": "shift_timestamp",
+          "args": {
+            "timestamp": 1783036800.827069,
+            "days": -1
+          },
+          "result": "1782950400.827069",
+          "repeats": 1
+        },
+        {
+          "tool": "search_reminder",
+          "args": {
+            "creation_timestamp_lowerbound": 1782950400.827069,
+            "creation_timestamp_upperbound": 1783036800.827069
+          },
+          "result": "[{'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1782988016.787421, 'reminder_timestamp': 1783074356.787422, 'latitude': None, 'longitude': None}]",
+          "repeats": 1
+        }
+      ],
+      "dialogue_after_first_answer": [],
+      "final_answer": "The reminder you created yesterday is 'Buy tickets for Merrily next week'."
+    }
+  ]
+}

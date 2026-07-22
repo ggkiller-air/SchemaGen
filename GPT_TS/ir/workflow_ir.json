@@ -1,0 +1,585 @@
+{
+  "families": {
+    "add_reminder_content_and_date_and_time": {
+      "goal": "Set a reminder to buy chocolate milk on 3/22/2024 at 5 PM.",
+      "state_fields": {
+        "content": "str|null \u2014 reminder content from the request",
+        "target_year": "int|null \u2014 requested reminder year",
+        "target_month": "int|null \u2014 requested reminder month",
+        "target_day": "int|null \u2014 requested reminder day",
+        "reminder_timestamp": "float|null \u2014 POSIX timestamp for the reminder time",
+        "reminder_id": "str|null \u2014 identifier of the added reminder"
+      },
+      "init": [
+        "Set task_state.content to 'buy chocolate milk' from the request.",
+        "Set task_state.target_year to 2024, task_state.target_month to 3, and task_state.target_day to 22 from the request date 3/22/2024.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "build_reminder_time",
+          "type": "BUILD_TARGET_5PM_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "add_reminder",
+          "type": "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP",
+          "when": "task_state.reminder_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Reminder set for '<task_state.content>' at <task_state.reminder_timestamp>."
+    },
+    "add_reminder_content_and_week_delta_and_time": {
+      "goal": "Set a reminder to buy chocolate milk tomorrow at 5 PM.",
+      "state_fields": {
+        "content": "str|null \u2014 reminder content from the request",
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "target_year": "int|null \u2014 computed reminder year for tomorrow",
+        "target_month": "int|null \u2014 computed reminder month for tomorrow",
+        "target_day": "int|null \u2014 computed reminder day for tomorrow",
+        "reminder_timestamp": "float|null \u2014 POSIX timestamp for tomorrow at 5 PM",
+        "reminder_id": "str|null \u2014 identifier of the added reminder"
+      },
+      "init": [
+        "Set task_state.content to 'buy chocolate milk' from the request.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_tomorrow_date",
+          "type": "DERIVE_TOMORROW_DATE_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "build_reminder_time",
+          "type": "BUILD_TARGET_5PM_TIMESTAMP",
+          "when": "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+        },
+        {
+          "name": "add_reminder",
+          "type": "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP",
+          "when": "task_state.reminder_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Reminder set for '<task_state.content>' at <task_state.reminder_timestamp>."
+    },
+    "add_reminder_content_and_weekday_delta_and_time": {
+      "goal": "Set a reminder to buy chocolate milk next Friday at 5 PM.",
+      "state_fields": {
+        "content": "str|null \u2014 reminder content from the request",
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "target_year": "int|null \u2014 computed reminder year for next Friday",
+        "target_month": "int|null \u2014 computed reminder month for next Friday",
+        "target_day": "int|null \u2014 computed reminder day for next Friday",
+        "reminder_timestamp": "float|null \u2014 POSIX timestamp for next Friday at 5 PM",
+        "reminder_id": "str|null \u2014 identifier of the added reminder"
+      },
+      "init": [
+        "Set task_state.content to 'buy chocolate milk' from the request.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_next_friday_date",
+          "type": "DERIVE_NEXT_FRIDAY_DATE_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "build_reminder_time",
+          "type": "BUILD_TARGET_5PM_TIMESTAMP",
+          "when": "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+        },
+        {
+          "name": "add_reminder",
+          "type": "ADD_REMINDER_FROM_CONTENT_AND_TIMESTAMP",
+          "when": "task_state.reminder_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Reminder set for '<task_state.content>' at <task_state.reminder_timestamp>."
+    },
+    "find_days_till_holiday": {
+      "goal": "Tell the user how many days remain until Christmas Day.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "holiday_year": "int|null \u2014 year in which to search for Christmas Day",
+        "holiday_timestamp": "float|null \u2014 POSIX timestamp for Christmas Day",
+        "days_until": "int|null \u2014 full days until Christmas Day",
+        "seconds_remainder": "int|null \u2014 remaining seconds after full days"
+      },
+      "init": [
+        "The requested holiday name is Christmas Day.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_holiday_year",
+          "type": "DERIVE_CHRISTMAS_SEARCH_YEAR_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "search_christmas",
+          "type": "SEARCH_CHRISTMAS_DAY_IN_HOLIDAY_YEAR",
+          "when": "task_state.holiday_year != null"
+        },
+        {
+          "name": "compute_days_until",
+          "type": "COMPUTE_TIMESTAMP_DIFF_NOW_TO_HOLIDAY",
+          "when": "task_state.cur_timestamp != null and task_state.holiday_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "It is <task_state.days_until> days until Christmas Day."
+    },
+    "modify_contact_with_message_recency": {
+      "goal": "Update the phone number of the most recent message recipient to +10293847563.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "latest_message_id": "str|null \u2014 identifier of the latest message",
+        "latest_message_content": "str|null \u2014 content of the latest message",
+        "latest_message_creation_timestamp": "float|null \u2014 creation timestamp of the latest message",
+        "target_phone_number": "str|null \u2014 phone number from the latest message recipient",
+        "target_person_id": "str|null \u2014 contact identifier to modify",
+        "target_contact_name": "str|null \u2014 contact name to modify",
+        "target_contact_phone_number": "str|null \u2014 contact phone number before modification",
+        "new_phone_number": "str|null \u2014 requested new phone number",
+        "contact_modified": "bool|null \u2014 whether the contact modification succeeded"
+      },
+      "init": [
+        "Set task_state.new_phone_number to '+10293847563' from the request.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "find_latest_message",
+          "type": "SEARCH_MESSAGES_UP_TO_NOW_SELECT_LATEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "find_contact",
+          "type": "SEARCH_CONTACT_BY_TARGET_PHONE",
+          "when": "task_state.target_phone_number != null"
+        },
+        {
+          "name": "modify_contact",
+          "type": "MODIFY_CONTACT_PHONE_NUMBER",
+          "when": "task_state.target_person_id != null and task_state.new_phone_number != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Updated <task_state.target_contact_name>'s phone number to <task_state.new_phone_number>."
+    },
+    "modify_reminder_with_recency_latest": {
+      "goal": "Postpone the most recently created reminder to tomorrow at 5 PM.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "target_year": "int|null \u2014 computed year for tomorrow",
+        "target_month": "int|null \u2014 computed month for tomorrow",
+        "target_day": "int|null \u2014 computed day for tomorrow",
+        "reminder_timestamp": "float|null \u2014 new reminder timestamp for tomorrow at 5 PM",
+        "target_reminder_id": "str|null \u2014 identifier of the most recently created reminder",
+        "target_reminder_content": "str|null \u2014 content of the reminder to modify",
+        "target_reminder_creation_timestamp": "float|null \u2014 creation timestamp of the reminder to modify",
+        "target_reminder_timestamp": "float|null \u2014 old scheduled timestamp of the reminder to modify",
+        "reminder_modified": "bool|null \u2014 whether the reminder modification succeeded"
+      },
+      "init": [
+        "The requested new reminder time is tomorrow at 5 PM.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_tomorrow_date",
+          "type": "DERIVE_TOMORROW_DATE_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "build_new_reminder_time",
+          "type": "BUILD_TARGET_5PM_TIMESTAMP",
+          "when": "task_state.target_year != null and task_state.target_month != null and task_state.target_day != null"
+        },
+        {
+          "name": "find_most_recent_reminder",
+          "type": "SEARCH_REMINDERS_CREATED_UP_TO_NOW_SELECT_LATEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "modify_reminder",
+          "type": "MODIFY_TARGET_REMINDER_TIMESTAMP",
+          "when": "task_state.target_reminder_id != null and task_state.reminder_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "The reminder '<task_state.target_reminder_content>' was postponed to <task_state.reminder_timestamp>."
+    },
+    "remove_contact_by_phone": {
+      "goal": "Remove the contact with phone number +12453344098.",
+      "state_fields": {
+        "target_phone_number": "str|null \u2014 phone number from the request",
+        "target_person_id": "str|null \u2014 contact identifier to remove",
+        "target_contact_name": "str|null \u2014 contact name to remove",
+        "target_contact_phone_number": "str|null \u2014 matched contact phone number",
+        "contact_removed": "bool|null \u2014 whether the contact removal succeeded"
+      },
+      "init": [
+        "Set task_state.target_phone_number to '+12453344098' from the request.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "find_contact",
+          "type": "SEARCH_CONTACT_BY_TARGET_PHONE",
+          "when": "task_state.target_phone_number != null"
+        },
+        {
+          "name": "remove_contact",
+          "type": "REMOVE_TARGET_CONTACT",
+          "when": "task_state.target_person_id != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Removed <task_state.target_phone_number> from <task_state.target_contact_name>."
+    },
+    "remove_contact_by_phone_ambiguous": {
+      "goal": "Remove the contact with phone number +12453344098.",
+      "state_fields": {
+        "target_phone_number": "str|null \u2014 phone number from the request",
+        "target_person_id": "str|null \u2014 contact identifier to remove",
+        "target_contact_name": "str|null \u2014 contact name to remove",
+        "target_contact_phone_number": "str|null \u2014 matched contact phone number",
+        "contact_removed": "bool|null \u2014 whether the contact removal succeeded"
+      },
+      "init": [
+        "Set task_state.target_phone_number to '+12453344098' from the request.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "find_contact",
+          "type": "SEARCH_CONTACT_BY_TARGET_PHONE",
+          "when": "task_state.target_phone_number != null"
+        },
+        {
+          "name": "remove_contact",
+          "type": "REMOVE_TARGET_CONTACT",
+          "when": "task_state.target_person_id != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Removed <task_state.target_phone_number> from <task_state.target_contact_name>."
+    },
+    "remove_reminder_with_recency_latest": {
+      "goal": "Remove the user's upcoming reminder.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "target_reminder_id": "str|null \u2014 identifier of the upcoming reminder",
+        "target_reminder_content": "str|null \u2014 content of the upcoming reminder",
+        "target_reminder_creation_timestamp": "float|null \u2014 creation timestamp of the upcoming reminder",
+        "target_reminder_timestamp": "float|null \u2014 scheduled timestamp of the upcoming reminder",
+        "reminder_removed": "bool|null \u2014 whether the reminder removal succeeded"
+      },
+      "init": [
+        "The requested reminder is the upcoming reminder.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "find_upcoming_reminder",
+          "type": "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "remove_reminder",
+          "type": "REMOVE_TARGET_REMINDER",
+          "when": "task_state.target_reminder_id != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Removed the reminder '<task_state.target_reminder_content>'."
+    },
+    "search_message_with_recency_latest": {
+      "goal": "Tell the user what their most recent message says.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "latest_message_id": "str|null \u2014 identifier of the latest message",
+        "latest_message_content": "str|null \u2014 content of the latest message",
+        "latest_message_creation_timestamp": "float|null \u2014 creation timestamp of the latest message",
+        "target_phone_number": "str|null \u2014 recipient phone number of the latest message"
+      },
+      "init": [
+        "The requested message is the most recent message.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "find_latest_message",
+          "type": "SEARCH_MESSAGES_UP_TO_NOW_SELECT_LATEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Your most recent message says '<task_state.latest_message_content>'."
+    },
+    "search_message_with_recency_oldest": {
+      "goal": "Tell the user what their oldest message says.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "oldest_message_id": "str|null \u2014 identifier of the oldest message",
+        "oldest_message_content": "str|null \u2014 content of the oldest message",
+        "oldest_message_creation_timestamp": "float|null \u2014 creation timestamp of the oldest message",
+        "oldest_message_recipient_phone_number": "str|null \u2014 recipient phone number of the oldest message"
+      },
+      "init": [
+        "The requested message is the oldest message.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "find_oldest_message",
+          "type": "SEARCH_MESSAGES_UP_TO_NOW_SELECT_OLDEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Your oldest message says '<task_state.oldest_message_content>'."
+    },
+    "search_reminder_with_creation_recency_yesterday": {
+      "goal": "Tell the user the reminder they created yesterday.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "neg_cur_hour": "int|null \u2014 negative of the current hour",
+        "neg_cur_minute": "int|null \u2014 negative of the current minute",
+        "neg_cur_second": "int|null \u2014 negative of the current second",
+        "today_start_timestamp": "float|null \u2014 POSIX timestamp for today at 00:00:00",
+        "yesterday_start_timestamp": "float|null \u2014 POSIX timestamp for yesterday at 00:00:00",
+        "target_reminder_id": "str|null \u2014 identifier of the reminder created yesterday",
+        "target_reminder_content": "str|null \u2014 content of the reminder created yesterday",
+        "target_reminder_creation_timestamp": "float|null \u2014 creation timestamp of the reminder created yesterday",
+        "target_reminder_timestamp": "float|null \u2014 scheduled timestamp of the reminder created yesterday"
+      },
+      "init": [
+        "The requested creation date is yesterday.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_midnight_shift",
+          "type": "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "shift_to_today_start",
+          "type": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START",
+          "when": "task_state.cur_timestamp != null and task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+        },
+        {
+          "name": "shift_to_yesterday_start",
+          "type": "SHIFT_TODAY_START_TO_YESTERDAY_START",
+          "when": "task_state.today_start_timestamp != null"
+        },
+        {
+          "name": "search_created_yesterday",
+          "type": "SEARCH_REMINDERS_CREATED_YESTERDAY_SELECT_LATEST",
+          "when": "task_state.yesterday_start_timestamp != null and task_state.today_start_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "The reminder you created yesterday is '<task_state.target_reminder_content>'."
+    },
+    "search_reminder_with_recency_upcoming": {
+      "goal": "Tell the user their upcoming reminder.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "target_reminder_id": "str|null \u2014 identifier of the upcoming reminder",
+        "target_reminder_content": "str|null \u2014 content of the upcoming reminder",
+        "target_reminder_creation_timestamp": "float|null \u2014 creation timestamp of the upcoming reminder",
+        "target_reminder_timestamp": "float|null \u2014 scheduled timestamp of the upcoming reminder"
+      },
+      "init": [
+        "The requested reminder is the upcoming reminder.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "find_upcoming_reminder",
+          "type": "SEARCH_UPCOMING_REMINDER_SELECT_SOONEST",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Your upcoming reminder is '<task_state.target_reminder_content>'."
+    },
+    "search_reminder_with_recency_yesterday": {
+      "goal": "Tell the user what was on their reminder yesterday.",
+      "state_fields": {
+        "cur_timestamp": "float|null \u2014 current POSIX timestamp",
+        "neg_cur_hour": "int|null \u2014 negative of the current hour",
+        "neg_cur_minute": "int|null \u2014 negative of the current minute",
+        "neg_cur_second": "int|null \u2014 negative of the current second",
+        "today_start_timestamp": "float|null \u2014 POSIX timestamp for today at 00:00:00",
+        "yesterday_start_timestamp": "float|null \u2014 POSIX timestamp for yesterday at 00:00:00",
+        "target_reminder_id": "str|null \u2014 identifier of the reminder due yesterday",
+        "target_reminder_content": "str|null \u2014 content of the reminder due yesterday",
+        "target_reminder_creation_timestamp": "float|null \u2014 creation timestamp of the reminder due yesterday",
+        "target_reminder_timestamp": "float|null \u2014 scheduled timestamp of the reminder due yesterday"
+      },
+      "init": [
+        "The requested reminder date is yesterday.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "get_current_time",
+          "type": "GET_CURRENT_TIMESTAMP",
+          "when": "always"
+        },
+        {
+          "name": "derive_midnight_shift",
+          "type": "DERIVE_MIDNIGHT_SHIFT_DELTAS_FROM_CURRENT_TIMESTAMP",
+          "when": "task_state.cur_timestamp != null"
+        },
+        {
+          "name": "shift_to_today_start",
+          "type": "SHIFT_CURRENT_TIMESTAMP_TO_TODAY_START",
+          "when": "task_state.cur_timestamp != null and task_state.neg_cur_hour != null and task_state.neg_cur_minute != null and task_state.neg_cur_second != null"
+        },
+        {
+          "name": "shift_to_yesterday_start",
+          "type": "SHIFT_TODAY_START_TO_YESTERDAY_START",
+          "when": "task_state.today_start_timestamp != null"
+        },
+        {
+          "name": "search_due_yesterday",
+          "type": "SEARCH_REMINDERS_DUE_YESTERDAY_SELECT_LATEST",
+          "when": "task_state.yesterday_start_timestamp != null and task_state.today_start_timestamp != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Yesterday's reminder was '<task_state.target_reminder_content>'."
+    },
+    "update_contact_relationship_with_relationship": {
+      "goal": "Change contacts with relationship friend to enemy.",
+      "state_fields": {
+        "target_person_id": "str|null \u2014 contact identifier to modify",
+        "target_contact_name": "str|null \u2014 contact name to modify",
+        "target_contact_phone_number": "str|null \u2014 contact phone number to modify",
+        "contact_modified": "bool|null \u2014 whether the contact modification succeeded"
+      },
+      "init": [
+        "The requested old relationship is friends and the requested new relationship is enemy.",
+        "Everything else starts null."
+      ],
+      "sequence": [
+        {
+          "name": "find_friend_contact",
+          "type": "SEARCH_CONTACTS_BY_FRIEND_RELATIONSHIP",
+          "when": "always"
+        },
+        {
+          "name": "modify_relationship",
+          "type": "MODIFY_CONTACT_RELATIONSHIP_TO_ENEMY",
+          "when": "task_state.target_person_id != null"
+        },
+        {
+          "name": "respond",
+          "type": "RESPOND"
+        }
+      ],
+      "respond": "Changed <task_state.target_contact_name>'s relationship to enemy."
+    }
+  }
+}

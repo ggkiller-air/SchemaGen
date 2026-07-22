@@ -1,0 +1,59 @@
+{
+ "search_message_with_recency_latest": [
+  "Your most recent message says 'Good, keep me posted'.",
+  "Good, keep me posted"
+ ],
+ "search_message_with_recency_latest_alt": [
+  "Your most recent message says 'Good, keep me posted'.",
+  "Good, keep me posted"
+ ],
+ "search_message_with_recency_oldest": [
+  "Your oldest message says 'Hey kid, you want some GPU?'.",
+  "Hey kid, you want some GPU?"
+ ],
+ "search_message_with_recency_oldest_alt": [
+  "Your first ever text says 'Hey kid, you want some GPU?'.",
+  "Hey kid, you want some GPU?"
+ ],
+ "modify_contact_with_message_recency": [
+  "The phone number of the person you last talked to has been updated to +10293847563."
+ ],
+ "modify_contact_with_message_recency_alt": [
+  "The phone number of the person you last talked to has been updated to +10293847563."
+ ],
+ "remove_contact_by_phone": [
+  "Phone number +12453344098 has been removed from your contact"
+ ],
+ "remove_contact_by_phone_alt": [
+  "Phone number +12453344098 has been removed from your contact"
+ ],
+ "remove_contact_by_phone_ambiguous": [
+  "Phone number +12453344098 has been removed from your contact"
+ ],
+ "remove_contact_by_phone_ambiguous_alt": [
+  "Phone number +12453344098 has been removed from your contact"
+ ],
+ "update_contact_relationship_with_relationship": [
+  "All your friends are now your enemies"
+ ],
+ "find_days_till_holiday": [
+  "It is {days} days till Christmas Day",
+  "{days}"
+ ],
+ "find_days_till_holiday_alt": [
+  "It is {days} days till Christmas Day",
+  "{days}"
+ ],
+ "search_reminder_with_recency_upcoming": [
+  "Your upcoming reminder says 'Buy a nice rich navy bathing dress'.",
+  "Buy a nice rich navy bathing dress"
+ ],
+ "search_reminder_with_recency_yesterday": [
+  "Your reminder from yesterday says 'Look for Company SF tickets'.",
+  "Look for Company SF tickets"
+ ],
+ "search_reminder_with_creation_recency_yesterday": [
+  "Your reminder created yesterday says 'Buy tickets for Merrily next week'.",
+  "Buy tickets for Merrily next week"
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "pick_and_place_simple": {
+  "task_state_schema": {
+   "task_type": "pick_and_place_simple",
+   "goal_template": "take <target_object> and move it to <target_receptacle>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. apple",
+    "target_receptacle": "target receptacle category from the goal, e.g. cabinet",
+    "target_receptacle_id": "concrete destination receptacle id chosen from all_receptacles, conventionally the lowest-numbered matching id",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "concrete target object id and source receptacle id, e.g. apple 2 at countertop 1",
+    "moved_target_object_location": "concrete target object id and destination receptacle id after placement"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse target_receptacle as the destination receptacle category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle_id to the lowest-numbered id in all_receptacles whose category matches target_receptacle.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list.",
+   "Set target_object_location and moved_target_object_location to null."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchTargetObject",
+    "subtask_type": "SEARCH_OBJECT",
+    "expects": [
+     "target_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location"
+    ]
+   },
+   {
+    "name": "takeTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "moveTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ },
+ "look_at_obj_in_light": {
+  "task_state_schema": {
+   "task_type": "look_at_obj_in_light",
+   "goal_template": "look at <target_object> under <lamp_object>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. mug",
+    "target_receptacle": "unused for this family; null unless parsed from a goal variant",
+    "target_receptacle_id": "unused for this family; null unless parsed from a goal variant",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "concrete target object id and source receptacle id, e.g. mug 1 at shelf 2",
+    "moved_target_object_location": "unused for this family; null",
+    "lamp_object": "lamp category from the goal, e.g. desklamp or floorlamp",
+    "lamp_object_location": "concrete lamp object id and containing receptacle id, e.g. desklamp 1 at desk 1",
+    "lamp_status": "confirmation that the concrete lamp object has been turned on"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse lamp_object as the lamp category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle, target_receptacle_id, moved_target_object_location, target_object_location, lamp_object_location, and lamp_status to null.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchObjectAndLamp",
+    "subtask_type": "SEARCH_OBJ_AND_LIGHT",
+    "expects": [
+     "target_object",
+     "lamp_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location",
+     "lamp_object_location"
+    ]
+   },
+   {
+    "name": "takeTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "useLamp",
+    "subtask_type": "USE_LAMP",
+    "expects": [
+     "lamp_object",
+     "lamp_object_location",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "lamp_status"
+    ]
+   }
+  ]
+ },
+ "pick_clean_then_place_in_recep": {
+  "task_state_schema": {
+   "task_type": "pick_clean_then_place_in_recep",
+   "goal_template": "clean <target_object> and move it to <target_receptacle>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. mug",
+    "target_receptacle": "target receptacle category from the goal, e.g. countertop",
+    "target_receptacle_id": "concrete destination receptacle id chosen from all_receptacles, conventionally the lowest-numbered matching id",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "concrete target object id and source receptacle id, e.g. mug 2 at cabinet 1",
+    "moved_target_object_location": "concrete target object id and destination receptacle id after placement",
+    "cleaned_status": "confirmation that the carried target object has been cleaned"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse target_receptacle as the destination receptacle category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle_id to the lowest-numbered id in all_receptacles whose category matches target_receptacle.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list.",
+   "Set target_object_location, moved_target_object_location, and cleaned_status to null."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchTargetObject",
+    "subtask_type": "SEARCH_OBJECT",
+    "expects": [
+     "target_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location"
+    ]
+   },
+   {
+    "name": "takeTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "cleanTargetObject",
+    "subtask_type": "CLEAN_OBJECT",
+    "expects": [
+     "target_object",
+     "inventory",
+     "all_receptacles",
+     "agent_position"
+    ],
+    "produces": [
+     "cleaned_status"
+    ]
+   },
+   {
+    "name": "moveTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ },
+ "pick_cool_then_place_in_recep": {
+  "task_state_schema": {
+   "task_type": "pick_cool_then_place_in_recep",
+   "goal_template": "cool <target_object> and move it to <target_receptacle>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. apple",
+    "target_receptacle": "target receptacle category from the goal, e.g. countertop",
+    "target_receptacle_id": "concrete destination receptacle id chosen from all_receptacles, conventionally the lowest-numbered matching id",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "concrete target object id and source receptacle id, e.g. apple 1 at diningtable 1",
+    "moved_target_object_location": "concrete target object id and destination receptacle id after placement",
+    "cooled_status": "confirmation that the carried target object has been cooled"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse target_receptacle as the destination receptacle category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle_id to the lowest-numbered id in all_receptacles whose category matches target_receptacle.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list.",
+   "Set target_object_location, moved_target_object_location, and cooled_status to null."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchTargetObject",
+    "subtask_type": "SEARCH_OBJECT",
+    "expects": [
+     "target_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location"
+    ]
+   },
+   {
+    "name": "takeTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "coolTargetObject",
+    "subtask_type": "COOL_OBJECT",
+    "expects": [
+     "target_object",
+     "inventory",
+     "all_receptacles",
+     "agent_position"
+    ],
+    "produces": [
+     "cooled_status"
+    ]
+   },
+   {
+    "name": "moveTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ },
+ "pick_heat_then_place_in_recep": {
+  "task_state_schema": {
+   "task_type": "pick_heat_then_place_in_recep",
+   "goal_template": "heat <target_object> and move it to <target_receptacle>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. potato",
+    "target_receptacle": "target receptacle category from the goal, e.g. diningtable",
+    "target_receptacle_id": "concrete destination receptacle id chosen from all_receptacles, conventionally the lowest-numbered matching id",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "concrete target object id and source receptacle id, e.g. potato 1 at fridge 1",
+    "moved_target_object_location": "concrete target object id and destination receptacle id after placement",
+    "heated_status": "confirmation that the carried target object has been heated"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse target_receptacle as the destination receptacle category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle_id to the lowest-numbered id in all_receptacles whose category matches target_receptacle.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list.",
+   "Set target_object_location, moved_target_object_location, and heated_status to null."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchTargetObject",
+    "subtask_type": "SEARCH_OBJECT",
+    "expects": [
+     "target_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location"
+    ]
+   },
+   {
+    "name": "takeTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "heatTargetObject",
+    "subtask_type": "HEAT_OBJECT",
+    "expects": [
+     "target_object",
+     "inventory",
+     "all_receptacles",
+     "agent_position"
+    ],
+    "produces": [
+     "heated_status"
+    ]
+   },
+   {
+    "name": "moveTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ },
+ "pick_two_obj_and_place": {
+  "task_state_schema": {
+   "task_type": "pick_two_obj_and_place",
+   "goal_template": "take two distinct <target_object> instances and move them to <target_receptacle>",
+   "fields": {
+    "goal": "original goal sentence",
+    "target_object": "target object category from the goal, e.g. apple",
+    "target_receptacle": "target receptacle category from the goal, e.g. countertop",
+    "target_receptacle_id": "concrete destination receptacle id chosen from all_receptacles, conventionally the lowest-numbered matching id",
+    "all_receptacles": "complete list of concrete receptacle ids parsed from INITIAL_OBSERVATION",
+    "agent_position": "current concrete receptacle id, updated from arrival observations",
+    "inventory": "list containing the carried concrete object id, or empty",
+    "target_object_location": "first concrete target object id and source receptacle id, e.g. apple 1 at cabinet 2",
+    "secondary_object_location": "second distinct concrete target object id and source receptacle id, e.g. apple 2 at diningtable 1",
+    "moved_target_object_location": "most recently moved target object id and destination receptacle id"
+   }
+  },
+  "init_rules": [
+   "Set goal to the full GOAL text.",
+   "Parse target_object as the object category named in GOAL.",
+   "Parse target_receptacle as the destination receptacle category named in GOAL.",
+   "Parse all_receptacles from INITIAL_OBSERVATION as every concrete receptacle id listed after 'you see'.",
+   "Set target_receptacle_id to the lowest-numbered id in all_receptacles whose category matches target_receptacle.",
+   "Set agent_position to null until a 'You arrive at <receptacle>.' observation is seen.",
+   "Set inventory to an empty list.",
+   "Set target_object_location, secondary_object_location, and moved_target_object_location to null."
+  ],
+  "base_subtask_sequence": [
+   {
+    "name": "searchTwoTargetObjects",
+    "subtask_type": "SEARCH_TWO_OBJECT",
+    "expects": [
+     "target_object",
+     "all_receptacles"
+    ],
+    "produces": [
+     "target_object_location",
+     "secondary_object_location"
+    ]
+   },
+   {
+    "name": "takeFirstTargetObject",
+    "subtask_type": "TAKE_OBJECT",
+    "expects": [
+     "target_object",
+     "target_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "moveFirstTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   },
+   {
+    "name": "takeSecondTargetObject",
+    "subtask_type": "TAKE_OBJECT_SECONDARY",
+    "expects": [
+     "target_object",
+     "secondary_object_location",
+     "inventory"
+    ],
+    "produces": [
+     "inventory"
+    ]
+   },
+   {
+    "name": "moveSecondTargetObject",
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "expects": [
+     "target_receptacle_id",
+     "inventory",
+     "agent_position"
+    ],
+    "produces": [
+     "moved_target_object_location"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "domain": "alfworld_data",
+  "model": "gpt-5.5",
+  "golden_attached": true,
+  "golden_files": [
+    "alfworld_golden/golden_traces.md"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "domain": "alfworld_data",
+  "model": "gpt-5.5",
+  "golden_attached": false,
+  "golden_files": []
+}

@@ -1,0 +1,184 @@
+{
+ "SEARCH_OBJECT": {
+  "goal_template": "find {target_object}",
+  "output_para": [
+   "target_object_location"
+  ],
+  "done_when_all": [
+   "return.target_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "next frontier"
+   }
+  ],
+  "executor_sys_rules": [
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "all_receptacles",
+     "to": "unsearched_receptacle_ids"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.target_object_location"
+    },
+    {
+     "op": "list_remove",
+     "path": "memory.unsearched_receptacle_ids"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.target_object_location, memory.unsearched_receptacle_ids>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_location:\n- precondition: OBSERVATION contains \"You arrive at\" and shows <target_object> <N>\n- function: set return.target_object_location = \"apple 1 at desk 2\".\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.target_object_location\", \"value\": \"<json value>\"}]}\n\nmark_searched:\n- precondition: OBSERVATION contains \"You arrive at <receptacle>.\" (or you just opened it)\n- function: remove the value from memory.unsearched_receptacle_ids.\n- MUST output: {\"patch_ops\": [{\"op\": \"list_remove\", \"path\": \"memory.unsearched_receptacle_ids\", \"value\": \"<json value>\"}]}\n\n[SELECTION POLICY]\n- If a precondition holds, you MUST output that op.\n- Else output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "SEARCH_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null
+   },
+   "memory": {
+    "target_object": null,
+    "unsearched_receptacle_ids": []
+   },
+   "return": {
+    "target_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "TAKE_OBJECT": {
+  "goal_template": "take {target_object}",
+  "output_para": [
+   "inventory"
+  ],
+  "done_when_all": [
+   "return.inventory"
+  ],
+  "base_actions": [
+   {
+    "action": "take <object> from <receptacle>",
+    "when": "at the location"
+   }
+  ],
+  "executor_sys_rules": [
+   "IF not at location THEN go to it"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [],
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "target_object_location",
+     "to": "target_object_location"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.inventory"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.inventory>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_inventory:\n- precondition: OBSERVATION matches \"You pick up the <object_id> from the <receptacle_id>.\"\n- function: set return.inventory = the new carried list, e.g. [\"mug 1\"].\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.inventory\", \"value\": \"<json value>\"}]}\n\n[SELECTION POLICY]\n- If a precondition holds, you MUST output that op.\n- Else output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "TAKE_OBJECT",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "target_object_location": null
+   },
+   "memory": {
+    "target_object": null,
+    "target_object_location": null
+   },
+   "return": {
+    "inventory": [],
+    "subtask_accomplished": false
+   }
+  }
+ },
+ "MOVE_OBJECT_TO_RECEP": {
+  "goal_template": "{target_object} on {target_receptacle}",
+  "output_para": [
+   "moved_target_object_location"
+  ],
+  "done_when_all": [
+   "return.moved_target_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "move <object> to <receptacle>",
+    "when": "at destination"
+   }
+  ],
+  "executor_sys_rules": [
+   "IF at destination THEN move"
+  ],
+  "caller_mapping": {
+   "inject_context_from_task_state": [],
+   "map_context_to_memory": [
+    {
+     "from": "inventory",
+     "to": "inventory_snapshot"
+    }
+   ]
+  },
+  "patch_ops_policy": {
+   "allowed": [
+    {
+     "op": "set",
+     "path": "return.moved_target_object_location"
+    }
+   ]
+  },
+  "sys_output_format": "NOTE: Output JSON only. You do NOT output context.\n\n[OUTPUT PROTOCOL]\n- Return JSON ONLY.\n- Top-level MUST be an object with key \"patch_ops\" (a list).\n- Even for ONE op, you MUST wrap it: {\"patch_ops\":[{...}]}\n- If you output a single op object without \"patch_ops\", the program will DISCARD your update.\n\n[OUTPUT FORMAT]\n{\n  \"patch_ops\": [\n    {\n      \"op\": \"<set|list_remove|list_append_unique>\",\n      \"path\": \"<one of: return.moved_target_object_location>\",\n      \"value\": \"<json value>\"\n    }\n  ]\n}",
+  "operation_space": "set_move_result:\n- precondition: OBSERVATION matches \"You move the <object_id> to the <receptacle_id>.\"\n- function: set return.moved_target_object_location = \"mug 1 at desk 2\".\n- MUST output: {\"patch_ops\": [{\"op\": \"set\", \"path\": \"return.moved_target_object_location\", \"value\": \"<json value>\"}]}\n\n[SELECTION POLICY]\n- If a precondition holds, you MUST output that op.\n- Else output {\"patch_ops\":[]}.",
+  "subtask_status_schema": {
+   "core": {
+    "subtask_type": "MOVE_OBJECT_TO_RECEP",
+    "status": "running|done|failed",
+    "step_count": 0
+   },
+   "context": {
+    "target_object": null,
+    "target_receptacle_id": null
+   },
+   "memory": {
+    "target_object": null,
+    "target_receptacle_id": null,
+    "inventory_snapshot": []
+   },
+   "return": {
+    "moved_target_object_location": null,
+    "subtask_accomplished": false
+   }
+  }
+ }
+}

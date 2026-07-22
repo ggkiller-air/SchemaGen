@@ -1,0 +1,137 @@
+{
+ "SEARCH_OBJECT": {
+  "goal_template": "find {target_object}",
+  "context_fields": {
+   "target_object": null
+  },
+  "memory_fields": {
+   "target_object": null
+  },
+  "return_fields": {
+   "target_object_location": null
+  },
+  "done_when_all": [
+   "return.target_object_location",
+   "return.nonexistent"
+  ],
+  "base_actions": [
+   {
+    "action": "go to <receptacle>",
+    "when": "next frontier"
+   },
+   {
+    "action": "teleport home",
+    "when": "never"
+   }
+  ],
+  "executor_rules": [
+   "r1",
+   "r2",
+   "r3",
+   "r4-should-drop"
+  ],
+  "state_ops": [
+   {
+    "name": "set_location",
+    "precondition": "OBSERVATION contains \"You arrive at\" and shows <target_object> <N>",
+    "op": "set",
+    "path": "return.target_object_location",
+    "value": "\"apple 1 at desk 2\""
+   },
+   {
+    "name": "bad_op",
+    "precondition": "x",
+    "op": "merge",
+    "path": "return.target_object_location",
+    "value": ""
+   }
+  ],
+  "caller_mapping": {
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    }
+   ]
+  }
+ },
+ "TAKE_OBJECT": {
+  "goal_template": "take {target_object}",
+  "context_fields": {
+   "target_object": null,
+   "target_object_location": null
+  },
+  "memory_fields": {
+   "target_object": null,
+   "target_object_location": null
+  },
+  "return_fields": {},
+  "done_when_all": [],
+  "base_actions": [
+   {
+    "action": "take <object> from <receptacle>",
+    "when": "at the location"
+   }
+  ],
+  "executor_rules": [
+   "IF not at location THEN go to it"
+  ],
+  "state_ops": [],
+  "caller_mapping": {
+   "map_context_to_memory": [
+    {
+     "from": "target_object",
+     "to": "target_object"
+    },
+    {
+     "from": "target_object_location",
+     "to": "target_object_location"
+    }
+   ]
+  }
+ },
+ "MOVE_OBJECT_TO_RECEP": {
+  "goal_template": "{target_object} on {target_receptacle}",
+  "context_fields": {
+   "target_object": null,
+   "target_receptacle_id": null
+  },
+  "memory_fields": {
+   "target_object": null,
+   "target_receptacle_id": null,
+   "inventory_snapshot": []
+  },
+  "return_fields": {
+   "moved_target_object_location": null
+  },
+  "done_when_all": [
+   "return.moved_target_object_location"
+  ],
+  "base_actions": [
+   {
+    "action": "move <object> to <receptacle>",
+    "when": "at destination"
+   }
+  ],
+  "executor_rules": [
+   "IF at destination THEN move"
+  ],
+  "state_ops": [
+   {
+    "name": "set_move_result",
+    "precondition": "OBSERVATION matches \"You move the <object_id> to the <receptacle_id>.\"",
+    "op": "set",
+    "path": "return.moved_target_object_location",
+    "value": "\"mug 1 at desk 2\""
+   }
+  ],
+  "caller_mapping": {
+   "map_context_to_memory": [
+    {
+     "from": "inventory",
+     "to": "inventory_snapshot"
+    }
+   ]
+  }
+ }
+}
